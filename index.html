@@ -103,7 +103,7 @@ dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px))
 @media(min-width:760px){.hero{grid-template-columns:1fr 1fr;align-items:start}.tp.four{grid-template-columns:repeat(4,1fr)}}
 .hero{display:grid;gap:24px 36px}
 .yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.yt{max-width:760px}.yt.tall iframe{aspect-ratio:9/16;max-height:70vh;width:min(100%,39vh);margin:auto}
-.rep{margin-top:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}.rep[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gd{display:grid;gap:12px;margin-top:10px;padding:16px;border-radius:14px;background:var(--soft)}.gd p,.gd h3{margin:0}.gt{display:grid;gap:6px;min-height:104px;align-content:start}.gt h3{font-size:20px;line-height:1.35}.go{display:block;width:100%;padding:0 12px;min-height:52px;text-align:center;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:18px;font-weight:700}.go[hidden]{display:none}.gj{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.gj button{display:flex;gap:8px;align-items:center;min-height:48px;padding:6px 12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.3;font-size:15px}.gj [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.gd .rep,.gd .snd{margin:0;width:100%;min-height:48px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}.yt.tall iframe{width:auto;max-height:none;height:min(52vh,440px)}.vid.on{box-shadow:inset 0 0 0 2.5px var(--red)}
+.rep{margin-top:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}.rep[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gd{display:grid;gap:12px;margin-top:10px;padding:16px;border-radius:14px;background:var(--soft)}.gd p,.gd h3{margin:0}.gt{display:grid;gap:6px;min-height:128px;align-content:start}.gt h3{font-size:20px;line-height:1.35}.go{display:block;width:100%;padding:0 12px;min-height:52px;text-align:center;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:18px;font-weight:700}.go:not(.on){background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}.gr{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.dv{aspect-ratio:16/9;border-radius:14px;background:#000}.gj{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.gj button{display:flex;gap:8px;align-items:center;min-height:48px;padding:6px 12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.3;font-size:15px}.gj [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.gd .rep,.gd .snd{margin:0;width:100%;min-height:48px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}.yt.tall iframe{width:auto;max-height:none;height:min(52vh,440px)}.vid.on{box-shadow:inset 0 0 0 2.5px var(--red)}
 .who{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:16px;align-items:center}.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px;display:block}.who>div{display:grid;gap:8px}
 .sp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}.sp li{display:grid}
 .sp button,.off{display:grid;align-content:start;justify-items:center;gap:3px;border:0;border-radius:12px;background:var(--soft);padding:6px 4px 8px;text-align:center;line-height:1.3;font-size:15px}.sp .sm{font-size:13px;line-height:1.3}
@@ -921,7 +921,9 @@ const split=k=>{const S=SPLIT[k];return`<section><h2>분할</h2><p class="lead">
  <p class="sm dim">누르면 그날 하는 운동으로 내려가요.</p><p><span class="tag ${S.tag}">${TAG[S.tag]}</span>${S.c}</p>
  <div class="why"><h3>왜 이렇게 나누나</h3><p>${tm(S.w)}</p></div><p class="key"><b>따라 할 때</b>${S.me}</p><p>${S.s.map(x=>src(x)).join(' · ')}</p></section>`};
 /* 그날 운동을 볼 수 있는 유튜브 영상 */
-const dayVid=d=>(l=>l.length?`<div class="yt" hidden></div><div class="two vs">${l.map(x=>card(SRC[x].y,0,url(x),esc(SRC[x].n),play1?'누르면 여기서 나와요':'유튜브에서 보기')).join('')}</div>`:'')(d.s.filter(x=>SRC[x].y));
+/* 그 날 운동 가운데 이 영상에 나오는 첫 장면의 초. 소개 화면 대신 운동부터 튼다 */
+const dayAt=(d,x)=>{const l=d.l.flat().flatMap(z=>Object.values(by[z].a||{}).flat().filter(a=>a[2]==x&&a[3]).map(a=>[by[z],a])),m=l.find(([e,a])=>stopOf(e,a))||l[0];if(!m)return 0;const p=stopOf(...m);return p?p[0]:m[1][3]};
+const dayVid=d=>(l=>l.length?`<div class="yt${play1?' dv':''}"${play1?'':' hidden'}></div><div class="two vs">${l.map((x,i)=>card(SRC[x].y,dayAt(d,x),url(x,dayAt(d,x)||undefined),esc(SRC[x].n),play1?i?'누르면 위에서 나와요':'보이면 저절로 나와요':'유튜브에서 보기')).join('')}</div>`:'')(d.s.filter(x=>SRC[x].y));
 function athlete(k){const A=ATH[k],done=new Set,why=q=>SETS.filter(s=>s.w.includes(k)&&!done.has(s)&&q(s)).map(s=>(done.add(s),setBox(s))).join('');
  return`<div class="row">${Object.entries(ATH).map(([i,x])=>`<a href="#${x.k}" ${i==k?'aria-current="page"':''}>${x.s}</a>`).join('')}</div>
  <section>${k=='c'?`<div class="who"><img src="cbum.jpg" width="760" height="996" alt="체육관에 앉아 있는 크리스 범스테드"><div><h2>${A.n}</h2><p class="lead">${A.one}</p><p class="sm dim">사진: Gymshark, <a href="https://commons.wikimedia.org/wiki/File:Chris_Bumstead_on_Gymshark.jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p></div></div>`:`<h2>${A.n}</h2><p class="lead">${A.one}</p>`}${fold('어떤 방식으로 하나',`<p>${A.tx}</p><p>${A.why}</p>${A.ws?`<p>${A.ws.map(x=>src(...x)).join(' · ')}</p>`:k=='s'?`<p>${src('sback',279)} · ${src('nip')}</p>`:''}`)}</section>
@@ -1017,34 +1019,52 @@ const vids=e=>{const all=Object.keys(ATH).map(k=>[k,rank(e,(e.a[k]||[]).filter(a
 /* claude.ai 안에서는 유튜브 창을 넣을 수 없어 링크로 연다. 다른 곳에서 열면 페이지 안에서 저절로 재생하고 그 장면을 반복한다. */
 const play1=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname),LOOP=25,YT='https://www.youtube-nocookie.com';
 let now=null;
+const HOLD=7000;
 const say=(f,o)=>f.contentWindow?.postMessage(JSON.stringify(o),YT),cmd=(func,...args)=>say(now.f,{event:'command',func,args});
-/* 영상 아래 설명 칸. at: 지금 멈춰 있는 순간, 없으면 재생 중 */
-function guide(at){const n=now,p=n.st,g=n.g;if(!g)return;
- if(!p.length){g.insertAdjacentHTML('afterbegin',`<p><b>이 장면에서 볼 것</b></p><p>${n.tx}</p><p class="sm dim">멈춰서 볼 동작을 따로 표시하지 않은 장면이에요.</p>`);return}
- const nx=p[n.n],last=at===p.length-1;
- g.querySelector('.gt').innerHTML=at!=null?`<p class="sm"><b>멈춤 ${at+1} / ${p.length}</b></p><h3>${p[at][1]}</h3><p>${p[at][2]}</p>`:n.free?`<p class="sm dim">멈추지 않고 이 장면을 반복해요.</p>`:`<p class="sm"><b>재생 중</b></p><p>${nx?`다음에 멈출 곳: <b>${nx[1]}</b>`:'처음으로 돌아가요.'}</p>`;
- g.querySelector('.go').hidden=at==null;g.querySelector('.go').textContent=last?'처음부터 다시 보기':'이어서 보기';
+/* 영상 아래 설명 칸. at: 지금 멈춰 있는 순간, 없으면 재생 중. n.held: 사용자가 멈춰 두었다 */
+function guide(at){const n=now,p=n.st,g=n.g;n.at=at;if(!g)return;
+ const nx=p[n.n];
+ g.querySelector('.gt').innerHTML=!p.length?`<p>${n.tx}</p><p class="sm dim">멈춰서 볼 동작을 따로 표시하지 않은 장면이에요.</p>`
+  :at!=null?`<p class="sm"><b>멈춤 ${at+1} / ${p.length}</b>${n.held?'':', 잠시 뒤 저절로 이어져요'}</p><h3>${p[at][1]}</h3><p>${p[at][2]}</p>`
+  :n.free?'<p class="sm dim">멈추지 않고 이 장면을 반복해요.</p>'
+  :`<p class="sm"><b>${n.held?'멈춰 두었어요':'재생 중'}</b></p><p>${nx?`다음에 멈출 곳: <b>${nx[1]}</b>`:'곧 다음 장면으로 넘어가요.'}</p>`;
+ const b=g.querySelector('.go');b.textContent=n.held?'이어서 보기':'여기서 멈춰 두기';b.classList.toggle('on',!!n.held);
  g.querySelectorAll('[data-j]').forEach((b,i)=>b.setAttribute('aria-pressed',i===at))}
-const back=()=>{now.n=0;now.t=Date.now();cmd('seekTo',now.s,true);cmd('playVideo');guide()};
-function halt(i){now.n=i+1;now.t=Date.now();cmd('pauseVideo');cmd('seekTo',now.st[i][0],true);guide(i)}
-function playIn(a){const y=a.closest('section').querySelector('.yt'),s=+a.dataset.s,v='v1' in a.dataset,id=a.dataset.y;if(!y)return;
- const st=(STOPS[a.dataset.p]||[]).slice(1);
- document.querySelectorAll('.yt').forEach(x=>{if(x!=y){x.innerHTML='';x.hidden=true}});document.querySelectorAll('.vid.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+const back=()=>{clearTimeout(now.w);now.n=0;now.held=false;now.t=Date.now();cmd('seekTo',now.s,true);cmd('playVideo');guide()};
+function halt(i,held){const n=now;clearTimeout(n.w);n.n=i+1;n.t=Date.now();n.held=held;cmd('pauseVideo');cmd('seekTo',n.st[i][0],true);guide(i);if(!held)n.w=setTimeout(()=>{if(now==n&&n.f.isConnected)go()},HOLD)}
+/* 멈춘 자리에서 이어 간다. 유튜브 제목이 사라질 시간을 두려고 다음 멈춤 5초 앞에서 다시 튼다 */
+function go(){const n=now,st=n.st;clearTimeout(n.w);n.held=false;n.t=Date.now();if(n.at!=null&&st[n.n])cmd('seekTo',Math.min(st[n.n-1][0],Math.max(n.s,st[n.n][0]-5)),true);cmd('playVideo');guide()}
+/* 한 장면이 끝나면 다음 선수로. 사용자가 고른 장면은 그대로 반복한다 */
+function done(){const l=now.stay||now.free?[]:[...now.y.closest('section').querySelectorAll('.vs .vid[data-y]')];if(l.length<2||now.y.classList.contains('dv'))back();else playIn(l[(l.indexOf(now.a)+1)%l.length])}
+function playIn(a,stay){const sec=a.closest('section'),y=sec.querySelector('.yt'),s=+a.dataset.s,v='v1' in a.dataset,id=a.dataset.y,day=y&&y.classList.contains('dv');if(!y)return;
+ const st=(STOPS[a.dataset.p]||[]).slice(1);if(now)clearTimeout(now.w);
+ document.querySelectorAll('.yt').forEach(x=>{if(x!=y){x.innerHTML='';if(!x.classList.contains('dv'))x.hidden=true}});document.querySelectorAll('.vid.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+ const old=!day&&now&&now.y==y&&now.on&&y.querySelector('iframe'),sound=!!old&&now.sound;
  y.hidden=false;y.classList.toggle('tall',v);
- y.innerHTML=`<iframe title="${esc(a.querySelector('b').textContent)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${YT}/embed/${id}?start=${s}&autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${v?'&loop=1&playlist='+id:''}"></iframe>${a.closest('section').id?'':`<div class="gd">${st.length?`<div class="gt" aria-live="polite"></div><button class="go" hidden></button><div class="gj">${st.map((x,i)=>`<button data-j="${i}"><b>${i+1}</b>${x[1].split(':')[0]}</button>`).join('')}</div><button class="rep" aria-pressed="false">멈추지 않고 반복해서 보기</button>`:''}<button class="snd" aria-pressed="false">소리 켜기</button></div>`}`;
- const f=y.firstChild;now={f,s,st,n:0,t:0,free:!st.length,loop:!!s,g:y.querySelector('.gd'),tx:a.querySelector('.sm').innerHTML};f.onload=()=>say(f,{event:'listening',id:1,channel:'widget'});guide();
- const m=y.querySelector('.snd');if(m)m.onclick=()=>{const on=m.getAttribute('aria-pressed')!='true';m.setAttribute('aria-pressed',on);m.textContent=on?'소리 끄기':'소리 켜기';cmd(on?'unMute':'mute')};
+ if(old)y.querySelector('.gd').remove();
+ else y.innerHTML=`<iframe allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${YT}/embed/${id}?start=${s}&autoplay=1&mute=1&controls=${day?1:0}&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}"></iframe>`;
+ if(!day)y.insertAdjacentHTML('beforeend',`<div class="gd"><p class="gw"><b>${a.querySelector('b').textContent}</b></p><div class="gt"></div><button class="go"></button>${st.length?`<div class="gj">${st.map((x,i)=>`<button data-j="${i}"><b>${i+1}</b>${x[1].split(':')[0]}</button>`).join('')}</div>`:''}<div class="gr">${st.length?'<button class="rep" aria-pressed="false">안 멈추고 반복</button>':''}<button class="snd" aria-pressed="${sound}">${sound?'소리 끄기':'소리 켜기'}</button></div></div>`);
+ const f=y.querySelector('iframe'),n=now={f,y,a,s,st,stay,sound,n:0,t:Date.now(),free:false,g:y.querySelector('.gd'),tx:a.querySelector('.sm').innerHTML};f.title=a.querySelector('b').textContent;
+ if(old){cmd('loadVideoById',{videoId:id,startSeconds:s});n.t+=1500}else f.onload=()=>say(f,{event:'listening',id:1,channel:'widget'});
+ if(day)return;guide();
+ const q=c=>y.querySelector(c);
+ q('.snd').onclick=e=>{const on=n.sound=!n.sound,b=e.currentTarget;b.setAttribute('aria-pressed',on);b.textContent=on?'소리 끄기':'소리 켜기';cmd(on?'unMute':'mute')};
+ q('.go').onclick=()=>{if(n.held)return go();clearTimeout(n.w);n.held=true;cmd('pauseVideo');guide(n.at)};
  if(!st.length)return;
- y.querySelector('.go').onclick=()=>{if(now.n>=st.length)back();else{now.t=Date.now();/* 유튜브 제목이 사라질 시간을 두려고 다음 멈춤 5초 앞에서 다시 튼다 */cmd('seekTo',Math.min(st[now.n-1][0],Math.max(now.s,st[now.n][0]-5)),true);cmd('playVideo');guide()}};
- y.querySelector('.rep').onclick=e=>{now.free=!now.free;e.currentTarget.setAttribute('aria-pressed',now.free);back()};
- /* 아직 재생되지 않았으면 바로 앞에서 틀어 그 자리에 멈추게 한다 */
- y.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=+b.dataset.j;if(now.on)halt(i);else{now.n=i;cmd('seekTo',Math.max(0,st[i][0]-5),true);cmd('playVideo');guide()}})}
+ q('.rep').onclick=e=>{n.free=!n.free;e.currentTarget.setAttribute('aria-pressed',n.free);back()};
+ /* 순간을 직접 고르면 거기 멈춰 둔다. 아직 재생되지 않았으면 바로 앞에서 틀어 그 자리에 멈추게 한다 */
+ y.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=+b.dataset.j;n.free=false;q('.rep').setAttribute('aria-pressed',false);if(n.on)halt(i,true);else{n.n=i;cmd('seekTo',Math.max(0,st[i][0]-5),true);cmd('playVideo');guide()}})}
 addEventListener('message',ev=>{if(ev.origin!=YT||!now||ev.source!=now.f.contentWindow)return;let d;try{d=JSON.parse(ev.data)}catch{return}
- const c=d.info?.currentTime,n=now;if(c==null)return;if(c>n.s+.3)n.on=true;if(Date.now()-n.t<900)return;
- const p=n.free?null:n.st[n.n],end=n.st.length?n.st[n.st.length-1][0]+4:n.s+LOOP;
+ const n=now,c=d.info?.currentTime;if(!d.info||Date.now()-n.t<900||n.y.classList.contains('dv'))return;
+ if(c>n.s+.3)n.on=true;if(n.held||n.at!=null)return;
+ if(d.info.playerState===0&&n.on)return done();
+ if(c==null)return;
+ const p=n.free?null:n.st[n.n],end=n.st.length?n.st[n.st.length-1][0]+4:n.s?n.s+LOOP:1e9;
  if(p&&c>=p[0]-.12&&c<p[0]+3)halt(n.n);
- else if(n.loop||n.st.length){if(c>=end&&c<end+4)back()}});
-addEventListener('click',ev=>{const a=ev.target.closest('a[data-y]');if(!a||!play1)return;ev.preventDefault();playIn(a);a.closest('section').querySelector('.yt').scrollIntoView({block:'nearest'})});
+ else if(c>=end&&c<end+4)done()});
+addEventListener('click',ev=>{const a=ev.target.closest('a[data-y]');if(!a||!play1)return;ev.preventDefault();playIn(a,true);a.closest('section').querySelector('.yt').scrollIntoView({block:'nearest'})});
+/* 분할 화면: 그 날의 영상이 보이면 저절로 튼다 */
+const seen=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting&&!x.target.querySelector('iframe'))playIn(x.target.closest('section').querySelector('.vid[data-y]'))}),{threshold:.6});
 function detail(e){const S=SETS.filter(s=>s.l.includes(e.id)),pn=PARTS.find(x=>x[0]==e.p),h=HOW[e.id],v=vids(e);
  const lb=e.id=='cuff'?['내회전 자세','외회전 자세']:['시작','끝'];
  $('top').innerHTML=`<a class="back" href="#${pn[0]}" id="bk">‹ 뒤로</a><h1>${esc(e.n)}</h1><p>${esc(e.m)}</p>`;
@@ -1085,7 +1105,7 @@ function route(){let h=location.hash.slice(1)||'cbum';
   $('m').innerHTML=v=='p'?part(h):v=='b'?basics():athlete(ak||'c');home=v=='a'?ATH[ak||'c'].k:h;
   if(v=='p'){res(h);$('q').oninput=x=>{query=x.target.value;res(h)}}}
  if(document.querySelector('.flip')&&!on)hold(0);
- if(e&&play1){const a=document.querySelector('.vid[data-y]');if(a)playIn(a)}
+ if(play1){if(now)clearTimeout(now.w);now=null;seen.disconnect();document.querySelectorAll('.dv').forEach(x=>seen.observe(x));if(e){const a=document.querySelector('.vid[data-y]');if(a)playIn(a)}}
  watch();up=true;const st=document.querySelector('.stg');if(st)new IntersectionObserver(l=>up=l[0].isIntersecting).observe(st);
  scrollTo(0,e?0:prev!==h&&by[prev]?pos[h]||0:0);prev=h}
 addEventListener('hashchange',route);

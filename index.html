@@ -999,6 +999,9 @@ const STOPS={
 'mtX-B5gbgmM@20':[49,[56.5,'무릎을 편 채 발목만 움직여요','종아리 모양이 변하는 것을 봐요.'],[60,'무릎을 펴고 엉덩이에 힘을 줘요','화면 글에 나온 요령이에요. 몸이 흔들리지 않아 종아리에 힘이 모여요.']],
 '69AeQ9cxheo@0':[0,[6,'허벅지 안쪽으로 모으는 기구예요','등을 기대고 앉아 다리를 벌렸다가 모아요.']],
 '-klXe4SzIiA@0':[0,[6,'무릎을 굽힌 채 발꿈치를 움직여요','무릎이 굽어 있으면 종아리 깊은 쪽 근육을 더 써요.']]};
+/* 앞부분 없이 동작 바로 앞(약 3초)에서 시작한다. 절반 속도라 멈출 때쯤 유튜브 제목이 사라진다 */
+const LEAD=2.5;
+for(const p of Object.values(STOPS))p[0]=Math.max(0,Math.floor(p[1][0]-LEAD));
 /* 같은 장면이지만 이 운동의 멈춤 설명이 아닌 것 */
 const NOSTOP=new Set(['pushdown:ynbS3UZT2O8@784']);
 /* 유튜브에 올라온 달. 예전 영상을 다시 올린 것은 뺐다 */
@@ -1014,7 +1017,7 @@ const SHORT={rdl:[['s','NhO4Et6qzj0']],hammer:[['c','wAls1LQfqqg']],'cable-curl'
 /* 멈춰서 볼 동작이 있는 장면을 먼저, 그중 최신 영상을 먼저 */
 const rank=(e,l)=>[...l].sort((a,b)=>{const p=stopOf(e,a),q=stopOf(e,b);return !!q-!!p||(WHEN[b[2]]||0)-(WHEN[a[2]]||0)||(q?q.length:0)-(p?p.length:0)});
 const vids=e=>{const all=Object.keys(ATH).map(k=>[k,rank(e,(e.a[k]||[]).filter(a=>SRC[a[2]].y&&a[3]))]).filter(x=>x[1].length),more=all.flatMap(([k,l])=>l.slice(1).map(a=>vid1(k,a,e)));
- const first=all.length?all.map(([k,l])=>vid1(k,l[0],e)):(SHORT[e.id]||[]).map(([k,y])=>card(y,0,'https://www.youtube.com/shorts/'+y,`${ATH[k].s} 짧은 영상`,'다른 채널이 짧게 잘라 올린 영상이에요.',1,STOPS[y+'@0']&&y+'@0'));
+ const first=all.length?all.map(([k,l])=>vid1(k,l[0],e)):(SHORT[e.id]||[]).map(([k,y])=>card(y,STOPS[y+'@0']?.[0]||0,'https://www.youtube.com/shorts/'+y,`${ATH[k].s} 짧은 영상`,'다른 채널이 짧게 잘라 올린 영상이에요.',1,STOPS[y+'@0']&&y+'@0'));
  return`<section><h2>선수 실제 영상</h2>${first.length?`<div class="yt" hidden></div><div class="two vs">${first.join('')}</div>${play1?'':'<p class="sm dim">누르면 유튜브에서 그 장면부터 열려요.</p>'}${more.length?fold(`다른 장면 ${more.length}개`,more.join('')):''}`:'<p>세 선수가 이 운동을 하는 영상은 찾지 못했어요. 아래 3D 동작을 보고 따라 하세요.</p>'}</section>`};
 /* claude.ai 안에서는 유튜브 창을 넣을 수 없어 링크로 연다. 다른 곳에서 열면 페이지 안에서 저절로 재생하고 그 장면을 반복한다. */
 const play1=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname),LOOP=25,YT='https://www.youtube-nocookie.com';
@@ -1027,15 +1030,16 @@ function guide(at){const n=now,p=n.st,g=n.g;n.at=at;if(!g)return;
  g.querySelector('.gt').innerHTML=!p.length?`<p>${n.tx}</p><p class="sm dim">멈춰서 볼 동작을 따로 표시하지 않은 장면이에요.</p>`
   :at!=null?`<p class="sm"><b>멈춤 ${at+1} / ${p.length}</b>${n.held?'':', 잠시 뒤 저절로 이어져요'}</p><h3>${p[at][1]}</h3><p>${p[at][2]}</p>`
   :n.free?'<p class="sm dim">멈추지 않고 이 장면을 반복해요.</p>'
-  :`<p class="sm"><b>${n.held?'멈춰 두었어요':'재생 중'}</b></p><p>${nx?`다음에 멈출 곳: <b>${nx[1]}</b>`:'곧 다음 장면으로 넘어가요.'}</p>`;
+  :`<p class="sm"><b>${n.held?'멈춰 두었어요':'재생 중, 절반 속도'}</b></p><p>${nx?`다음에 멈출 곳: <b>${nx[1]}</b>`:'곧 다음 장면으로 넘어가요.'}</p>`;
  const b=g.querySelector('.go');b.textContent=n.held?'이어서 보기':'여기서 멈춰 두기';b.classList.toggle('on',!!n.held);
  g.querySelectorAll('[data-j]').forEach((b,i)=>b.setAttribute('aria-pressed',i===at))}
 const back=()=>{clearTimeout(now.w);now.n=0;now.held=false;now.t=Date.now();cmd('seekTo',now.s,true);cmd('playVideo');guide()};
 function halt(i,held){const n=now;clearTimeout(n.w);n.n=i+1;n.t=Date.now();n.held=held;cmd('pauseVideo');cmd('seekTo',n.st[i][0],true);guide(i);if(!held)n.w=setTimeout(()=>{if(now==n&&n.f.isConnected)go()},HOLD)}
-/* 멈춘 자리에서 이어 간다. 유튜브 제목이 사라질 시간을 두려고 다음 멈춤 5초 앞에서 다시 튼다 */
-function go(){const n=now,st=n.st;clearTimeout(n.w);n.held=false;n.t=Date.now();if(n.at!=null&&st[n.n])cmd('seekTo',Math.min(st[n.n-1][0],Math.max(n.s,st[n.n][0]-5)),true);cmd('playVideo');guide()}
-/* 한 장면이 끝나면 다음 선수로. 사용자가 고른 장면은 그대로 반복한다 */
-function done(){const l=now.stay||now.free?[]:[...now.y.closest('section').querySelectorAll('.vs .vid[data-y]')];if(l.length<2||now.y.classList.contains('dv'))back();else playIn(l[(l.indexOf(now.a)+1)%l.length])}
+/* 다음 순간의 바로 앞부터 절반 속도로 이어 간다 */
+const rate=()=>cmd('setPlaybackRate',now.st.length&&!now.free?.5:1);
+function go(){const n=now;clearTimeout(n.w);n.held=false;n.t=Date.now();if(n.at!=null&&n.st[n.n])cmd('seekTo',Math.max(n.s,n.st[n.n][0]-LEAD),true);cmd('playVideo');guide()}
+/* 한 장면이 끝나면 다음 선수의 운동 장면으로(말만 하는 장면은 건너뛴다). 사용자가 고른 장면은 그대로 반복한다 */
+function done(){const l=now.stay||now.free?[]:[...now.y.closest('section').querySelectorAll('.vs .vid[data-p]')];if(!l.length||l.length==1&&l[0]==now.a||now.y.classList.contains('dv'))back();else playIn(l[(l.indexOf(now.a)+1)%l.length])}
 function playIn(a,stay){const sec=a.closest('section'),y=sec.querySelector('.yt'),s=+a.dataset.s,v='v1' in a.dataset,id=a.dataset.y,day=y&&y.classList.contains('dv');if(!y)return;
  const st=(STOPS[a.dataset.p]||[]).slice(1);if(now)clearTimeout(now.w);
  document.querySelectorAll('.yt').forEach(x=>{if(x!=y){x.innerHTML='';if(!x.classList.contains('dv'))x.hidden=true}});document.querySelectorAll('.vid.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');
@@ -1051,17 +1055,18 @@ function playIn(a,stay){const sec=a.closest('section'),y=sec.querySelector('.yt'
  q('.snd').onclick=e=>{const on=n.sound=!n.sound,b=e.currentTarget;b.setAttribute('aria-pressed',on);b.textContent=on?'소리 끄기':'소리 켜기';cmd(on?'unMute':'mute')};
  q('.go').onclick=()=>{if(n.held)return go();clearTimeout(n.w);n.held=true;cmd('pauseVideo');guide(n.at)};
  if(!st.length)return;
- q('.rep').onclick=e=>{n.free=!n.free;e.currentTarget.setAttribute('aria-pressed',n.free);back()};
+ q('.rep').onclick=e=>{n.free=!n.free;e.currentTarget.setAttribute('aria-pressed',n.free);rate();back()};
  /* 순간을 직접 고르면 거기 멈춰 둔다. 아직 재생되지 않았으면 바로 앞에서 틀어 그 자리에 멈추게 한다 */
- y.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=+b.dataset.j;n.free=false;q('.rep').setAttribute('aria-pressed',false);if(n.on)halt(i,true);else{n.n=i;cmd('seekTo',Math.max(0,st[i][0]-5),true);cmd('playVideo');guide()}})}
+ y.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=+b.dataset.j;n.free=false;rate();q('.rep').setAttribute('aria-pressed',false);if(n.on)halt(i,true);else{n.n=i;cmd('seekTo',Math.max(s,st[i][0]-LEAD),true);cmd('playVideo');guide()}})}
 addEventListener('message',ev=>{if(ev.origin!=YT||!now||ev.source!=now.f.contentWindow)return;let d;try{d=JSON.parse(ev.data)}catch{return}
  const n=now,c=d.info?.currentTime;if(!d.info||Date.now()-n.t<900||n.y.classList.contains('dv'))return;
- if(c>n.s+.3)n.on=true;if(n.held||n.at!=null)return;
+ if(c>n.s+.3&&!n.on){n.on=true;rate()}if(n.held||n.at!=null)return;
  if(d.info.playerState===0&&n.on)return done();
  if(c==null)return;
- const p=n.free?null:n.st[n.n],end=n.st.length?n.st[n.st.length-1][0]+4:n.s?n.s+LOOP:1e9;
+ const st=n.st,p=n.free?null:st[n.n];
+ const e=st.length?st[st.length-1][0]+1.5:n.s?n.s+LOOP:1e9;
  if(p&&c>=p[0]-.12&&c<p[0]+3)halt(n.n);
- else if(c>=end&&c<end+4)done()});
+ else if(c>=e&&c<e+6)done()});
 addEventListener('click',ev=>{const a=ev.target.closest('a[data-y]');if(!a||!play1)return;ev.preventDefault();playIn(a,true);a.closest('section').querySelector('.yt').scrollIntoView({block:'nearest'})});
 /* 분할 화면: 그 날의 영상이 보이면 저절로 튼다 */
 const seen=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting&&!x.target.querySelector('iframe'))playIn(x.target.closest('section').querySelector('.vid[data-y]'))}),{threshold:.6});
@@ -1105,7 +1110,7 @@ function route(){let h=location.hash.slice(1)||'cbum';
   $('m').innerHTML=v=='p'?part(h):v=='b'?basics():athlete(ak||'c');home=v=='a'?ATH[ak||'c'].k:h;
   if(v=='p'){res(h);$('q').oninput=x=>{query=x.target.value;res(h)}}}
  if(document.querySelector('.flip')&&!on)hold(0);
- if(play1){if(now)clearTimeout(now.w);now=null;seen.disconnect();document.querySelectorAll('.dv').forEach(x=>seen.observe(x));if(e){const a=document.querySelector('.vid[data-y]');if(a)playIn(a)}}
+ if(play1){if(now)clearTimeout(now.w);now=null;seen.disconnect();document.querySelectorAll('.dv').forEach(x=>seen.observe(x));if(e){const a=document.querySelector('.vs .vid[data-p]')||document.querySelector('.vid[data-y]');if(a)playIn(a)}}
  watch();up=true;const st=document.querySelector('.stg');if(st)new IntersectionObserver(l=>up=l[0].isIntersecting).observe(st);
  scrollTo(0,e?0:prev!==h&&by[prev]?pos[h]||0:0);prev=h}
 addEventListener('hashchange',route);

@@ -1136,7 +1136,7 @@ const MINE=new Set(['DWIRywufvvc','zOTRZFxgvvw','7m1mY49Hdls']);
 const HOST=new Set([954,990,895,320,1095,1125,442,455,522,707,735,835,860]);
 const own1=(e,k)=>(SHORT[e.id]||[]).filter(x=>x[0]==k).map(([,y])=>card(y,STOPS[y+'@0']?.[0]||0,'https://www.youtube.com/shorts/'+y,`${ATH[k].s} 짧은 영상`,MINE.has(y)?'씨범 채널에 올라온 영상이에요.':'다른 채널이 짧게 잘라 올린 영상이에요.',1,STOPS[y+'@0']&&y+'@0'));
 const vids=e=>{const all=Object.keys(ATH).map(k=>[...own1(e,k),...rank(e,(e.a[k]||[]).filter(a=>SRC[a[2]].y&&a[3]&&!(a[2]=='jesse'&&HOST.has(a[3])))).map(a=>vid1(k,a,e))]).filter(l=>l.length),more=all.flatMap(l=>l.slice(1)),first=all.map(l=>l[0]);
- return`<section><h2>선수 실제 영상</h2>${first.length?`<div class="yt" hidden></div><div class="two vs">${first.join('')}</div>${play1?'':'<p class="sm dim">누르면 유튜브에서 그 장면부터 열려요.</p>'}${more.length?fold(`다른 장면 ${more.length}개`,more.join('')):''}`:'<p>세 선수가 이 운동을 하는 영상은 찾지 못했어요. 아래 3D 동작을 보고 따라 하세요.</p>'}</section>`};
+ return`<section><h2>선수 실제 영상</h2>${first.length?`<div class="yt" hidden></div><div class="two vs">${first.join('')}</div>${play1?'':'<p class="key"><b>이 화면에서는 영상이 안 나와요</b>여기는 유튜브 재생이 막혀 있어요. 위 버튼을 누르면 유튜브에서 그 장면부터 열려요.</p>'}${more.length?fold(`다른 장면 ${more.length}개`,more.join('')):''}`:'<p>세 선수가 이 운동을 하는 영상은 찾지 못했어요. 아래 3D 동작을 보고 따라 하세요.</p>'}</section>`};
 /* claude.ai 안에서는 유튜브 창을 넣을 수 없어 링크로 연다. 다른 곳에서 열면 페이지 안에서 저절로 재생하고 그 장면을 반복한다. */
 const play1=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname),LOOP=25,YT='https://www.youtube-nocookie.com';
 let now=null;

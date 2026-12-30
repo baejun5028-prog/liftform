@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>세 선수 운동 분석</title>
+<meta name="claude:search" content="씨범(크리스 범스테드), 샘 슐렉, 데이비드 레이드의 운동 자세를 정리한 한국어 헬스 참고서. 360도로 돌려 보는 3D 근육 동작을 보며 세 단계로 따라 하고, 선수 영상은 해당 시간부터 연다. 선수별 분할표와 부위별 영상 링크, 선수별·운동별 전환, 외회전·내회전 그림 용어집, 가동 범위, 호흡, 운동하는 이유와 슈퍼세트로 묶는 이유가 있다.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--red:light-dark(#c9251c,#a81c15);--deep:light-dark(#8f1610,#6f110c);--bg:light-dark(#fff,#1b1211);--soft:light-dark(#f6efee,#2a1c1a);--ink:light-dark(#1d1514,#f7eeec);--dim:light-dark(#65514e,#c4aeaa);--line:light-dark(#e2d3d1,#46322f);--link:light-dark(#a81c15,#ff9d94);--blue:light-dark(#0f55b8,#8fbdff);--yel:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,.big{font-family:"Black Han Sans","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1.12;margin:0}
+h1{font-size:clamp(30px,8vw,48px)}h2{font-size:clamp(25px,6vw,34px)}h3{font-size:18px;margin:0;line-height:1.4}
+p{margin:0}a{color:var(--link)}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--red);color:#fff}header :focus-visible{outline-color:#fff}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--deep);border-radius:12px;padding:4px;gap:4px}
+.seg a{min-height:44px;display:grid;place-items:center;border-radius:9px;color:#fff;text-decoration:none;font-weight:700}
+.seg a[aria-current]{background:#fff;color:#a81c15}
+#top{padding-block:18px 14px;display:grid;gap:12px}
+#stage{display:grid;gap:4px;padding-bottom:16px}
+#stage svg{width:100%;height:auto;max-height:44vh;display:block}
+.cap{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.phase{font-weight:700;font-size:18px}
+.ctl{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center}
+.ctl button{width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#a81c15;display:grid;place-items:center}
+.ctl svg{width:20px!important;height:20px!important}
+input[type=range]{width:100%;height:44px;accent-color:#fff;margin:0}
+.ends{display:flex;justify-content:space-between;font-size:14px;padding-left:56px;margin-top:-8px}
+.go{color:#fff;font-weight:700;min-height:44px;display:inline-flex;align-items:center}
+main{padding-block:22px 56px;display:grid;gap:26px}
+.row{display:flex;gap:8px;overflow-x:auto;padding:3px;margin:-3px;scrollbar-width:none}
+.row a{flex:none;min-height:44px;padding:0 16px;display:flex;align-items:center;border-radius:22px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600}
+.row a[aria-current]{background:var(--ink);color:var(--bg)}
+#q{width:100%;min-height:48px;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.dim{color:var(--dim)}.sm{font-size:14px;line-height:1.5}
+.why{background:var(--soft);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 28px;margin:0;padding:0;list-style:none}
+.it{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:80px}
+.it svg{width:84px;height:66px;background:var(--red);border-radius:10px}
+.it b{display:block;font-size:17px;line-height:1.35}
+.tie{background:var(--soft);border-radius:14px;padding:10px 14px 4px;margin-block:10px;grid-column:1/-1}
+.tie .it:last-child{border:0}
+section{display:grid;gap:12px}
+.two{display:grid;gap:14px 32px}
+dl{margin:0;display:grid}dl div{padding:12px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:700;font-size:15px;color:var(--link)}dd{margin:0}
+.rng{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rng div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.rng b{display:block;font-size:14px;color:var(--link)}
+.n{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;background:var(--soft);color:var(--ink)}
+.own{background:var(--ink);color:var(--bg)}.see,.talk{background:var(--blue);color:var(--bg)}
+.src{display:inline-block;font-size:14px;padding-block:10px;margin-bottom:-8px}
+.back{color:#fff;font-weight:700;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.rot{background:#fff;color:#a81c15;font-weight:700;border-radius:8px;padding:2px 10px;font-size:15px}
+.dw{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.dw svg{width:100%;background:var(--red);border-radius:12px}
+[hidden]{display:none!important}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}.hd{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center}#stage svg{max-height:330px}#stage{padding-top:14px}.dw{grid-template-columns:repeat(4,1fr)}}
+#top{padding-block:18px 18px}
+.lead{font-size:19px;line-height:1.5;font-weight:600}
+.pic{display:block;position:relative;margin:auto;max-width:100%}
+.pic img,.pic>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg.pic{position:static;width:100%;height:100%}
+.flip,.th,.tp figure{background:#f4f3f1;color:#1d1514}
+.flip{border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.stg{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stg:active{cursor:grabbing}.stg canvas,.stg svg{display:block;width:100%;height:min(52vh,460px)}
+#ld{position:absolute;inset:45% 0 auto;text-align:center;font-weight:600}.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:14px;color:#3d312f;font-weight:600;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 9px #fff;pointer-events:none}.used .hint{visibility:hidden}
+.vw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 8px 8px}.vw button{grid-column:span 2;min-height:46px;border:1.5px solid #cfc8c5;border-radius:10px;background:#fff;color:#1d1514;font-weight:700}.vw button:nth-child(n+4){grid-column:span 3}.vw button[aria-pressed=true]{background:#1d1514;border-color:#1d1514;color:#fff}
+.scr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:4px 14px 0;background:#e6e3e0;font-size:14px;font-weight:600}.scr input{width:100%;height:44px;margin:0;accent-color:#a81c15}
+.mus{display:flex;flex-wrap:wrap;gap:2px 18px;padding:4px 14px 12px;background:#e6e3e0;font-size:15px}.mus span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;background:#cc1a12}.mus .m2::before{background:#ec7a62}
+.fb{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;padding:8px;background:#e6e3e0}
+.fb button{min-height:48px;border:0;border-radius:10px;background:transparent;color:#1d1514;font-weight:700;font-size:17px;padding:0 14px}
+.fb button[aria-pressed=true]{background:#a81c15;color:#fff}
+.fb button[data-p]{background:#fff;font-size:15px}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 8px 0;background:#e6e3e0}
+.ph>div{position:relative;overflow:hidden;border-radius:10px;background:#fff;color:#1d1514;padding:8px 12px;min-height:62px;font-size:15px;line-height:1.4}
+.ph b,.ph span{position:relative;display:block}.ph b{font-size:17px}.ph i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:#ffb3ab}.ph .ret i{background:#a9cbff}
+.st li{border-radius:12px;box-shadow:0 0 0 0 transparent}.st li.on{background:var(--soft);box-shadow:0 0 0 8px var(--soft)}
+.sub{grid-column:1/-1;margin:8px 0 12px}.tie .why{background:var(--bg);margin:6px 0 10px}
+.st{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:14px}
+.st li{counter-increment:s;display:block;position:relative;padding-left:46px;font-size:19px;line-height:1.5;min-height:34px}
+.st li::before{content:counter(s);position:absolute;left:0;top:-1px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px}
+.key{background:var(--yel);color:#1d1514;border-radius:14px;padding:12px 16px;font-size:18px;line-height:1.5}.key b{display:block;font-size:14px}
+.key .tm{color:#7a130d}
+.tm{border:0;background:none;padding:6px 0;margin:-6px 0;font-weight:600;color:var(--link);text-decoration:underline dotted 2px;text-underline-offset:4px}
+.vid{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--soft);border-radius:14px;padding:12px 14px;min-height:64px}
+.vid>svg{width:48px;height:48px;padding:14px;border-radius:50%;background:var(--red);color:#fff}.vid b{display:block}
+.vs{gap:10px 20px}
+details{border:1px solid var(--line);border-radius:14px}summary{min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px;flex:none}details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.fd{padding:2px 16px 18px;display:grid;gap:12px}
+.it{grid-template-columns:96px 1fr;min-height:108px}
+.th{display:grid;place-items:center;width:96px;height:92px;border-radius:12px;padding:5px;overflow:hidden}.th .pic{width:88px;height:84px}
+.it .th svg{background:none;border-radius:0}
+.tp{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tp figure{margin:0;border-radius:14px;padding:12px;display:grid;gap:8px;align-content:space-between}.tp .pic{display:block;width:100%;height:230px}.rg .pic{height:min(300px,58vw)}.rg figcaption{text-align:left}.wh{font-size:17px}.ck{color:#00693a;font-size:18px;line-height:1.35;margin-bottom:4px}.tp figure:only-child{grid-column:1/-1}
+figcaption{font-size:15px;line-height:1.45;text-align:center}figcaption b{display:block}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.tb{display:flex;gap:14px;align-items:center;text-align:left;border:0;background:var(--soft);border-radius:14px;padding:10px 14px;min-height:64px}.tb b{display:block;font-size:17px}.tb .th{width:72px;height:72px;flex:none}.tb .th .pic{width:64px;height:64px}
+dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));max-height:86vh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgb(0 0 0/.55)}
+#db{padding:22px 20px 8px;display:grid;gap:12px;font-size:17px}#dx{margin:8px 20px 20px;width:calc(100% - 40px);min-height:50px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700}
+@media(min-width:760px){.hero{grid-template-columns:1fr 1fr;align-items:start}.tp.four{grid-template-columns:repeat(4,1fr)}}
+.hero{display:grid;gap:24px 36px}
+.yt iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px;background:#000}.yt{max-width:760px}.yt.tall iframe{aspect-ratio:9/16;max-height:70vh;width:min(100%,39vh);margin:auto}
+.rep{margin-top:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}.rep[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.gd{display:grid;gap:12px;margin-top:10px;padding:16px;border-radius:14px;background:var(--soft)}.gd p,.gd h3{margin:0}.gt{display:grid;gap:6px;min-height:104px;align-content:start}.gt h3{font-size:20px;line-height:1.35}.go{display:block;width:100%;padding:0 12px;min-height:52px;text-align:center;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:18px;font-weight:700}.go[hidden]{display:none}.gj{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.gj button{display:flex;gap:8px;align-items:center;min-height:48px;padding:6px 12px;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);line-height:1.3;font-size:15px}.gj [aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}.gd .rep,.gd .snd{margin:0;width:100%;min-height:48px;text-align:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}.yt.tall iframe{width:auto;max-height:none;height:min(52vh,440px)}.vid.on{box-shadow:inset 0 0 0 2.5px var(--red)}
+.who{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:16px;align-items:center}.who img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px;display:block}.who>div{display:grid;gap:8px}
+.sp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px 6px}.sp li{display:grid}
+.sp button,.off{display:grid;align-content:start;justify-items:center;gap:3px;border:0;border-radius:12px;background:var(--soft);padding:6px 4px 8px;text-align:center;line-height:1.3;font-size:15px}.sp .sm{font-size:13px;line-height:1.3}
+.sp .th{width:100%;height:72px;border-radius:9px}.sp .th .pic{width:100%;height:64px}.off{background:none;border:1.5px dashed var(--line);align-content:center;color:var(--dim)}
+section[id^=day]:focus{outline:0}
+@media(min-width:760px){.who{grid-template-columns:220px 1fr}.sp{gap:12px}.sp .th{height:120px}.sp .th .pic{height:110px}.sp button{font-size:17px}.sp .sm{font-size:14px}}
+</style></head><body>
+<header><div class="w" id="top"></div></header>
+<main class="w" id="m"></main>
+<dialog id="dlg" aria-labelledby="dh"><div id="db"></div><button id="dx">닫기</button></dialog>
+<script src="moves3d.js"></script>
+<script src="body3d.js"></script>
+<script>
+// 출처. y = 유튜브(시간 링크 가능), 나머지는 기사·연구
+const SRC={
+ jesse:{n:'씨범 인생 운동 10가지 (Jesse James West)',y:'mtX-B5gbgmM'},
+ cchest:{n:'씨범 가슴·삼두 운동 영상',y:'ynbS3UZT2O8'},
+ cleg:{n:'씨범 하루 두 번 하체 영상',y:'JI9V8ZftzFA'},
+ csh:{n:'씨범 어깨·팔 영상 (코치 하니 람보드)',y:'_seFilL9FtA'},
+ shreve:{n:'씨범 어깨 자세 해설 (코치 Jonni Shreve)',y:'Bomade-hqkk'},
+ three:{n:'씨범·슐렉·레이드 합동 등 운동',y:'9551ymfFXdA'},
+ sback:{n:'슐렉 등·이두 영상',y:'ya79WDwwu-c'},
+ sleg:{n:'슐렉 하체 영상',y:'_WgMuxOeDEQ'},
+ schest:{n:'슐렉 가슴 영상',y:'_M3hFAFMdHc'},
+ sarm:{n:'슐렉 팔 영상',y:'MLt1X_k95dA'},
+ lbench:{n:'레이드 벤치프레스 팁',y:'xZTkjWoFsok'},
+ lpr:{n:'레이드 벤치·스쿼트 기록 영상',y:'347NLFcNFXY'},
+ lpull:{n:'레이드 당기기 운동 (2014)',y:'lxSgvXL7W6M'},
+ ldead:{n:'레이드 데드리프트 설명 (다시 올라온 영상)',y:'NwBEFDy3diY'},
+ ldup:{n:'레이드 DUP 설명',y:'c6a-WDbEHPU'},
+ bbTempo:{n:'BarBend: 씨범 가슴·삼두 템포',u:'https://barbend.com/news/chris-bumstead-tempo-training-chest-triceps-hypertrophy/'},
+ bbChest:{n:'BarBend: 씨범 가슴·등',u:'https://barbend.com/news/train-chest-and-back-like-chris-bumstead/'},
+ bbSh:{n:'BarBend: 씨범 어깨',u:'https://barbend.com/news/chris-bumstead-delts-shoulder-workout/'},
+ bbArm:{n:'BarBend: 씨범 등·팔',u:'https://barbend.com/news/chris-bumstead-new-high-volume-back-and-arm-routine/'},
+ gsC:{n:'Gymshark: 씨범 등 운동',u:'https://www.gymshark.com/blog/article/cbum-back-workout'},
+ fvC:{n:'FitnessVolt: 씨범 2019 루틴',u:'https://fitnessvolt.com/chris-bumstead-workout/'},
+ giLeg:{n:'Generation Iron: 슐렉 하체',u:'https://generationiron.com/sam-sulek-leg-workout/'},
+ fvLeg:{n:'FitnessVolt: 슐렉 하체',u:'https://fitnessvolt.com/sam-suleks-controlled-leg-workout-off-season/'},
+ bbSch:{n:'BarBend: 슐렉 가슴 기법',u:'https://barbend.com/news/sam-sulek-larry-wheels-5-chest-training-techniques/'},
+ giBack:{n:'Generation Iron: 슐렉 등',u:'https://generationiron.com/bodybuilder-back-sam-sulek/'},
+ bbSarm:{n:'BarBend: 슐렉 팔',u:'https://barbend.com/news/sam-sulek-20-inch-arm-workout/'},
+ bbSarm2:{n:'BarBend: 슐렉 프로 데뷔 후 팔',u:'https://barbend.com/news/sam-sulek-first-arm-workout-ifbb-pro/'},
+ nip:{n:'BarBend: 제프 니파드의 슐렉 분석',u:'https://barbend.com/news/jeff-nippard-analyzes-sam-sulek-training/'},
+ spC:{n:'FitnessVolt: 씨범 2023 분할',u:'https://fitnessvolt.com/chris-bumstead-current-workout-split-2023-olympia'},
+ spC0:{n:'FitnessVolt: 씨범 2020 분할',u:'https://fitnessvolt.com/chris-bumstead-olympia-training-split'},
+ spC4:{n:'Generation Iron: 씨범 2023년 말 복귀 분할',u:'https://generationiron.com/chris-bumstead-off-season/'},
+ spS:{n:'SET FOR SET: 슐렉 분할',u:'https://www.setforset.com/blogs/news/sam-sulek-training-program'},
+ spS2:{n:'Boxlife: 슐렉 5~6일 분할',u:'https://boxlifemagazine.com/sam-sulek-high-volume-failure-training/'},
+ gsL:{n:'Gymshark: 레이드 운동',u:'https://www.gymshark.com/blog/article/david-laid-workout'},
+ rp:{n:'Boxlife: 레이드 자세 평가 요약',u:'https://boxlifemagazine.com/david-laid-2/'},
+ rSuper:{n:'슈퍼세트 메타분석 2025',u:'https://doi.org/10.1007/s40279-025-02176-8'},
+ rDrop:{n:'드롭세트 메타분석 2023',u:'https://doi.org/10.1186/s40798-023-00620-5'},
+ rTri:{n:'머리 위 삼두 운동 연구 2023',u:'https://doi.org/10.1080/17461391.2022.2100279'},
+ rHam:{n:'앉은 vs 엎드린 레그컬 연구 2021',u:'https://doi.org/10.1249/MSS.0000000000002523'},
+ rCalf:{n:'선 vs 앉은 카프레이즈 연구 2023',u:'https://doi.org/10.3389/fphys.2023.1272106'},
+ rPer:{n:'주기화 메타분석 2022',u:'https://doi.org/10.1007/s40279-021-01636-1'},
+ rSq:{n:'스쿼트 깊이 연구 2019',u:'https://doi.org/10.1007/s00421-019-04181-y'},
+ rExt:{n:'레그익스텐션 엉덩이 각도 연구 2025',u:'https://doi.org/10.1080/02640414.2024.2444713'},
+ rRom:{n:'가동 범위 문헌고찰 2023',u:'https://doi.org/10.1519/JSC.0000000000004415'},
+ rLat:{n:'덤벨 vs 케이블 레터럴 연구 2025',u:'https://doi.org/10.3389/fphys.2025.1611468'},
+ rCurl:{n:'프리처 vs 뒤로 뺀 컬 연구 2025',u:'https://doi.org/10.1002/ejsc.12279'},
+ rInc:{n:'벤치 각도 근전도 연구 2010',u:'https://doi.org/10.1519/JSC.0b013e3181ddfae7'},
+ rCan:{n:'어깨 회전과 삼각근 근전도 연구 2007',u:'https://pubmed.ncbi.nlm.nih.gov/18174934/'},
+ rBench:{n:'벤치프레스 어깨 부담 연구 2024',u:'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11224528/'},
+ rBreath:{n:'숨 참기와 혈압 연구',u:'https://pubmed.ncbi.nlm.nih.gov/7741618/'}
+};
+const PARTS=[['chest','가슴'],['back','등'],['shoulder','어깨'],['biceps','이두'],['triceps','삼두'],['legs','하체']];
+const BR={
+ push:'내릴 때 코로 들이마시고, 밀어 올리면서 내쉬어요.',
+ pull:'당기면서 내쉬고, 팔을 펴며 돌아갈 때 들이마셔요.',
+ heavy:'내려가기 전에 크게 들이마셔 배에 힘을 채우고, 가장 힘든 구간을 지나며 내쉬어요.'
+};
+/* 운동. f: 그림(r=side|front|top, a=자세 시작/끝, 장비)
+   a: 선수별 근거 [종류, 내용, 출처, 초]  own=본인 말 see=영상에서 봄 coach=코치 설명 art=기사 */
+const EX=[
+{id:'bench',n:'바벨 벤치프레스',p:'chest',m:'가슴, 앞어깨, 삼두',r:'어깨: 과한 내회전 피하기',
+ f:{r:'side',a:[[112,112,186,60,-90,10,100],[112,112,186,-90,-90,10,100]],eq:['bar'],pad:1},
+ why:'가슴·앞어깨·삼두를 한 번에 가장 무겁게 쓸 수 있어요. 무게를 조금씩 올리며 힘이 느는지 확인하기도 쉬워서 밀기 운동의 기준이 돼요.',wr:['rInc'],
+ st:'눈이 바 바로 아래에 오게 눕고, 날개뼈를 뒤로 모아 아래로 내려요. 발은 바닥에 단단히 붙여요.',
+ ro:'팔꿈치를 옆으로 완전히 벌리지 말고 몸통과 45~60도쯤으로 둬요. 어깨가 앞으로 말리는 내회전 자세로 밀지 않아요. 정답 각도가 증명된 건 아니라서 안 아픈 각도가 우선이에요.',
+ lo:'바가 가슴 아래쪽에 가볍게 닿는 곳',hi:'팔꿈치가 펴지는 곳. 어깨까지 앞으로 밀어내지 않아요.',br:BR.push+' 아주 무거운 1~3회는 잠깐 숨을 채우고 버텨도 돼요.',te:'2~3초 내리고 1초에 올리기',mi:'날개뼈가 풀린 채 밀기, 바를 튕기기, 발이 떠 있기',rs:['rBench'],
+ a:{d:[['own','날개뼈를 뒤와 아래로 꼬집듯 모으고 등을 아치로 세워요. 이렇게 하면 바가 움직이는 거리도 짧아진다고 설명해요.','lbench',95],
+  ['own','바를 바닥과 수직으로만 내리면 팔꿈치가 벌어져 어깨가 부담된대요. 팔꿈치를 붙이고 살짝 곡선으로 내려요.','lbench',171],
+  ['own','바가 가슴에 닿고 미는 순간에 맞춰 발로 바닥을 세게 밀어요. 다리 힘이 먼저 나가면 안 돼요.','lbench',240],
+  ['see','가슴에 닿자마자 바로 밀어요. 한 번에 약 2초이고 팔을 끝까지 펴요.','lpr',198]],
+  c:[['art','2019년 밀기 날에 5~8회 2세트와 10~12회 1세트로 했어요. 최근에는 인클라인 덤벨이 중심이에요.','fvC']],
+  s:[]}},
+{id:'incline-press',n:'인클라인 덤벨 프레스',p:'chest',m:'윗가슴, 앞어깨, 삼두',r:'어깨: 팔꿈치 붙이고 중립에 가깝게',
+ f:{r:'side',a:[[108,114,215,75,-90,6,95],[108,114,215,-88,-90,6,95]],eq:['db'],pad:1},
+ why:'벤치를 세우면 윗가슴을 더 써요. 근전도 연구에서 44도 각도가 평평한 벤치보다 윗가슴 활동이 컸어요. 덤벨은 바에 막히지 않아 더 깊이 내릴 수 있어요.',wr:['rInc'],
+ st:'벤치를 30~45도로 세우고 날개뼈를 뒤로 모아요. 덤벨은 가슴 옆에서 시작해요.',
+ ro:'팔꿈치를 몸 쪽으로 붙여 어깨가 안으로 말리지 않게 해요. 손은 마주 보게(중립) 또는 살짝 안쪽을 보게 잡아요. 올리면서 손을 돌려도 괜찮아요.',
+ lo:'가슴이 충분히 늘어나되 어깨 앞이 찌르듯 아프지 않은 곳',hi:'덤벨이 어깨 위에 쌓이는 곳',br:BR.push,te:'3초 내리고, 아래에서 1초 멈추고, 1초에 올리기',mi:'벤치를 너무 세워 어깨 운동이 되는 것, 맨 아래에서 어깨가 앞으로 빠지는 것',rs:['rBench'],
+ a:{c:[['own','벤치는 약 35도를 써요. 45도는 생각보다 훨씬 높다고 말해요.','jesse',954],
+  ['own','예전엔 팔꿈치를 벌렸는데 어깨와 가슴 부상, 수술 뒤에는 붙여서 해요. 날개뼈를 잠그고 로우를 하듯 아주 깊게 내려요.','jesse',990],
+  ['own','절반쯤은 손이 마주 보는 중립 그립을 써요. 자극에 변화를 주기 위해서예요. 4세트 8회로 해요.','cchest',52],
+  ['art','3초 내리기, 1초 멈추기, 1초 올리기로 해요.','bbTempo'],
+  ['art','벤치 부상은 대개 유연성보다 깊이 내려가서 생긴다고 말해요.','bbChest']],
+  s:[['own','윗가슴을 키우고 싶어서 인클라인을 좋아한다고 말해요.','schest',1121]],
+  d:[['see','손바닥이 앞을 보게 잡고, 덤벨을 귀~어깨 높이까지 내린 뒤 팔을 끝까지 펴요.','lpr',440]]}},
+{id:'machine-press',n:'머신 체스트 프레스',p:'chest',m:'가슴, 삼두',r:'어깨: 중립, 앞으로 말지 않기',
+ f:{r:'side',a:[[84,118,-95,140,-8,2,92],[84,118,-95,8,-2,2,92]],eq:['grip'],pad:1},
+ why:'기계가 균형을 잡아 줘서 가슴을 지칠 때까지 밀어도 비교적 안전해요. 그래서 무거운 덤벨 다음에 세트 수를 채우는 용도로 좋아요.',
+ st:'손잡이가 가슴 가운데 높이에 오게 의자를 맞추고, 등을 패드에 붙인 채 가슴을 세워요.',
+ ro:'날개뼈를 뒤·아래로 고정하고 팔꿈치는 손잡이 바로 뒤에 둬요. 끝에서 어깨가 앞으로 말리면 내회전과 함께 앞어깨가 일을 가져가요.',
+ lo:'손이 가슴 옆까지 와서 가슴이 늘어나는 곳',hi:'팔이 거의 펴지는 곳',br:BR.push,te:'2~3초 돌아가고 1초에 밀기. 무게를 튕기지 않아요.',mi:'어깨를 으쓱하기, 무게판을 부딪치기',
+ a:{c:[['own','평평한 머신 프레스를 같은 무게로 10세트 10회, 쉬는 시간 60초로 해요. 첫 세트 기준 12번쯤 할 수 있는 무게예요.','cchest',185],
+  ['art','날개뼈를 모아 내리고 가슴을 들어요. 마지막 세트는 15초 쉬고 더 하는 방식으로 끝내요.','bbTempo']],
+  s:[['art','인클라인 머신은 5~10회로 무겁게, 중립 그립 머신은 천천히 내리며 해요. 힘들어질수록 템포가 빨라져요.','bbSch']],d:[]}},
+{id:'pec-deck',n:'펙덱 플라이',p:'chest',m:'가슴',r:'어깨: 살짝 외회전 느낌으로 펴기',
+ f:{r:'top',a:[[-8,12],[68,125]],eq:['pads']},
+ why:'삼두가 먼저 지치지 않고 가슴만 모으는 운동이에요. 팔이 벌어진 상태에서도 힘이 계속 걸려요.',
+ st:'손잡이를 가슴 높이에 맞추고 등을 붙여요. 날개뼈를 뒤로 당겨 놓고 시작해요.',
+ ro:'가슴을 펴고 어깨를 뒤에 둔 채 모아요. 어깨가 앞으로 말리는 내회전이 생기면 앞어깨 운동으로 바뀌어요.',
+ lo:'팔이 몸통과 일직선이거나 살짝 뒤인 곳',hi:'두 손이 가슴 앞에서 만나는 곳',br:'벌릴 때 들이마시고 모으면서 내쉬어요.',te:'2~3초 벌리고, 모아서 1초 쥐어짜기',mi:'팔꿈치를 굽혔다 폈다 하기, 어깨를 앞으로 내밀기',
+ a:{s:[['own','어깨가 앞으로 말리면 앞어깨가 일을 가져가니, 가슴이 앞어깨를 이기게 하려고 말지 않는다고 해요.','schest',946],
+  ['own','회전축이 어깨보다 앞에 있는 펙덱은 팔을 끌어내 날개뼈를 모으기 어렵대요. 축이 어깨와 맞는 기계를 골라요.','schest',986],
+  ['own','제대로 10~15회 한 뒤 짧은 반복으로 태우듯 끝내요.','schest',1025],
+  ['see','팔이 몸통과 거의 일직선이 될 때까지 벌려요. 팔꿈치는 살짝만 굽혀요.','schest',1038]],
+  c:[['art','2019년 두 번째 밀기 날에 넣었어요. 세부 자세는 확인하지 못했어요.','fvC']],d:[]}},
+{id:'cable-fly',n:'케이블 플라이',p:'chest',m:'가슴 (위에서 아래로 당기면 아랫가슴)',r:'어깨: 중립, 끝에서 살짝 내회전은 자연스러움',
+ f:{r:'front',a:[[-8,2],[72,140]],eq:['cabT']},
+ why:'벌린 곳부터 모은 곳까지 저항이 이어져요. 프레스에서 약한 "모으는 끝"을 채우려고 뒤쪽에 넣는 경우가 많아요.',
+ st:'도르래를 어깨보다 위에 두고 한 발 앞에 서요. 몸을 살짝 숙이고 가슴을 펴요.',
+ ro:'팔이 가운데로 모일 때 손등이 앞을 보며 살짝 안으로 도는 건 자연스러워요. 어깨 자체가 앞으로 튀어나오면 멈춰요.',
+ lo:'팔이 어깨 높이까지 벌어진 곳',hi:'손이 배꼽~골반 앞에서 만나는 곳',br:'벌릴 때 들이마시고 모으면서 내쉬어요.',te:'2~3초 벌리고 1초 쥐어짜기',mi:'무거워서 팔꿈치를 굽혀 프레스로 바꾸는 것',
+ a:{s:[['own','한 손을 다른 손 위로 겹쳐 플라이와 프레스를 섞어요. 보통 플라이보다 더 안쪽까지 밀 수 있어 더 세게 짜진대요.','schest',715],
+  ['own','아래쪽으로 당기는 플라이로 아랫가슴이 늘어나는 느낌을 얻어요. 가볍게 쥐어짜는 세트로 해요.','schest',1090],
+  ['see','프레스형 동작에서는 몸을 앞으로 숙이고 두 손을 배 앞까지 밀어요.','schest',770]],
+  d:[['see','한 발을 앞에 두고 숙인 채 팔을 어깨 높이까지 벌려요. 손은 골반 앞 낮은 곳에서 만나요.','lpr',478]],c:[]}},
+{id:'dips',n:'딥스',p:'chest',m:'아랫가슴, 삼두',r:'어깨: 앞으로 말리면 멈추기',
+ f:{r:'side',h:1,a:[[95,86,-72,170,72,82,155],[95,86,-80,90,90,84,155]],eq:['grip']},
+ why:'내 몸무게로 가슴과 삼두를 깊이 쓰는 운동이에요. 몸을 숙이면 가슴, 세우면 삼두가 더 일해요.',wr:['gsL'],
+ st:'팔을 펴고 버틴 채 어깨를 귀에서 멀리 내려요.',
+ ro:'팔꿈치가 뒤쪽을 향하게 해요. 깊은 곳에서 어깨가 앞으로 쏠리며 내회전되면 부담이 커지니 그 전에 올라와요.',
+ lo:'위팔이 바닥과 나란한 곳. 어깨가 편할 때만 조금 더 내려가요.',hi:'팔꿈치가 펴지는 곳',br:BR.push,te:'2~3초 내리고 1초에 밀기',mi:'어깨를 으쓱한 채 떨어지듯 내려가기',
+ a:{d:[['art','대표 운동 10가지에 넣어요. 가슴은 숙이고 삼두는 세워서 해요.','gsL']],
+  c:[['art','2019년에는 3세트를 더 못 할 때까지 했어요.','fvC']],
+  s:[['own','삼두를 가볍게 시작한 뒤 넣는 무거운 운동의 예로 딥스를 들어요.','sarm',160]]}},
+{id:'pushup',n:'푸시업',p:'chest',m:'가슴, 삼두, 몸통',r:'어깨: 손으로 바닥을 바깥쪽으로 비트는 느낌',
+ f:{r:'side',h:1,a:[[60,158,185,-20,120,5,5,90],[60,158,202,90,90,22,22,90]],eq:[]},
+ why:'장비 없이 바로 이어 할 수 있어서, 무거운 가슴 운동이나 레터럴 레이즈 뒤에 붙여 남은 힘을 쓰기 좋아요.',
+ st:'손은 어깨보다 살짝 넓게, 머리부터 발까지 일직선이에요.',
+ ro:'손바닥을 바깥으로 비트는 느낌을 주면 어깨가 살짝 외회전돼 안정돼요. 팔꿈치는 45도쯤이에요.',
+ lo:'가슴이 바닥에 거의 닿는 곳',hi:'팔이 펴지는 곳',br:BR.push,te:'2초 내리고 1초에 밀기',mi:'허리가 처지기, 팔꿈치를 90도로 벌리기',
+ a:{c:[['art','가슴·등 날 마무리로 넣었고, 2019년에는 레터럴 레이즈에 이어 했어요.','bbChest']],s:[],d:[]}},
+
+{id:'pullup',n:'풀업',p:'back',m:'넓은등근, 이두, 윗등',r:'어깨: 시작에 내회전, 당기며 펴기',
+ f:{r:'front',hang:12,a:[[-72,-84],[48,-86]],eq:['bar']},
+ why:'넓은등근을 완전히 늘린 상태에서 시작해요. 등 두께보다 폭을 만드는 기본 동작이에요.',
+ st:'바에 매달려 팔을 다 펴고, 어깨를 살짝 내려 등에 힘을 걸어요.',
+ ro:'손바닥이 앞이면 위팔이 바깥으로 벌어져요. 손바닥이 나를 보면(언더 그립) 팔꿈치가 앞으로 와 어깨 외회전이 커지고 이두가 더 도와요.',
+ lo:'팔이 완전히 펴진 곳',hi:'턱이 바 위로 오거나 윗가슴이 바에 가까운 곳',br:BR.pull,te:'1초에 올라가고 2~3초 내려오기',mi:'반만 내려오기, 몸을 흔들기, 어깨를 으쓱한 채 당기기',
+ a:{c:[['own','손바닥이 나를 보는 그립으로, 팔을 머리 위로 다 펴 늘리는 걸 좋아해요. 언더 그립 풀다운으로 바꿔도 된대요.','jesse',895],
+  ['art','넓게, 어깨너비, 살짝 돌린 그립으로 바꿔 가며 10초만 쉬고 이어서 해요.','bbArm']],
+  d:[['art','대표 운동에 넣고, 무게를 달아서도 해요.','gsL']],s:[]}},
+{id:'pulldown',n:'랫 풀다운',p:'back',m:'넓은등근, 이두',r:'어깨: 끝에서 앞으로 말지 않기',
+ f:{r:'front',seat:1,a:[[-62,-76],[56,-84]],eq:['bar','cabUp']},
+ why:'풀업과 같은 움직임인데 무게를 마음대로 정할 수 있어요. 그래서 천천히 내리기, 그립 바꾸기, 드롭세트를 붙이기 쉬워요.',
+ st:'허벅지를 패드로 고정하고 가슴을 살짝 들어요. 팔은 위로 다 펴요.',
+ ro:'팔꿈치를 아래 주머니 쪽으로 보내요. 끝까지 당기려다 어깨가 앞으로 말리면(내회전) 너무 내린 거예요.',
+ lo:'팔이 다 펴지고 등이 늘어나는 곳',hi:'바가 턱~윗가슴에 오는 곳',br:BR.pull,te:'1초에 당기고, 1초 멈추고, 3~4초 올리기',mi:'목 뒤로 당기기, 허리를 젖혀 온몸으로 당기기',
+ a:{c:[['art','10~12회 2세트에서 당긴 채 5초를 버텨요. 살짝 뒤로 기대고 윗가슴까지 당겨요.','gsC'],
+  ['see','셋이 함께한 날에는 팔을 완전히 편 뒤 상체를 뒤로 기울여 윗가슴까지 당겼어요.','three',282]],
+  s:[['see','어깨보다 조금 넓게 잡고, 무거울 때는 상체를 크게 뒤로 젖혀요.','sback',350],
+  ['see','마지막 언더 그립에서는 좁게 잡고 얼굴 앞에서 윗가슴 쪽으로 당겨요.','three',390],
+  ['art','실패 지점까지 간 뒤 무게를 낮추고 짧은 반복을 붙여요.','giBack']],
+  d:[['see','넓게 잡고 머리 위로 팔을 완전히 펴요. 바는 턱~윗가슴까지 와요.','lpr',538],
+  ['see','합동 운동에서도 위에서 끝까지 펴고, 천천히 올리는 규칙을 지켜요.','three',486]]}},
+{id:'one-pulldown',n:'한 팔 케이블 풀다운',p:'back',m:'넓은등근',r:'어깨: 중립',
+ f:{r:'side',a:[[82,80,-82,-50,-50,86,94],[78,80,-92,112,18,86,94]],eq:['cable',188,8]},
+ why:'한쪽씩 하면 등이 짜지는 느낌을 잡기 쉽고 좌우 차이도 보여요. 무거운 양손 운동 뒤에 어울려요.',
+ st:'도르래를 위에 두고 한 손으로 기둥을 잡아 몸을 고정해요.',
+ ro:'손바닥이 안쪽을 보는 중립으로, 팔꿈치를 몸 옆에 붙여 내려요. 몸통은 돌리지 않아요.',
+ lo:'팔이 위로 길게 펴진 곳',hi:'팔꿈치가 옆구리에 오는 곳',br:BR.pull,te:'당겨서 1초 쥐어짜고 2~3초 돌아가기',mi:'몸을 옆으로 꺾어 당기기',
+ a:{s:[['own','한 팔로 할 때가 두 팔보다 등을 더 잘 짜 준대요. 똑바로 서서 기구를 잡고 몸을 고정해요.','sback',712]],c:[],d:[]}},
+{id:'pullover',n:'케이블 풀오버',p:'back',m:'넓은등근',r:'어깨: 팔을 바깥으로 벌리지 않기',
+ f:{r:'side',a:[[70,84,-35,-28,-32,82,96],[82,80,-82,72,78,88,92]],eq:['cable',186,14]},
+ why:'팔꿈치를 거의 굽히지 않아서 이두가 지쳐도 등을 계속 쓸 수 있어요.',
+ st:'위쪽 도르래의 줄이나 바를 잡고 엉덩이를 뒤로 빼 상체를 숙여요.',
+ ro:'팔꿈치를 살짝 굽혀 고정하고 안쪽으로 모아요. 벌어지면 등에서 힘이 빠져요.',
+ lo:'팔이 머리 위로 길게 늘어난 곳',hi:'손이 허벅지 앞에 오는 곳',br:BR.pull,te:'1초에 당기고 3초 돌아가기',mi:'팔꿈치를 굽혀 삼두 운동으로 바꾸기',
+ a:{c:[['see','엉덩이를 뒤로 빼고 상체를 깊이 숙여 등을 늘린 뒤 일어서며 당겨요.','three',1050]],
+  s:[],d:[['talk','셋의 대화에서 "멈춤, 3초 돌아가기, 다시 멈춤"으로 하고 있다는 말이 나와요. 자막에 말한 사람은 표시되지 않아요.','three',1054]]}},
+{id:'cable-row',n:'시티드 케이블 로우',p:'back',m:'등 가운데, 넓은등근, 이두',r:'어깨: 당길 때 살짝 외회전',
+ f:{r:'side',a:[[68,122,-76,12,6,-6,18],[68,122,-94,138,-8,-6,18]],eq:['cable',196,112]},
+ why:'앞에서 뒤로 당기는 동작이라 등 두께를 만들어요. 줄 덕분에 늘어날 때도 저항이 남아요.',
+ st:'무릎을 살짝 굽히고 허리를 세워요. 팔을 앞으로 길게 뻗어요.',
+ ro:'당기면서 가슴을 열고 어깨를 뒤로 보내요(살짝 외회전). 돌아갈 때는 날개뼈가 앞으로 나가게 둬도 돼요.',
+ lo:'팔이 펴지고 날개뼈가 앞으로 벌어지는 곳',hi:'손잡이가 배에 닿고 날개뼈가 모인 곳',br:BR.pull,te:'1초에 당기고 1초 멈추고 2~3초 돌아가기',mi:'상체를 앞뒤로 크게 흔들기',
+ a:{s:[['see','다른 등 운동보다 빠르고 세게 해요. 상체를 세우고 배까지 당겨요.','sback',600],
+  ['see','합동 운동에서는 팔을 끝까지 뻗어 길게 늘려요.','three',1100]],
+  d:[['see','합동 운동에서 손을 배 앞까지 당겼다가 팔을 끝까지 다시 뻗어요.','three',1103],['see','좁은 손잡이로 팔을 길게 뻗었다가 팔꿈치를 옆구리에 붙여 당겨요.','lpr',566]],
+  c:[['art','2019년에는 20회 2세트에 드롭세트를 붙였어요.','fvC']]}},
+{id:'one-row',n:'한 팔 케이블 로우',p:'back',m:'넓은등근',r:'어깨: 중립',
+ f:{r:'side',a:[[70,82,-45,18,12,80,98],[70,82,-50,150,2,80,98]],eq:['cable',194,128]},
+ why:'한쪽씩 길게 늘렸다가 짜기 좋아요. 다른 손으로 버티면 허리 부담도 줄어요.',
+ st:'도르래를 낮게 두고 상체를 숙여 다른 손으로 기구를 잡아요.',
+ ro:'손바닥이 안쪽을 보는 중립으로, 팔꿈치를 엉덩이 쪽으로 보내요.',
+ lo:'날개뼈까지 앞으로 끌려가 길게 늘어난 곳',hi:'손이 옆구리에 온 곳',br:BR.pull,te:'천천히 당겨 1초 짜고 3초 돌아가기',mi:'몸통을 돌려 당기기',
+ a:{s:[['see','상체를 숙이고 다른 손으로 기구를 잡아요. 길게 늘렸다가 천천히 당기며 짜요.','sback',555]],c:[],d:[]}},
+{id:'tbar',n:'체스트 서포트 T바 로우',p:'back',m:'윗등, 넓은등근, 뒤어깨',r:'어깨: 팔꿈치를 높이 벌리면 윗등',
+ f:{r:'side',a:[[72,85,-52,88,92,78,98],[72,85,-52,168,96,78,98]],eq:['bar'],pad:-1},
+ why:'가슴을 패드에 대니 허리와 코어가 먼저 지치지 않아요. 그래서 등에만 무게를 더 실을 수 있어요.',
+ st:'가슴을 패드에 붙이고 팔을 아래로 다 펴요.',
+ ro:'넓게 잡고 팔꿈치를 높이면 윗등과 뒤어깨, 좁게 잡고 붙이면 넓은등근이 더 일해요. 어깨가 앞으로 말린 채 당기지 않아요.',
+ lo:'날개뼈까지 앞으로 벌어져 늘어난 곳',hi:'팔꿈치가 몸통을 지나간 곳',br:BR.pull,te:'힘 있게 당기고 3초 내리기',mi:'가슴을 패드에서 떼며 튕기기',
+ a:{c:[['own','아래에서 날개뼈를 앞으로 충분히 늘려요. 날개뼈부터 당기고 팔까지 한 동작으로 이어요.','jesse',320],
+  ['own','팔꿈치 뒤에 줄이 달려 당겨진다고 상상해요. 가슴 받침이 코어를 빼 준다고 설명해요.','jesse',335],
+  ['art','10~12회 3세트. 힘 있게 올리고 3초 내리고, 마지막은 드롭세트예요.','gsC'],
+  ['see','팔을 끝까지 펴서 늘린 뒤 팔꿈치를 옆으로 높이 당겨요.','three',798]],
+  s:[['see','가슴을 받침에 대고 팔을 끝까지 펴며, 손이 가슴 옆까지 오게 당겨요.','three',905],
+  ['art','당긴 곳에서 천천히 멈추고 짜요.','giBack']],
+  d:[['see','같은 기구에서 상체를 세운 채 손을 가슴 옆까지 당겨요.','three',945]]}},
+{id:'db-row',n:'덤벨 로우',p:'back',m:'넓은등근, 등 가운데',r:'어깨: 중립 그립',
+ f:{r:'side',a:[[74,85,-45,90,90,72,105],[74,85,-45,150,82,72,105]],eq:['db'],pad:-1},
+ why:'손이 자유롭게 움직여 어깨에 편한 길을 찾기 쉬워요. 엎드려 양손으로 하면 몸통이 비틀리지 않아요.',
+ st:'인클라인 벤치에 가슴을 대거나, 한 손과 무릎을 벤치에 올려요.',
+ ro:'손바닥이 서로 보게 잡고 팔꿈치를 엉덩이 쪽으로 보내요.',
+ lo:'팔이 다 펴진 곳',hi:'덤벨이 옆구리에 온 곳',br:BR.pull,te:'1초에 당기고 2~3초 내리기',mi:'몸통을 돌려 들어 올리기',
+ a:{c:[['see','벤치에 가슴을 대고 양손 중립 그립으로 해요.','three',1125],['art','10~12회 3세트, 중립 그립이에요.','gsC']],
+  s:[['see','씨범과 같은 양손, 가슴 받침 방식으로 해요.','three',1180],
+  ['talk','셋의 대화에서 한 팔 덤벨 로우는 옆구리에 힘이 많이 들어가 꺼린다는 말이 나와요. 말한 사람은 자막에 없어요.','three',658]],
+  d:[['see','인클라인 벤치에 가슴을 대고 팔을 끝까지 내려요.','three',1200],['see','2014년에는 벤치를 짚고 한 팔로도 했어요.','lpull',271]]}},
+{id:'barbell-row',n:'바벨 로우',p:'back',m:'넓은등근, 등 가운데, 허리',r:'어깨: 언더 그립이면 외회전',
+ f:{r:'side',a:[[66,88,-38,92,92,62,102],[66,88,-38,158,78,62,102]],eq:['bar']},
+ why:'등과 허리, 엉덩이까지 함께 버티며 무겁게 당겨요. 다만 허리가 먼저 지치면 가슴 받침 로우로 바꾸는 게 나아요.',
+ st:'엉덩이를 뒤로 빼 상체를 45도쯤 숙이고 허리를 곧게 고정해요.',
+ ro:'손바닥이 앞을 보는 언더 그립이면 어깨가 외회전되고 팔꿈치가 붙어 넓은등근이 더 일해요.',
+ lo:'팔이 다 펴진 곳',hi:'바가 아랫배에 닿는 곳',br:BR.heavy,te:'1초에 당기고 1초 멈추고 2~3초 내리기',mi:'당길 때마다 상체가 일어서기, 허리가 굽기',
+ a:{c:[['art','언더 그립을 어깨보다 살짝 넓게, 상체 45도로 8~10회 4세트. 엉덩이 쪽으로 낮게 당겨 멈춰요.','gsC']],
+  s:[['talk','합동 운동에서 굽혀서 하는 로우는 허리를 너무 써서 가슴 받침 로우를 늘렸다는 대화가 나와요. 말한 사람은 자막에 없어요.','three',714]],d:[]}},
+{id:'deadlift',n:'데드리프트',p:'back',m:'등 전체, 엉덩이, 허벅지 뒤',r:'엉덩이: 무릎을 바깥으로(외회전)',
+ f:{r:'side',k:1,a:[[95,157,-26,92,95,20,108],[95,157,-90,88,90,90,90]],eq:['bar']},
+ why:'한 번에 가장 많은 근육을 무겁게 써요. 씨범은 전체 근육량을 위한 첫 번째 운동으로 꼽고, 레이드는 힘 훈련의 중심으로 써요.',
+ st:'바를 발 가운데 위에 두고, 허리를 곧게 펴 겨드랑이에 힘을 줘요. 엉덩이는 스쿼트만큼 낮추지 않아요.',
+ ro:'무릎을 바깥으로 밀어 엉덩관절을 외회전으로 유지해요. 뜨는 순간 무릎이 안으로 모이면(내회전) 등이 풀려요.',
+ lo:'원판이 바닥에 닿는 곳',hi:'엉덩이와 무릎이 다 펴진 곳. 뒤로 젖히지 않아요.',br:BR.heavy+' 매번 바닥에서 숨을 다시 채워요.',te:'힘 있게 올리고 통제하며 내리기',mi:'엉덩이가 먼저 솟기, 바가 몸에서 멀어지기, 허리가 굽기',
+ a:{c:[['own','스모가 아니라 컨벤셔널이에요. 발은 편한 너비, 발끝은 살짝 밖이에요.','jesse',1095],
+  ['own','양손 오버 그립으로 하다가 손힘이 빠지면 스트랩을 써요.','jesse',1125]],
+  d:[['own','팔은 길지만 허벅지뼈도 길어서 컨벤셔널은 무거워지면 허리가 굽었대요. 스모로 바꾸고 사라졌다고 해요.','ldead',58],
+  ['own','스모는 당기는 순간 무릎이 그대로거나 살짝 벌어져야 해요. 안으로 모이면 긴장이 풀려 등이 굽는대요.','ldead',565],
+  ['own','엉덩이가 바보다 먼저 올라가면 시작이 너무 낮은 거예요. 그 높이에서 시작하면 돼요.','ldead',259],
+  ['own','스모는 정강이를 바닥과 수직으로 두면 힘이 잘 실려요.','ldead',427],
+  ['own','스모 뒤 골반 안쪽이 아파서 늘려 주기를 권해요.','ldead',667]],
+  s:[]}},
+{id:'hyper',n:'백 익스텐션',p:'back',m:'허리, 엉덩이, 허벅지 뒤',r:'엉덩이: 중립',
+ f:{r:'side',a:[[92,92,62,100,-20,122,122],[92,92,-58,40,-90,122,122]],eq:['hip']},
+ why:'큰 무게 없이 허리와 엉덩이를 튼튼하게 해요. 스쿼트와 데드리프트를 받쳐 주는 운동이에요.',
+ st:'패드가 골반 바로 아래에 오게 하고 발을 고정해요.',
+ ro:'발끝은 정면이에요. 발끝을 살짝 벌리면 엉덩이를 더 쓰기 쉬워요.',
+ lo:'허리가 둥글어지기 직전까지',hi:'몸이 일직선인 곳. 더 젖히지 않아요.',br:'내려가며 들이마시고 올라오며 내쉬어요.',te:'2~3초 내리고 1초에 올리기',mi:'허리를 과하게 젖히기',
+ a:{d:[['art','대표 운동 10가지에 넣어요.','gsL']],
+  c:[['see','하체 두 번째 운동에서 비슷한 기구에 엎드려 해요. 화면이 어두워 끝 위치는 확인하지 못했어요.','cleg',965]],s:[]}},
+{id:'bird-dog',n:'버드독',p:'back',m:'코어, 허리, 엉덩이',r:'엉덩이·어깨: 중립',
+ f:{r:'side',a:[[72,118,-12,92,90,90,180],[72,118,-12,-8,-8,178,180]],o:[92,90,90,180],eq:[]},
+ why:'허리를 가만히 둔 채 팔다리만 움직이는 연습이에요. 무거운 하체 운동 전에 코어를 깨우기 좋아요.',
+ st:'네발로 엎드려 허리를 평평하게 해요.',
+ ro:'골반이 바닥을 똑바로 보게 해요. 다리를 들며 골반이 열리지 않게 해요.',
+ lo:'손과 무릎이 바닥에 닿은 곳',hi:'반대쪽 팔과 다리가 몸통과 일직선인 곳',br:'뻗으면서 내쉬고 돌아오며 들이마셔요.',te:'천천히 뻗어 1~2초 멈추기',mi:'허리를 꺾어 다리를 높이 들기',
+ a:{d:[['art','8~12회 2~3세트를 천천히 해요.','gsL']],c:[],s:[]}},
+
+{id:'shoulder-press',n:'숄더 프레스',p:'shoulder',m:'앞·옆어깨, 삼두',r:'어깨: 외회전 (손이 팔꿈치 위)',
+ f:{r:'front',seat:1,a:[[38,-88],[-76,-98]],eq:['db'],pad:1},
+ why:'어깨를 가장 무겁게 쓰는 운동이에요. 힘이 있을 때 앞쪽 순서에 넣는 게 보통이에요.',
+ st:'등받이를 거의 세우고 어깨를 내려요. 덤벨은 귀 옆에 둬요.',
+ ro:'손이 팔꿈치 바로 위에 오면 어깨가 외회전된 상태예요. 팔꿈치는 옆이 아니라 살짝 앞에 둬요.',
+ lo:'덤벨이 귀~어깨 높이에 온 곳',hi:'팔이 거의 펴진 곳',br:BR.push,te:'2~3초 내리고 1초에 밀기',mi:'허리를 크게 젖히기, 맨 아래에서 팔꿈치를 옆으로 벌리기',
+ a:{c:[['own','덤벨과 관절이 위아래로 쌓이게 두고 앞뒤가 아니라 똑바로 올려요. 날개뼈는 모으고 어깨는 내려요.','jesse',133],
+  ['own','어깨가 아프면 팔꿈치를 앞으로 모아 좁게 밀어요. 삼두가 조금 더 쓰이지만 부상 때 이렇게 했대요.','jesse',160],
+  ['see','맨 아래에서 덤벨은 귀~어깨 높이, 팔꿈치는 살짝 앞이에요.','jesse',89],
+  ['own','다친 어깨로도 숄더 프레스는 안 아팠다고 말해요. 이 날은 머신으로 했어요.','csh',601]],s:[],
+  d:[['own','오버헤드 프레스를 스쿼트·벤치·데드리프트와 함께 자기 프로그램의 핵심 네 운동에 넣어요.','ldup',410]]}},
+{id:'lateral',n:'사이드 레터럴 레이즈',p:'shoulder',m:'옆어깨',r:'어깨: 아주 살짝 내회전',
+ f:{r:'front',a:[[84,88],[2,8]],eq:['db']},
+ why:'어깨를 넓어 보이게 하는 옆어깨를 따로 키워요. 프레스는 앞어깨가 많이 하니 따로 필요해요. 덤벨과 케이블은 근육이 느는 정도가 비슷했으니 편한 쪽을 골라요.',wr:['rLat'],
+ st:'팔꿈치를 살짝 굽히고 가슴을 세워요. 덤벨은 허벅지 옆이나 살짝 앞에 둬요.',
+ ro:'팔꿈치가 손목보다 낮아지지 않게 하면 살짝 내회전돼요. 엄지를 바닥으로 완전히 꺾는 큰 내회전은 옆어깨를 더 쓸 수 있지만 어깨가 불편할 수 있어요. 아프면 엄지를 살짝 위로 해요.',
+ lo:'팔이 몸 옆에 온 곳',hi:'어깨 높이. 승모근이 으쓱하기 전까지',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1~2초 올리고 2~3초 내리기',mi:'몸을 흔들어 던지기, 어깨를 으쓱하기',rs:['rCan'],
+ a:{c:[['coach','코치 하니 람보드가 올라가며 손목을 살짝 돌려 새끼손가락을 조금 들라고 해요.','csh',717],
+  ['coach','허벅지에서 멈추지 말고 살짝 앞까지 내려 범위를 늘리라고 해요. 승모근이 느껴지면 줄여요.','csh',744],
+  ['own','가벼운 무게로 자세를 지키면 괜찮지만, 어깨를 굴리며 반동을 쓰면 아프대요.','csh',610],
+  ['coach','해설 코치는 어깨·팔꿈치·주먹을 같은 높이에 두고, 팔꿈치가 거의 뒤를 보게 살짝 내회전하라고 해요.','shreve',96],
+  ['art','케이블로는 팔을 펴고 천천히, 아래에서 늘리며 3세트 해요.','bbSh']],
+  d:[['see','허벅지 앞에서 시작해 어깨 높이까지 올려요. 손바닥은 아래, 한 번에 약 3초예요.','lpr',505],
+  ['art','12~20회를 통제하며 해요.','gsL']],s:[]}},
+{id:'rear-delt',n:'리버스 펙덱',p:'shoulder',m:'뒤어깨, 윗등',r:'어깨: 살짝 내회전 또는 중립',
+ f:{r:'top',a:[[78,96],[-12,4]],eq:['pads']},
+ why:'밀기를 많이 하면 어깨 앞만 커지기 쉬워요. 뒤어깨를 채우면 옆에서 본 어깨가 둥글어지고 균형도 맞아요.',
+ st:'가슴을 패드에 대고 손잡이를 어깨 높이에 맞춰요.',
+ ro:'팔꿈치를 살짝 굽혀 고정하고 손등과 팔꿈치 뒤로 밀어요. 손바닥이 아래를 보면 살짝 내회전, 마주 보면 중립이에요. 편한 쪽이면 돼요.',
+ lo:'손이 앞에서 만나는 곳',hi:'팔이 몸통과 일직선인 곳',br:'벌리면서 내쉬고 돌아오며 들이마셔요.',te:'1초에 벌리고 2~3초 돌아가기',mi:'날개뼈를 확 모아 로우로 바꾸기',
+ a:{c:[['coach','씨범은 팔꿈치를 꽤 굽혀서 해요. 무게가 몸에 가까워 더 무겁게 할 수 있는 방식이라고 코치가 설명해요.','shreve',264],
+  ['coach','날개뼈를 확 모으면 승모근이 일을 가져가니 뒤어깨로 벌리라고 해요.','shreve',400],
+  ['art','케이블 리어 플라이 2세트에 이어 2세트 해요.','bbSh']],
+  s:[['art','등 운동 끝에 넣어요. 세부 자세는 확인하지 못했어요.','giBack']],d:[]}},
+{id:'face-pull',n:'케이블 페이스 풀',p:'shoulder',m:'뒤어깨, 윗등, 회전근개',r:'어깨: 외회전',
+ f:{r:'top',a:[[82,96],[2,140]],eq:['rope']},
+ why:'어깨를 외회전하는 힘과 자세를 잡는 윗등을 길러요. 밀기와 삼두를 많이 한 날의 균형을 맞추기 좋아요.',
+ st:'도르래를 얼굴 높이나 그 위에 두고 로프 끝을 잡아요.',
+ ro:'얼굴로 당기며 손을 귀 옆 뒤로 돌려요. 이 마지막이 어깨 외회전이에요.',
+ lo:'팔이 앞으로 펴진 곳',hi:'손이 귀 옆에 오고 팔꿈치가 어깨 높이인 곳',br:BR.pull,te:'당겨서 1초 멈추고 2~3초 돌아가기',mi:'너무 무거워 허리로 당기기',
+ a:{c:[['own','삼두 운동과 묶어서 해요. 몸의 균형과 윗등 자세를 위해 넣는다고 설명해요.','cchest',784],
+  ['art','누워서 하는 케이블 페이스 풀도 해요.','bbArm']],
+  s:[['art','등을 받친 자세로, 이어서 누워서 해요.','giBack']],d:[]}},
+{id:'cuff',n:'케이블 외회전·내회전',p:'shoulder',m:'회전근개',r:'어깨: 외회전과 내회전 연습',
+ f:{r:'front',a:[[90,172],[90,12]],eq:['band']},
+ why:'어깨 깊은 곳의 작은 근육을 깨우는 준비 운동이에요. 무거운 프레스 전에 가볍게 해요.',
+ st:'팔꿈치를 90도로 굽혀 옆구리에 붙여요.',
+ ro:'팔을 바깥으로 돌리면 외회전, 배 쪽으로 돌리면 내회전이에요. 이 동작으로 두 말을 익혀 두면 다른 운동이 쉬워져요.',
+ lo:'손이 배 앞에 온 곳(내회전)',hi:'손이 바깥으로 열린 곳(외회전)',br:'편하게 이어서 쉬어요.',te:'양쪽 모두 2초씩',mi:'무겁게 하기, 팔꿈치가 떨어지기',
+ a:{c:[['art','가슴·등 날 준비 운동으로 해요.','bbChest']],
+  s:[['art','가슴 전 15~20분 준비 운동에 회전근개 운동을 넣어요.','bbSch']],d:[]}},
+
+{id:'db-curl',n:'덤벨 컬',p:'biceps',m:'이두',r:'아래팔: 바깥으로 돌리기(회외)',
+ f:{r:'side',a:[[95,80,-90,92,84,90,90],[95,80,-90,80,-58,90,90]],eq:['db']},
+ why:'손을 자유롭게 돌릴 수 있어 이두의 두 역할, 굽히기와 손바닥 돌리기를 함께 써요.',
+ st:'팔을 다 펴고 가슴을 세워요.',
+ ro:'올리면서 손바닥이 위를 보게 돌려요. 이건 어깨 외회전이 아니라 아래팔을 돌리는 거예요. 어깨는 앞으로 말지 않아요.',
+ lo:'팔꿈치가 펴진 곳',hi:'덤벨이 어깨 앞에 온 곳',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초에 올리고 2~3초 내리기',mi:'팔꿈치가 앞으로 나가기, 허리 반동',
+ a:{s:[['see','번갈아 해요. 무거울 때는 몸을 뒤로 기대며 반동을 조금 써요. 위에서 손바닥이 위를 봐요.','sback',930],
+  ['own','준비가 되면 무거운 세트를 먼저 하고, 뒤에 가볍게 짜는 세트를 해요.','sarm',169],
+  ['art','8~10회 3세트 뒤, 90도에서 멈추며 더 못 할 때까지 해요.','bbSarm']],
+  c:[['own','몸에 맞는 각도를 찾으려고 여러 컬을 비교했어요. 어깨가 뻣뻣해 앉아서 상체를 세운 쪽이 제일 좋았대요.','csh',1386],
+  ['coach','늘어나는 자세가 최고라고들 하지만 어깨가 뻣뻣하면 아닐 수 있다고 코치가 말해요.','csh',1396]],
+  d:[['art','레이드는 바벨 컬을 대표 운동에 넣어요. 덤벨 컬의 세부 자세는 확인하지 못했어요.','gsL']]}},
+{id:'incline-curl',n:'인클라인 덤벨 컬',p:'biceps',m:'이두 (긴갈래)',r:'아래팔: 손바닥 위로',
+ f:{r:'side',a:[[82,116,-125,92,88,4,94],[82,116,-125,92,-45,4,94]],eq:['db'],pad:1},
+ why:'팔이 몸 뒤로 가서 이두가 길게 늘어난 채 일해요. 다만 저항을 똑같이 맞춘 연구에서는 팔이 뒤에 있든 앞에 있든 근육이 느는 정도가 비슷했어요. 필수보다는 취향이에요.',wr:['rCurl'],
+ st:'벤치를 45~60도로 눕히고 팔을 수직으로 늘어뜨려요.',
+ ro:'위팔은 옆으로 벌리지 않고 몸에 붙여요. 손바닥은 위를 봐요.',
+ lo:'팔이 다 펴져 몸 뒤에 있는 곳. 어깨 앞이 아프면 벤치를 세워요.',hi:'팔꿈치가 앞으로 나가지 않는 선에서 끝까지',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'3초 내리고 아래에서 0.5~1초 멈추기',mi:'팔꿈치를 앞으로 보내 쉬기',
+ a:{c:[['own','벤치 각도를 바꿔 가며 해요. 아래에서 약 0.5초 늘린 채 버티고, 팔꿈치만 움직여요.','jesse',442],
+  ['own','팔이 몸통 뒤에 있어서 긴갈래가 더 늘어난다고 설명해요. 위팔은 벌리지 않아요.','jesse',455],
+  ['art','45도 벤치에서 끝까지 하는 반복 뒤에 짧은 반복을 붙여요.','bbArm']],
+  s:[['art','케이블로 하는 인클라인 컬을 10~15회 천천히 해요.','bbSarm2']],d:[]}},
+{id:'preacher',n:'프리처 컬·머신 컬',p:'biceps',m:'이두, 위팔근',r:'어깨: 고정',
+ f:{r:'side',a:[[74,114,-78,42,46,2,92],[74,114,-78,42,-88,2,92]],eq:['db','arm']},
+ why:'위팔이 패드에 고정돼 반동을 못 써요. 그래서 이두를 끝까지 지치게 하기 좋아요.',
+ st:'겨드랑이가 패드 위쪽에 닿게 앉고 위팔 전체를 붙여요.',
+ ro:'어깨는 움직이지 않아요. 손목이 불편하면 고정 바 대신 도는 손잡이를 써요.',
+ lo:'팔이 거의 펴진 곳. 무거울 때 확 떨어뜨리지 않아요.',hi:'아래팔이 수직이 되기 직전',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초에 올리고 3초 내리기',mi:'엉덩이를 들어 반동 쓰기, 아래에서 툭 떨어뜨리기',
+ a:{s:[['own','고정 손잡이는 손목이 불편해서 D자 손잡이로 바꿔서 해요. 끝에서 세게 짜요.','sback',1070],
+  ['see','앉아서 하는 컬 머신은 등과 팔이 받쳐져 반동을 못 써요. 끝까지 한 뒤 짧은 반복으로 마무리해요.','sback',1320],
+  ['own','가벼운 연습 세트 몇 번 뒤, 15회가 힘든 무게로 끝까지 하라고 권해요.','sarm',1586]],
+  c:[['art','등 운동 뒤에 해머 컬과 묶어서 해요.','gsC']],d:[]}},
+{id:'hammer',n:'해머 컬',p:'biceps',m:'위팔근, 위팔노근, 이두',r:'아래팔: 중립 (엄지가 위)',
+ f:{r:'side',a:[[95,80,-90,92,84,90,90],[95,80,-90,82,-50,90,90]],eq:['dbn']},
+ why:'손바닥이 마주 보면 이두 아래의 위팔근과 아래팔이 더 일해요. 팔이 옆에서 두꺼워 보이게 해 줘요.',
+ st:'손바닥이 몸을 보게 덤벨을 들어요.',
+ ro:'손목을 돌리지 않고 중립을 유지해요. 가슴을 가로질러 올리는 방식도 있어요.',
+ lo:'팔이 펴진 곳',hi:'덤벨이 어깨 앞에 온 곳',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초에 올리고 2~3초 내리기',mi:'손목이 꺾이기, 몸을 흔들기',
+ a:{c:[['art','몸을 가로질러 올리는 해머 컬을 해요.','bbArm'],['art','2019년 두 번째 당기기 날에도 있어요.','fvC']],s:[],d:[]}},
+{id:'cable-curl',n:'케이블 컬',p:'biceps',m:'이두',r:'아래팔: 손바닥 위로',
+ f:{r:'side',a:[[85,80,-90,88,72,90,90],[85,80,-90,82,-58,90,90]],eq:['cable',190,152]},
+ why:'덤벨은 맨 위에서 힘이 빠지는데 케이블은 끝까지 당겨 줘요. 뒤쪽에서 가볍게 짜는 용도로 좋아요.',
+ st:'낮은 도르래 앞에 서서 팔꿈치를 옆구리에 둬요.',
+ ro:'팔꿈치 위치를 고정하고 아래팔만 움직여요.',
+ lo:'팔이 펴진 곳',hi:'손이 어깨 앞에 온 곳',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초 짜고 2~3초 내리기',mi:'뒤로 누우며 당기기',
+ a:{s:[['art','팔 운동 끝에 푸시다운과 묶어 더 못 할 때까지 해요.','bbSarm']],
+  c:[['art','손을 살짝만 돌린 그립으로 해요.','bbArm']],d:[]}},
+{id:'concentration',n:'컨센트레이션 컬',p:'biceps',m:'이두',r:'어깨: 고정',
+ f:{r:'side',a:[[72,114,-50,82,88,4,92],[72,114,-50,82,-38,4,92]],eq:['db']},
+ why:'한 팔에만 집중해서 짜고, 다른 손으로 도와 실패 뒤에도 몇 번 더 할 수 있어요.',
+ st:'앉아서 위팔 뒤를 허벅지 안쪽에 대요.',
+ ro:'손바닥이 위를 보게 유지해요. 어깨를 앞으로 말아 넣지 않아요.',
+ lo:'팔이 펴진 곳',hi:'덤벨이 어깨 가까이 온 곳',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초 짜고 3초 내리기',mi:'어깨로 들어 올리기',
+ a:{s:[['art','15~20회 2세트. 올릴 때 다른 손으로 돕고, 내릴 때는 혼자 버텨요.','bbSarm']],c:[],d:[]}},
+
+{id:'pushdown',n:'케이블 푸시다운',p:'triceps',m:'삼두 (바깥·안쪽 갈래)',r:'어깨: 중립, 팔꿈치 고정',
+ f:{r:'side',a:[[85,80,-84,80,-42,88,92],[85,80,-84,84,82,88,92]],eq:['cable',150,6]},
+ why:'팔꿈치 부담이 적고 시작하기 쉬워요. 삼두를 데우거나 마지막에 많이 짜는 용도로 좋아요.',
+ st:'도르래를 위에 두고 살짝 숙여 팔꿈치를 옆구리에 붙여요.',
+ ro:'어깨는 가만히 두고 아래팔만 내려요. 로프는 끝에서 손을 바깥으로 벌려도 좋아요.',
+ lo:'아래팔이 수평보다 조금 위로 올라온 곳',hi:'팔꿈치가 완전히 펴진 곳',br:'밀어 내리며 내쉬고 올라올 때 들이마셔요.',te:'1초 짜고 2~3초 올리기',mi:'어깨로 누르기, 팔꿈치가 벌어지기',
+ a:{s:[['own','삼두는 가볍게 짜는 운동으로 시작해, 무거운 운동이나 머리 위 운동으로 넘어가요.','sarm',152],
+  ['see','로프를 잡고 몸을 살짝 숙여 팔을 끝까지 펴요.','sarm',844],
+  ['art','10~12회 3세트는 통제하며, 뒤에는 15~20회에 짧은 반복과 드롭세트를 붙여요.','bbSarm']],
+  c:[['own','한 팔로 하는 높은 도르래 삼두 운동을 페이스 풀과 묶어요.','cchest',784],
+  ['art','엉덩이를 뒤로 빼 천천히 돌려보내며 깊게 늘려요.','bbArm']],
+  d:[['art','10~15회, 끝까지 펴서 잠가요.','gsL']]}},
+{id:'overhead-ext',n:'오버헤드 익스텐션·프렌치 프레스',p:'triceps',m:'삼두 (긴갈래 중심)',r:'어깨: 팔을 머리 위로, 팔꿈치 모으기',
+ f:{r:'side',a:[[90,80,-86,-84,118,88,92],[90,80,-86,-84,272,88,92]],eq:['db']},
+ why:'팔을 들면 삼두의 긴갈래가 늘어나요. 12주 연구에서 머리 위로 한 팔의 삼두가 약 20%, 팔을 내리고 한 쪽이 약 14% 커졌어요.',wr:['rTri'],
+ st:'위팔을 귀 옆에 세우고 갈비뼈가 들리지 않게 배에 힘을 줘요.',
+ ro:'팔꿈치가 앞을 보게 모아요. 어깨가 뻣뻣하면 한 팔씩 하거나 살짝 앞에 둬요.',
+ lo:'손이 머리 뒤로 내려가 삼두가 늘어난 곳',hi:'팔이 펴진 곳',br:'내리면서 들이마시고 펴면서 내쉬어요.',te:'3초 내리고 1초 멈추고 1초에 펴기',mi:'허리를 젖히기, 팔꿈치가 벌어지기',
+ a:{c:[['own','로프 프렌치 프레스를 세 운동 묶음의 마지막에 넣어요. 가장 길게 늘어나는 운동이라서예요.','cchest',560],
+  ['art','한 팔로 할 때는 위팔을 바닥과 나란히, 손은 중립으로 하고 깊이 늘렸다 짜요.','bbTempo']],
+  s:[['own','삼두 순서에 머리 위 운동을 넣는다고 말해요.','sarm',160]],d:[]}},
+{id:'skull',n:'스컬 크러셔',p:'triceps',m:'삼두',r:'어깨: 팔꿈치를 편하게 모으기',
+ f:{r:'side',a:[[112,112,184,-100,-198,10,100],[112,112,184,-96,-90,10,100]],eq:['db'],pad:1},
+ why:'누워서 삼두만 무겁게 쓸 수 있어요. 위팔을 머리 쪽으로 살짝 눕히면 끝까지 긴장이 남아요.',
+ st:'벤치에 누워 팔을 들고 위팔을 머리 쪽으로 조금 기울여요.',
+ ro:'팔꿈치를 어깨너비로 모아요. 억지로 붙이면 팔꿈치가 아플 수 있어요.',
+ lo:'손이 이마 옆이나 머리 뒤로 내려온 곳',hi:'팔이 펴진 곳',br:'내리면서 들이마시고 펴면서 내쉬어요.',te:'3초 내리고 1초에 펴기',mi:'위팔이 앞뒤로 흔들려 프레스가 되는 것',
+ a:{c:[['own','살짝 머리가 낮은 벤치를 좋아해요. 긴장과 늘어남이 계속 유지된대요. 팔꿈치는 편하게 모아요.','jesse',522],
+  ['art','다른 날 기사에서는 바벨로 팔꿈치를 벌려서 했다고 나와요. 정해진 한 가지는 아니에요.','bbTempo']],s:[],d:[]}},
+{id:'jm',n:'JM 프레스',p:'triceps',m:'삼두, 가슴 조금',r:'어깨: 중립',
+ f:{r:'side',a:[[112,112,186,28,-138,10,100],[112,112,186,-88,-90,10,100]],eq:['bar'],pad:1},
+ why:'좁은 벤치프레스와 스컬 크러셔의 중간이에요. 삼두가 가장 강한 구간에서 무게를 많이 실을 수 있어요.',
+ st:'벤치에 누워 어깨너비로 바를 잡아요.',
+ ro:'팔꿈치를 앞쪽 45도로 두고 바를 턱~목 위로 내려요. 손목은 세워요. 처음에는 가볍게 하고 안전대를 써요.',
+ lo:'아래팔이 위팔에 닿을 만큼 접힌 곳',hi:'팔이 펴진 곳',br:BR.push,te:'2~3초 내리고 1초에 밀기',mi:'목 위에서 무겁게 혼자 하기',
+ a:{c:[['own','삼두 세 운동 묶음의 첫 번째예요. 삼두가 가장 강한 중간 구간을 쓰는 운동이라 가장 먼저 해요.','cchest',460]],s:[],d:[]}},
+{id:'machine-dip',n:'시티드 딥 머신',p:'triceps',m:'삼두, 아랫가슴',r:'어깨: 앞으로 말지 않기',
+ f:{r:'side',a:[[88,116,-88,150,38,2,92],[88,116,-88,98,90,2,92]],eq:['grip'],pad:1},
+ why:'팔이 몸 뒤에서 시작해 삼두가 늘었다가 끝까지 짜져요. 앉아서 하니 지친 뒤에도 안전해요.',
+ st:'상체를 세우고 손잡이를 허리 옆에 둬요.',
+ ro:'어깨를 내리고 팔꿈치를 뒤로 보내요. 어깨가 앞으로 쏠리면 높이를 줄여요.',
+ lo:'팔꿈치가 몸 뒤로 간 곳',hi:'팔이 펴진 곳',br:BR.push,te:'1초 짜고 2~3초 올리기',mi:'어깨를 으쓱하며 누르기',
+ a:{c:[['own','삼두 묶음의 두 번째예요. 팔이 뒤로 가며 늘어남과 짜임을 함께 얻는대요.','cchest',520],['art','상체를 세워서 해요.','bbTempo']],s:[],d:[]}},
+
+{id:'squat',n:'바벨 백 스쿼트',p:'legs',m:'허벅지 앞, 엉덩이, 안쪽 허벅지',r:'엉덩이: 살짝 외회전 (무릎 바깥)',
+ f:{r:'side',k:1,a:[[92,157,-62,115,-75,-10,122],[92,157,-86,100,-70,88,92]],eq:['back']},
+ why:'하체 전체를 무겁게 써요. 10주 연구에서 깊은 스쿼트가 절반 스쿼트보다 엉덩이와 안쪽 허벅지를 더 키웠고, 허벅지 앞은 비슷했어요.',wr:['rSq'],
+ st:'바를 윗등에 얹고 발은 어깨너비, 발끝은 살짝 밖으로 해요.',
+ ro:'발바닥으로 바닥을 바깥으로 비트는 느낌을 줘요. 엉덩관절이 외회전되고 무릎이 발끝 방향으로 가요. 무릎이 안으로 모이면(내회전) 무게를 줄여요.',
+ lo:'허리가 말리지 않는 가장 깊은 곳. 적어도 허벅지가 바닥과 나란한 곳을 목표로 해요.',hi:'엉덩이와 무릎이 펴진 곳',br:BR.heavy,te:'3초 내리고 1초에 올라오기',mi:'무릎이 안으로 모이기, 뒤꿈치가 뜨기, 아래에서 허리가 말리기',
+ a:{c:[['own','허벅지 뒤가 종아리에 닿을 만큼 깊이 앉는 게 목표예요. 유연성이 모자라면 피하지 말고 늘리래요.','jesse',707],
+  ['own','맨발이나 양말로 발가락을 펴고, 살짝 외회전해서 발바닥 아치를 만들어요. 무릎은 발끝 위로 나가요.','jesse',735],
+  ['see','하체 영상에서는 뒤꿈치를 받치고, 8초 동안 내린 뒤 아래에서 무게가 덜어지는 걸이를 써요.','cleg',218]],
+  d:[['see','허벅지가 수평보다 아래로 내려가요. 이 날은 5·3·1회로 무게를 올렸어요.','lpull',103],
+  ['talk','다리가 길고, 바를 높게 얹는 하이바였다고 대화에서 나와요.','three',93],
+  ['art','대표 운동으로 6~10회를 해요.','gsL']],
+  s:[['own','요즘은 무거운 백 스쿼트를 줄이고, 레그 익스텐션 뒤 마무리로 붙인다고 해요.','sleg',76],
+  ['art','다른 시기에는 좁은 발로 8~12회 4세트를 했어요.','giLeg']]}},
+{id:'leg-press',n:'레그 프레스',p:'legs',m:'허벅지 앞, 엉덩이',r:'엉덩이: 무릎을 발끝 방향으로',
+ f:{r:'side',a:[[62,128,215,60,-10,-100,10],[62,128,215,60,-10,-42,-38]],eq:['sled'],pad:1},
+ why:'허리가 버틸 필요가 없어 다리만 끝까지 지치게 할 수 있어요. 스쿼트 뒤에 세트를 더할 때 좋아요.',
+ st:'엉덩이와 허리를 등받이에 붙이고 발은 판 가운데 어깨너비로 둬요.',
+ ro:'무릎이 발끝과 같은 방향을 향하게 해요. 발을 낮게 두면 허벅지 앞, 높게 두면 엉덩이가 더 일해요.',
+ lo:'엉덩이가 등받이에서 말려 뜨기 직전',hi:'무릎이 거의 펴진 곳. 세게 잠그지 않아요.',br:BR.push,te:'3초 내리고 1초에 밀기',mi:'허리가 말릴 때까지 내리기, 손으로 무릎 밀기',
+ a:{c:[['see','하체 두 번째 운동에서 여러 운동을 이어 하는 묶음에 넣어요. 무릎을 깊이 굽혀요.','cleg',790],
+  ['coach','한 번에 5초씩 내리게 하고, 뒤에는 3초로 줄여요.','cleg',811],
+  ['art','2019년에는 판에서 종아리 운동까지 이어 했어요.','fvC']],
+  s:[['art','레그 익스텐션 바로 뒤에 붙여 더 못 할 때까지 해요.','fvLeg']],d:[]}},
+{id:'leg-ext',n:'레그 익스텐션',p:'legs',m:'허벅지 앞',r:'엉덩이: 중립, 발끝 정면',
+ f:{r:'side',a:[[74,108,-104,78,60,0,104],[74,108,-104,78,60,0,6]],eq:['roll'],pad:1,seat:1},
+ why:'스쿼트로 잘 안 크는 허벅지 앞 가운데 근육(대퇴직근)까지 써요. 상체를 뒤로 눕히면 이 근육이 더 컸다는 연구가 있어요.',wr:['rExt','rSq'],
+ st:'무릎을 기계 축에 맞추고 엉덩이를 붙여요. 손잡이를 잡아 몸이 뜨지 않게 해요.',
+ ro:'발끝은 정면을 봐요. 발을 크게 돌려도 이득이 뚜렷하지 않고 무릎만 불편할 수 있어요.',
+ lo:'무릎이 90도보다 조금 더 굽은 곳',hi:'무릎이 다 펴진 곳에서 1초',br:'펴면서 내쉬고 내리면서 들이마셔요.',te:'1초 펴고 1초 멈추고 3초 내리기',mi:'엉덩이가 들리기, 무게를 차올리기',
+ a:{s:[['own','한 세트 앞부분은 가볍고 아주 천천히 해요. 절반에서 멈추며 두 번 통제하고, 뒤에서 몰아붙여요.','sleg',823],
+  ['see','손잡이를 잡고 무릎을 다 편 뒤, 등받이에 몸을 붙인 채 내려요.','sleg',690],
+  ['art','한 다리로 번갈아 하며, 완전히 펴서 버틴 뒤 천천히 내려요.','fvLeg']],
+  c:[['coach','아래에서 충분히 늘렸다가 올리고, 위아래 모두 통제하라고 해요.','cleg',752]],d:[]}},
+{id:'lying-curl',n:'라잉 레그 컬',p:'legs',m:'허벅지 뒤',r:'엉덩이: 중립, 골반 붙이기',
+ f:{r:'side',a:[[98,112,182,120,180,3,4],[98,112,182,120,180,3,-108]],eq:['roll'],pad:1},
+ why:'스쿼트로는 거의 안 크는 허벅지 뒤를 따로 써요. 무릎을 굽히는 역할은 데드리프트로 채우기 어려워요.',wr:['rSq'],
+ st:'무릎을 패드 끝 바로 밖에 두고 골반을 패드에 눌러요.',
+ ro:'발끝은 정면이에요. 발목을 당기면 종아리가 도와 더 무겁게 할 수 있어요.',
+ lo:'다리가 거의 펴진 곳',hi:'발뒤꿈치가 엉덩이에 가까운 곳',br:'당기면서 내쉬고 내리면서 들이마셔요.',te:'1초에 당기고 3~4초 내리기',mi:'엉덩이가 들리기, 확 떨어뜨리기',
+ a:{c:[['own','허벅지 아래에 패드를 받쳐 더 늘어나게 하고, 엉덩이에 힘을 줘 골반을 붙여요.','jesse',835],
+  ['own','준비 없이 빨리 떨어뜨리다 허벅지 뒤를 다친 적이 있어 내릴 때 꼭 통제해요.','jesse',860],
+  ['coach','빠르게 차올리고 4초 동안 내리게 해요.','cleg',496]],
+  s:[['see','엎드려 머리를 숙이고 골반을 패드에 붙여서 해요.','sleg',660],['art','8~15회 3세트, 끝에서 짜요.','giLeg']],d:[]}},
+{id:'seated-curl',n:'시티드 레그 컬',p:'legs',m:'허벅지 뒤',r:'엉덩이: 중립',
+ f:{r:'side',a:[[72,108,-100,60,20,0,6],[72,108,-100,60,20,0,104]],eq:['roll'],pad:1,seat:1},
+ why:'앉으면 엉덩이가 굽혀져 허벅지 뒤가 늘어난 채 일해요. 12주 연구에서 앉아서 한 다리가 14%, 엎드려서 한 다리가 9% 커졌어요.',wr:['rHam'],
+ st:'무릎을 축에 맞추고 허벅지 패드를 단단히 내려요.',
+ ro:'발끝은 정면이에요. 상체를 살짝 숙이면 더 늘어나요.',
+ lo:'무릎이 거의 펴진 곳',hi:'무릎이 90도보다 더 굽은 곳',br:'당기면서 내쉬고 돌아가며 들이마셔요.',te:'1초에 당기고 3초 돌아가기',mi:'허벅지가 패드에서 들리기',
+ a:{s:[['see','허벅지 패드를 두 손으로 잡고 상체를 앞으로 숙여서 해요.','sleg',580]],c:[],d:[]}},
+{id:'standing-curl',n:'스탠딩 레그 컬',p:'legs',m:'허벅지 뒤',r:'엉덩이: 중립',
+ f:{r:'side',a:[[84,82,-42,30,60,92,92],[84,82,-42,30,60,94,186]],o:[30,60,88,92],eq:['roll']},
+ why:'한 다리씩 해서 짜는 느낌과 좌우 차이를 잡기 쉬워요. 전용 기구가 없으면 레그 익스텐션을 거꾸로 쓰기도 해요.',
+ st:'상체를 숙여 기구를 잡고 롤러를 발목 뒤에 대요.',
+ ro:'골반을 정면으로 두고 무릎을 제자리에 고정해요.',
+ lo:'다리가 펴진 곳',hi:'정강이가 수평을 넘은 곳',br:'당기면서 내쉬고 내리면서 들이마셔요.',te:'1초 짜고 2~3초 내리기',mi:'허리를 꺾어 다리를 차기',
+ a:{s:[['own','레그 익스텐션 기구를 거꾸로 써서 서서 하는 컬을 계획에 넣는다고 말해요.','sleg',68],
+  ['see','기구 위로 상체를 깊이 숙여 버티고 한 다리씩 해요.','sleg',430]],c:[],d:[]}},
+{id:'rdl',n:'루마니안 데드리프트',p:'legs',m:'허벅지 뒤, 엉덩이, 허리',r:'엉덩이: 중립',
+ f:{r:'side',k:1,a:[[95,157,-6,108,104,60,94],[95,157,-90,88,90,89,91]],eq:['bar']},
+ why:'허벅지 뒤를 엉덩이 쪽에서 길게 늘리며 써요. 무릎을 굽히는 레그 컬과 역할이 달라 함께 하면 좋아요.',
+ st:'선 자세에서 무릎을 살짝 굽혀 고정하고 바를 허벅지에 붙여요.',
+ ro:'발끝은 정면, 엉덩이를 뒤로 밀어요. 골반이 한쪽으로 열리지 않게 해요.',
+ lo:'허리가 굽기 직전, 보통 정강이 가운데',hi:'엉덩이가 펴진 곳',br:BR.heavy,te:'3초 내리고 1초에 올리기',mi:'무릎을 굽혀 앉기, 바가 다리에서 멀어지기',
+ a:{c:[['art','2019년 하체 날에 10~12회 3세트로 했어요.','fvC']],
+  s:[['art','케이블로 8~12회 3세트를 해요.','giLeg']],d:[]}},
+{id:'lunge',n:'런지',p:'legs',m:'허벅지 앞, 엉덩이',r:'엉덩이: 무릎을 발끝 방향으로',
+ f:{r:'side',a:[[82,116,-86,92,90,2,95],[82,87,-88,92,90,58,96]],o2:[[92,90,98,178],[92,90,112,128]],eq:['db']},
+ why:'한 다리씩 균형을 잡아 좌우 차이를 줄여요. 무게가 가벼워도 다리가 힘들어요.',
+ st:'한 발을 크게 내디디고 상체를 세워요.',
+ ro:'앞 무릎이 안으로 무너지지 않게(내회전 막기) 발끝 방향으로 보내요.',
+ lo:'뒷무릎이 바닥에 거의 닿는 곳',hi:'앞다리가 펴진 곳',br:'내려가며 들이마시고 올라오며 내쉬어요.',te:'2~3초 내리고 1초에 올라오기',mi:'보폭이 좁아 앞뒤꿈치가 뜨기',
+ a:{c:[['art','2019년 하체 날에 12~15회 3세트로 했어요.','fvC']],s:[],d:[]}},
+{id:'hip-thrust',n:'힙 쓰러스트',p:'legs',m:'엉덩이',r:'엉덩이: 살짝 외회전',
+ f:{r:'side',a:[[92,142,206,60,10,-26,78],[95,118,180,60,10,0,92]],eq:['hipbar','bench']},
+ why:'엉덩이가 가장 짜지는 위쪽에서 무게가 제일 크게 걸려요. 스쿼트와 다른 구간을 채워요.',
+ st:'날개뼈 아래를 벤치에 대고 바를 골반 위에 올려요. 패드를 꼭 대요.',
+ ro:'발끝을 살짝 밖으로, 무릎도 그 방향으로 밀어요.',
+ lo:'엉덩이가 바닥에 닿기 직전',hi:'몸통이 바닥과 나란한 곳에서 1초. 허리를 꺾지 않아요.',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초에 올려 1초 멈추고 2초 내리기',mi:'허리로 들어 올리기, 턱이 들리기',
+ a:{c:[['art','2019년 하체 날에 10~12회 3세트로 했어요.','fvC']],s:[],d:[]}},
+{id:'adductor',n:'어덕터 머신',p:'legs',m:'안쪽 허벅지',r:'엉덩이: 중립',
+ f:{r:'front',seat:1,a:[[80,130,22],[80,130,72]],eq:['pads2']},
+ why:'안쪽 허벅지는 정면에서 다리를 꽉 차 보이게 하고 깊은 스쿼트에서 버텨 줘요.',
+ st:'등을 붙이고 편하게 벌어지는 만큼만 시작 각도를 맞춰요.',
+ ro:'무릎과 발끝이 같은 방향을 보게 해요.',
+ lo:'안쪽이 당기지만 아프지 않은 곳',hi:'두 무릎이 거의 만나는 곳',br:'모으면서 내쉬고 벌리면서 들이마셔요.',te:'1초 모으고 3초 벌리기',mi:'처음부터 너무 넓게 벌리기',
+ a:{c:[['art','2019년 두 번째 하체 날에 10~12회 4세트로 했어요.','fvC']],s:[],d:[]}},
+{id:'calf',n:'스탠딩 카프 레이즈',p:'legs',m:'종아리 (비복근)',r:'발: 정면',
+ f:{r:'side',b:1,a:[[108,148,-90,100,40,90,90,-22],[108,148,-90,100,40,90,90,48]],eq:['block']},
+ why:'무릎을 펴야 종아리 겉근육이 늘어나요. 12주 연구에서 서서 한 다리의 겉근육은 9~12% 컸고, 앉아서 한 다리는 거의 안 컸어요.',wr:['rCalf'],
+ st:'발 앞부분을 발판에 올리고 무릎을 펴요.',
+ ro:'발끝은 정면이에요. 발목이 바깥으로 꺾이지 않게 엄지발가락 쪽으로 밀어요.',
+ lo:'뒤꿈치가 발판 아래로 완전히 내려간 곳에서 1초',hi:'까치발 끝까지',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초에 올려 1초 멈추고 3초 내리기',mi:'아래에서 튕기기, 무릎을 굽혔다 펴기',
+ a:{c:[['own','맨 아래부터 맨 위까지 다 쓰고 위에서 약 1초 짜요. 무릎을 잠그고 엉덩이에 살짝 힘을 줘요.','jesse',20],
+  ['coach','하체 영상에서도 무릎을 펴고 엉덩이에 힘을 준 채, 빨리 올려 3초 내리게 해요.','cleg',515]],s:[],d:[]}},
+{id:'seated-calf',n:'시티드 카프 레이즈',p:'legs',m:'종아리 깊은 근육 (가자미근)',r:'발: 정면',
+ f:{r:'side',b:1,a:[[128,148,-90,60,10,8,90,-22],[128,148,-90,60,10,-10,90,40]],eq:['block','knee']},
+ why:'무릎을 굽히면 깊은 근육인 가자미근이 주로 일해요. 연구에서 가자미근은 앉으나 서나 비슷하게 커서, 하나만 한다면 서서 하는 쪽이 나아요.',wr:['rCalf'],
+ st:'패드를 무릎 바로 위에 올리고 발 앞부분을 발판에 둬요.',
+ ro:'발끝은 정면이에요.',
+ lo:'뒤꿈치가 완전히 내려간 곳',hi:'까치발 끝까지',br:'올리면서 내쉬고 내리면서 들이마셔요.',te:'1초에 올려 1초 멈추고 2~3초 내리기',mi:'작게 튕기며 빨리 하기',
+ a:{c:[['art','2019년 하체 날에 있어요.','fvC']],s:[],d:[]}}
+];
+const ATH={
+ c:{n:'크리스 범스테드',s:'씨범',k:'cbum',one:'깊게 늘리고, 다치지 않게 천천히.',
+  tx:'올림피아 클래식 피지크 6회 우승자예요. 늘어난 곳에서 버티고, 팔꿈치를 붙이고, 내리는 구간을 통제해요. 부상을 겪고 자세를 여러 번 바꿨어요.',
+  why:'무거운 여러 관절 운동을 앞에, 머신과 케이블을 뒤에 둬요. 앞에서는 힘을 쓰고 뒤에서는 관절 부담 없이 세트를 채우는 순서예요.',
+  days:[
+   {n:'가슴·삼두',s:['cchest','bbTempo'],w:'무거운 덤벨로 시작하고, 안정적인 머신으로 10세트를 채운 뒤, 삼두는 세 운동을 묶어 짧게 끝내요.',l:['cuff','incline-press','machine-press',['jm','machine-dip','overhead-ext'],['pushdown','face-pull']]},
+   {n:'등',s:['gsC','jesse','three'],w:'위에서 아래로 당기는 운동(폭)과 앞에서 뒤로 당기는 운동(두께)을 함께 넣어요. 가슴 받침을 써 허리를 아껴요.',l:['pullup','pulldown','barbell-row','tbar','db-row','cable-row','pullover','deadlift']},
+   {n:'어깨',s:['bbSh','csh'],w:'힘이 있을 때 프레스를 하고, 넓어 보이게 하는 옆과 뒤를 나중에 많이 해요.',l:['shoulder-press','lateral','rear-delt']},
+   {n:'하체',s:['jesse','cleg','fvC'],w:'무릎을 펴는 운동, 굽히는 운동, 엉덩이를 펴는 운동을 나눠 빈 곳이 없게 해요.',l:['squat','leg-press','leg-ext','lying-curl','rdl','lunge','hip-thrust','adductor','calf','seated-calf','hyper']},
+   {n:'팔',s:['bbArm','jesse','csh'],w:'이두는 늘어나는 운동과 중립 그립을 섞고, 삼두는 머리 위 운동을 꼭 넣어요.',l:['incline-curl','db-curl',['preacher','hammer'],'cable-curl','skull']},
+   {n:'2019년에 하던 운동',s:['fvC','bbChest'],w:'지금보다 바벨이 많던 때예요. 부상 뒤에는 덤벨과 머신이 늘었어요.',l:['bench','dips','pec-deck','pushup']}]},
+ s:{n:'샘 슐렉',s:'슐렉',k:'sulek',one:'무겁게 먼저, 가볍게 짜며 끝.',
+  tx:'거의 매 세트를 실패 지점까지 가고, 끝에 짧은 반복과 드롭세트를 붙여요. 세트를 하며 이유를 말로 설명하는 편이에요. 한 분석에서는 440세트가 실패까지 갔고, 프로그램 구성은 C+로 평가됐어요.',
+  why:'"준비 운동 뒤 힘이 있을 때 무거운 세트, 지치면 가볍게 쥐어짜기"가 기본이에요. 매번 실패까지 가는 방식은 회복이 어려우니 초보자는 1~3회 남기고 멈추는 게 좋아요.',
+  days:[
+   {n:'가슴',s:['schest','bbSch'],w:'그날 어깨 상태에 맞춰 정해요. 이 날은 덤벨이 불편해 케이블 프레스로 바꿨어요. 총 7~8세트를 말했어요.',l:['cuff','cable-fly','pec-deck','machine-press','incline-press']},
+   {n:'등·뒤어깨',s:['sback','giBack','three'],w:'무거운 풀다운을 먼저 하고 한 팔 운동으로 짜요. 뒤어깨는 끝에 붙여요.',l:['pulldown','tbar','one-row','cable-row','one-pulldown','db-row','face-pull','rear-delt']},
+   {n:'팔',s:['sarm','sback','bbSarm'],w:'이두는 무거운 2세트부터, 삼두는 가벼운 푸시다운부터 시작해요. 기구가 차 있으면 순서를 바꿔요.',l:['db-curl','preacher','incline-curl','concentration','overhead-ext','dips',['pushdown','cable-curl']]},
+   {n:'하체',s:['sleg','fvLeg','giLeg'],w:'허벅지 뒤를 먼저 끝내고 앞으로 넘어가요. 익스텐션으로 앞을 지치게 한 뒤 스쿼트를 붙이면 가벼운 무게로도 힘들어요.',l:['lying-curl','seated-curl','standing-curl',['leg-ext','squat'],'leg-press','rdl']}]},
+ d:{n:'데이비드 레이드',s:'레이드',k:'laid',one:'힘을 키우면 몸도 큰다.',
+  tx:'스쿼트, 벤치, 데드리프트의 힘을 중심에 두고, 케이블과 덤벨로 모양을 만들어요. 매번 횟수와 무게를 바꾸는 DUP 방식을 써요.',
+  why:'힘이 늘면 할 수 있는 운동량이 늘고, 그게 근육으로 이어진다고 설명해요. 매번 다른 자극을 주면 덜 지루하고 정체도 줄어든대요. 메타분석에서는 숙련자의 최대 힘은 매번 바꾸는 쪽이 더 늘었고, 근육 크기는 차이가 없었어요.',ws:[['ldup',146],['rPer']],
+  days:[
+   {n:'밀기',s:['lbench','lpr','gsL'],w:'무거운 벤치를 가장 먼저 해요. 뒤에는 각도가 다른 덤벨, 모으는 케이블, 옆어깨로 빈 곳을 채워요.',l:['bench','incline-press','cable-fly','shoulder-press','lateral','dips','pushdown']},
+   {n:'당기기',s:['lpull','lpr','three','gsL'],w:'데드리프트를 힘이 있을 때 먼저 하고, 풀업과 로우로 폭과 두께를 채워요.',l:['deadlift','pullup','pulldown','cable-row','tbar','db-row','pullover','db-curl']},
+   {n:'하체·코어',s:['lpull','gsL'],w:'스쿼트가 중심이에요. 허리와 코어를 따로 챙겨 무거운 운동을 버텨요.',l:['squat','hyper','bird-dog']}]}
+};
+/* 묶음 세트. w=왜, k=이유의 근거 종류 */
+/* 분할. t: [이름, 함께 하는 것, 그림 운동, 아래 목록 번호], null = 쉬는 날 */
+const SPLIT={
+ c:{h:'3일 하고 하루 쉬기, 8일에 한 바퀴',tag:'own',
+  t:[['하체 앞쪽','','squat',3],['가슴','+ 삼두 조금','incline-press',0],['등','+ 이두 조금','pulldown',1],null,['어깨','+ 가슴 조금','shoulder-press',2],['하체 뒤쪽','+ 등 조금','lying-curl',3],['팔','','db-curl',4],null],
+  w:'가슴과 등은 큰 날에 한 번, 다른 날에 조금 더 해서 한 바퀴에 두 번 자극해요. 하체는 앞과 뒤를 다른 날로 나눠 하루가 너무 길어지지 않아요. 2020년에 쓴 비슷한 분할은 약점이던 팔과 등에 집중하려고 코치가 짠 것이었어요.',
+  c:'2023년 올림피아를 준비하며 직접 말한 분할이에요. 2023년 말 수술 뒤 복귀할 때는 밀기, 당기기, 하체로 나눠 주 3~4일만 하겠다고 했어요.',
+  me:'주 7일 달력과 맞지 않아 요일이 계속 밀려요. 요일을 정해 두고 다닌다면 씨범의 복귀 때처럼 밀기, 당기기, 하체로 주 3~4일이 더 쉬워요.',s:['spC','spC0','spC4']},
+ s:{h:'네 부위를 돌고 다시 처음부터',tag:'art',
+  t:[['가슴','+ 옆어깨','cable-fly',0],['등','+ 뒤어깨','pulldown',1],['하체','','leg-ext',3],['팔','','preacher',2]],
+  w:'하루에 한 부위를 짧게 몰아서 하고, 같은 부위는 3일 쉰 뒤에 다시 해요. 그래서 거의 매일 가도 부위마다 쉴 시간이 생겨요.',
+  c:'쉬는 날을 정해 두지 않고, 필요할 때 쉬어요. 하체와 팔의 순서는 자료마다 달라요. 어깨를 따로 두는 주 5~6일 분할로 적은 기사도 있어요.',
+  me:'세트마다 실패까지 가면서 쉬는 날도 없으면 회복이 어려워요. 처음이면 네 부위를 주 4일로 하고 나머지는 쉬어요.',s:['spS','spS2','nip']},
+ d:{h:'하체, 밀기, 당기기를 일주일에 두 번',tag:'art',
+  t:[['하체 1','스쿼트','squat',2],['밀기 1','벤치프레스','bench',0],['당기기 1','데드리프트','deadlift',1],['하체 2','스쿼트','squat',2],['밀기 2','어깨 프레스','shoulder-press',0],['당기기 2','데드리프트','deadlift',1],null],
+  w:'날마다 큰 운동 하나를 무겁게 하고, 나머지를 10회 안팎으로 채워요. 같은 부위도 두 번째 날에는 무게와 횟수를 바꿔 힘과 근육을 함께 노려요. 이렇게 매번 바꾸는 방식이 DUP예요.',
+  c:'Gymshark가 레이드의 대표 분할로 소개한 주 6일 구성이에요. 레이드가 지금 그대로 하는지는 확인하지 못했어요. 쉬는 날의 위치는 자료에 없어 마지막에 뒀어요.',
+  me:'주 6일이 어려우면 하체 1, 밀기 1, 당기기 1만 해서 주 3일로 시작해요. 1회 최대 무게 도전은 자세가 익은 뒤에 해요.',s:['gsL','ldup']}
+};
+const SETS=[
+ {n:'삼두 세 운동 묶음',w:'c',l:['jm','machine-dip','overhead-ext'],k:'own',s:'cchest',t:460,how:'약 20회씩, 사이에 10초만 쉬기',
+  why:'같은 삼두라도 가장 힘든 구간이 달라요. 가장 강한 중간 구간, 늘어남과 짜임, 가장 긴 늘어남 순서로 한 번에 훑어요. 센 운동을 먼저 하니 지쳐도 다음 운동을 할 수 있어요.'},
+ {n:'한 팔 삼두 + 페이스 풀',w:'c',l:['pushdown','face-pull'],k:'own',s:'cchest',t:784,how:'삼두 끝나면 바로 페이스 풀',
+  why:'몸 앞쪽 운동만 한 날이라 윗등과 자세의 균형을 맞추려고 넣어요. 서로 다른 근육이라 하나가 일할 때 다른 하나가 쉬어요.'},
+ {n:'프리처 컬 + 해머 컬',w:'c',l:['preacher','hammer'],k:'gen',s:'gsC',how:'등 운동 뒤 이어서',
+  why:'본인이 말한 이유는 찾지 못했어요. 일반적으로는 이두를 먼저 지치게 한 뒤, 위팔근과 아래팔이 도와주는 해머 컬로 더 이어 가는 방식이에요.'},
+ {n:'풀업 그립 바꾸기',w:'c',l:['pullup'],k:'gen',s:'bbArm',how:'넓게 → 어깨너비 → 살짝 돌린 그립, 사이 10초',
+  why:'뒤로 갈수록 이두가 더 도와주는 그립이에요. 무게를 줄이지 않고도 지친 등으로 계속할 수 있어요.'},
+ {n:'풀다운 그립 바꾸기',w:'csd',l:['pulldown'],k:'see',s:'three',t:230,how:'넓게 4초 버티며 8회 → 그대로 최대한 → 좁게 최대한 → 언더 그립 최대한',
+  why:'대화에서 "메커니컬 드롭세트"라고 불러요. 무게 대신 그립을 쉬운 쪽으로 바꿔서 실패 뒤에도 이어 가요.'},
+ {n:'가벼운 것부터 올리는 레터럴',w:'c',l:['lateral'],k:'coach',s:'csh',t:649,how:'가볍게 20회 → 무게 올리고 횟수 줄이기를 쉬지 않고',
+  why:'다친 어깨가 가벼운 무게에서는 안 아팠어요. 가볍게 데우면서 운동량을 늘리려는 거꾸로 드롭세트예요.'},
+ {n:'하체를 하루 두 번',w:'c',l:['squat','lying-curl','calf','leg-ext','leg-press'],k:'coach',s:'cleg',t:74,how:'아침: 무겁고 느리게 → 4~6시간 뒤: 쉬지 않고 이어 하기',
+  why:'코치는 아침에 큰 힘을 내는 섬유를 깨우면 저녁 운동을 더 무겁게 할 수 있다고 설명해요. 저녁에는 네 운동을 이어 타는 느낌을 노려요. 코치도 아무나 바로 따라 하지 말라고 해요.'},
+ {n:'레그 익스텐션 + 스쿼트',w:'s',l:['leg-ext','squat'],k:'own',s:'sleg',t:823,how:'천천히 짜는 반복 → 몰아붙이기 → 바로 스쿼트',
+  why:'한 관절 운동으로 허벅지 앞을 먼저 지치게 하고 스쿼트로 끝내요. 무거운 스쿼트를 줄이는 시기에 적은 무게로도 힘들게 하려는 뜻으로 보여요.'},
+ {n:'푸시다운 + 케이블 컬',w:'s',l:['pushdown','cable-curl'],k:'gen',s:'bbSarm',how:'둘 다 더 못 할 때까지',
+  why:'본인이 말한 이유는 찾지 못했어요. 삼두와 이두는 서로 반대로 움직여서 한쪽이 쉬는 동안 다른 쪽을 할 수 있어요. 연구에서 반대 근육 묶음은 총횟수가 오히려 늘었어요.'}
+];
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.PI/180,by=Object.fromEntries(EX.map(e=>[e.id,e]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const HOW={
+bench:{f:'bench3',p:1,o:[1,2],s:['벤치에 누워 바를 어깨너비보다 조금 넓게 잡고, 팔을 펴 어깨 위에 둬요.','숨을 들이마시며 바를 가슴 아래쪽까지 천천히 내려요.','숨을 내쉬며 바를 처음 자리로 밀어 올려요.'],k:'팔꿈치를 옆으로 활짝 벌리지 말고 몸 쪽으로 조금 모아요.'},
+'incline-press':{p:1,o:[1,2],s:['벤치 등받이를 조금 세우고 기대요. 덤벨을 어깨 위로 들어요.','들이마시며 덤벨을 가슴 옆까지 천천히 내려요.','내쉬며 다시 어깨 위로 밀어요.'],k:'가슴을 편 채로 내려요. 어깨 앞이 아프면 덜 내려요.'},
+'machine-press':{p:1,o:[1,2],s:['등을 붙이고 앉아 가슴 옆에 있는 손잡이를 잡아요.','내쉬며 손잡이를 앞으로 밀어요.','들이마시며 가슴이 늘어날 때까지 천천히 돌아와요.'],k:'어깨가 등받이에서 떨어져 앞으로 나오지 않게 해요.'},
+'pec-deck':{p:1,o:[2,1],s:['등을 붙이고 앉아 두 팔을 양옆으로 벌려요.','내쉬며 두 팔을 가슴 앞으로 모아요. 1초 꽉 조여요.','들이마시며 천천히 다시 벌려요.'],k:'손으로 미는 게 아니라 큰 나무를 껴안듯 모아요.'},
+'cable-fly':{p:1,o:[2,1],s:['양쪽 줄을 하나씩 잡고 한 발 앞에 서요. 몸을 조금 숙이고 팔을 벌려요.','내쉬며 두 손을 배 앞에서 만나게 모아요.','들이마시며 팔이 어깨 높이가 될 때까지 천천히 벌려요.'],k:'팔꿈치는 살짝 굽힌 모양 그대로 유지해요.'},
+dips:{p:1,o:[1,2],s:['양쪽 봉을 짚고 팔을 펴서 몸을 띄워요.','들이마시며 팔꿈치를 굽혀 천천히 내려가요.','내쉬며 봉을 눌러 다시 올라와요.'],k:'가슴 운동이면 몸을 숙이고, 삼두 운동이면 몸을 세워요.'},
+pushup:{p:1,o:[1,2],s:['손을 어깨 아래 짚고 머리부터 발까지 한 줄로 만들어요.','들이마시며 가슴이 바닥에 거의 닿을 때까지 내려가요.','내쉬며 바닥을 밀어 올라와요.'],k:'엉덩이가 처지거나 솟지 않게 배에 힘을 줘요.'},
+pullup:{p:1,o:[1,2],s:['봉을 어깨보다 넓게 잡고 팔을 다 펴서 매달려요.','내쉬며 팔꿈치를 옆구리 쪽으로 내려 턱을 봉까지 올려요.','들이마시며 팔이 다 펴질 때까지 천천히 내려와요.'],k:'팔로 당기기보다 팔꿈치를 아래로 끌어내린다고 생각해요.'},
+pulldown:{p:1,o:[2,1],s:['허벅지를 패드에 고정하고 앉아 바를 잡고 팔을 위로 다 펴요.','내쉬며 바를 얼굴 앞으로 지나 윗가슴까지 당겨요.','들이마시며 팔이 다 펴질 때까지 천천히 올려요.'],k:'바는 목 뒤가 아니라 얼굴 앞으로 내려와요.'},
+'one-pulldown':{s:['위쪽 줄을 한 손으로 잡고 팔을 위로 길게 펴요. 다른 손은 기구를 잡아요.','내쉬며 팔꿈치를 옆구리까지 끌어내려요.','들이마시며 천천히 팔을 다시 펴요.'],k:'몸을 옆으로 기울여 당기지 않아요.'},
+pullover:{p:1,o:[2,1],s:['위쪽 줄을 잡고 팔을 거의 편 채 얼굴 앞에 둬요. 몸을 조금 숙이면 더 늘어나요.','내쉬며 손을 큰 원을 그리듯 허벅지까지 내려요.','들이마시며 천천히 위로 돌아가요.'],k:'팔꿈치는 굽혔다 펴지 않아요. 겨드랑이 옆 등이 조이면 맞아요.'},
+'cable-row':{p:1,o:[2,1],s:['앉아서 허리를 세우고 팔을 앞으로 길게 뻗어 손잡이를 잡아요.','내쉬며 손잡이를 배로 당겨요. 가슴은 펴요.','들이마시며 팔을 천천히 앞으로 펴요.'],k:'몸을 앞뒤로 흔들지 말고 팔꿈치를 뒤로 보내요.'},
+'one-row':{s:['낮은 줄을 한 손으로 잡고 몸을 숙여 팔을 길게 뻗어요. 다른 손은 기구를 잡아요.','내쉬며 팔꿈치를 엉덩이 쪽으로 당겨요.','들이마시며 천천히 길게 늘려요.'],k:'몸통을 돌리지 말고 팔꿈치만 뒤로 보내요.'},
+tbar:{p:1,o:[1,2],s:['몸을 앞으로 숙이고 손잡이를 잡아 팔을 다 펴요. 가슴 받침이 있으면 가슴을 붙여요.','내쉬며 팔꿈치를 뒤로 보내 손잡이를 몸까지 당겨요.','들이마시며 3초 동안 천천히 내려요.'],k:'허리를 둥글게 말지 않아요.'},
+'db-row':{p:1,o:[2,1],s:['비스듬한 벤치에 가슴을 대고 덤벨을 든 두 팔을 아래로 다 펴요.','내쉬며 덤벨을 옆구리까지 당겨요.','들이마시며 천천히 내려요.'],k:'손이 아니라 팔꿈치를 천장으로 올린다고 생각해요.'},
+'barbell-row':{p:1,o:[1,2],s:['무릎을 살짝 굽히고 엉덩이를 뒤로 빼 몸을 숙여요. 바를 잡고 팔을 펴요.','내쉬며 바를 아랫배까지 당겨요.','들이마시며 천천히 팔을 펴요.'],k:'당길 때 몸이 일어나지 않게 버텨요.'},
+deadlift:{s:['바를 발 가운데 위에 두고 허리를 편 채 무릎을 굽혀 잡아요.','숨을 채우고 바닥을 발로 밀며 일어서요. 바는 다리에 스치듯 올라와요.','엉덩이를 뒤로 빼며 바를 바닥에 천천히 내려놔요.'],k:'허리는 처음부터 끝까지 평평하게 유지해요.'},
+hyper:{p:1,o:[1,2],s:['골반 앞을 패드에 대고 발을 고정해 몸을 한 줄로 만들어요.','들이마시며 허리를 편 채 몸을 천천히 숙여요.','내쉬며 몸이 한 줄이 될 때까지만 올라와요.'],k:'몸을 뒤로 젖히면 너무 올라온 거예요.'},
+'bird-dog':{s:['손과 무릎을 바닥에 대고 등을 평평하게 해요.','내쉬며 한쪽 팔과 반대쪽 다리를 길게 뻗고 1~2초 버텨요.','들이마시며 돌아와 반대쪽을 해요.'],k:'허리가 움직이지 않는 높이까지만 뻗어요.'},
+'shoulder-press':{p:1,o:[2,1],s:['등받이에 기대앉아 덤벨을 귀 옆에 들어요. 손은 팔꿈치 바로 위에 둬요.','내쉬며 덤벨을 머리 위로 똑바로 밀어요.','들이마시며 귀 옆까지 천천히 내려요.'],k:'팔꿈치를 완전히 옆이 아니라 조금 앞쪽에 둬요.'},
+lateral:{p:1,o:[2,1],s:['덤벨을 허벅지 옆에 들고 서요. 팔꿈치를 살짝 굽혀요.','내쉬며 두 팔을 양옆으로 어깨 높이까지 올려요.','들이마시며 천천히 내려요.'],k:'손보다 팔꿈치를 먼저 올린다고 생각해요. 어깨를 으쓱하지 않아요.'},
+'rear-delt':{p:1,o:[2,1],s:['가슴을 패드에 대고 두 손을 앞으로 뻗어 손잡이를 잡아요.','내쉬며 두 팔을 양옆 뒤로 벌려요.','들이마시며 천천히 앞으로 돌아와요.'],k:'등을 조이지 말고 어깨 뒤쪽으로 벌려요.'},
+'face-pull':{s:['얼굴 높이의 로프를 양손으로 잡고 팔을 앞으로 펴요.','내쉬며 로프를 얼굴로 당기고, 손을 귀 옆 뒤로 돌려요.','들이마시며 천천히 팔을 펴요.'],k:'끝에서 양팔로 힘자랑하는 모양이 나오면 맞아요.'},
+cuff:{p:1,o:[1,2],s:['팔꿈치를 옆구리에 붙이고 90도로 굽혀 손을 배 앞에 둬요.','손을 바깥으로 돌려요. 이게 외회전이에요.','손을 배 쪽으로 돌려요. 이게 내회전이에요.'],k:'팔꿈치는 옆구리에서 떨어지지 않아요. 아주 가볍게 해요.'},
+'db-curl':{p:1,o:[1,2],s:['덤벨을 들고 서서 팔을 다 펴요.','내쉬며 손바닥이 위를 보게 돌리면서 어깨 앞까지 올려요.','들이마시며 천천히 내려요.'],k:'팔꿈치는 옆구리 옆에 그대로 두고 팔뚝만 움직여요.'},
+'incline-curl':{p:1,o:[1,2],s:['뒤로 기운 벤치에 기대 팔을 아래로 늘어뜨려요.','내쉬며 팔꿈치만 굽혀 덤벨을 올려요.','들이마시며 끝까지 천천히 내리고 잠깐 멈춰요.'],k:'팔꿈치가 앞으로 나오지 않게 해요.'},
+preacher:{p:1,o:[1,2],s:['위팔 뒤쪽을 패드에 붙이고 팔을 거의 펴요.','내쉬며 손을 얼굴 쪽으로 올려요.','들이마시며 3초 동안 천천히 내려요.'],k:'맨 아래에서 툭 떨어뜨리지 않아요.'},
+hammer:{p:1,o:[1,2],s:['손바닥이 서로 마주 보게 덤벨을 들어요.','내쉬며 그 손 모양 그대로 어깨 앞까지 올려요.','들이마시며 천천히 내려요.'],k:'망치를 쥔 것처럼 엄지가 계속 위를 봐요.'},
+'cable-curl':{p:1,o:[1,2],s:['아래쪽 줄에 연결된 바를 잡고 서서 팔을 펴요.','내쉬며 팔꿈치를 굽혀 바를 어깨 앞까지 올려요.','들이마시며 천천히 내려요.'],k:'몸을 뒤로 젖혀 당기지 않아요.'},
+concentration:{p:1,o:[1,2],s:['앉아서 위팔 뒤를 허벅지 안쪽에 대고 팔을 펴요.','내쉬며 덤벨을 어깨 쪽으로 올리고 1초 조여요.','들이마시며 천천히 내려요.'],k:'어깨는 가만히, 팔꿈치만 굽혀요.'},
+pushdown:{p:1,o:[1,2],s:['위쪽 줄을 잡고 팔꿈치를 옆구리에 붙여요. 손은 가슴 앞이에요.','내쉬며 손을 허벅지 쪽으로 눌러 팔을 다 펴요.','들이마시며 천천히 가슴 앞까지 올려요.'],k:'팔꿈치 위치가 움직이면 무게가 너무 무거운 거예요.'},
+'overhead-ext':{p:1,o:[1,2],s:['팔을 들어 팔꿈치를 귀 옆에 두고, 손은 머리 뒤로 내려요.','내쉬며 팔꿈치를 펴 손을 머리 위로 올려요.','들이마시며 천천히 머리 뒤로 내려요.'],k:'위팔은 가만히 있고 팔꿈치만 펴요.'},
+skull:{p:1,o:[1,2],s:['벤치에 누워 팔꿈치를 굽히고 바를 머리 뒤쪽에 둬요.','내쉬며 팔꿈치를 펴 바를 위로 올려요.','들이마시며 머리 뒤로 천천히 내려요.'],k:'바가 머리에 닿지 않게 가벼운 무게로 익혀요.'},
+jm:{p:1,o:[2,1],s:['벤치에 누워 바를 어깨너비로 잡고 팔을 펴요.','들이마시며 팔꿈치를 굽혀 바를 턱과 목 위쪽으로 내려요.','내쉬며 팔을 펴 밀어 올려요.'],k:'목 위로 내려오는 운동이라 안전대가 있는 곳에서 가볍게 해요.'},
+'machine-dip':{s:['등을 세우고 앉아 허리 옆 손잡이를 잡아요. 팔꿈치는 뒤로 가요.','내쉬며 손잡이를 아래로 눌러 팔을 펴요.','들이마시며 천천히 올라오게 해요.'],k:'어깨가 귀 쪽으로 올라가지 않게 해요.'},
+squat:{p:1,o:[1,2],s:['바를 윗등에 얹고 발을 어깨너비로 벌려 서요. 발끝은 조금 바깥이에요.','숨을 채우고 의자에 앉듯 천천히 내려가요.','발바닥 전체로 바닥을 밀어 일어나며 내쉬어요.'],k:'무릎이 안쪽으로 모이지 않고 발끝 방향으로 가야 해요.'},
+'leg-press':{p:1,o:[1,2],s:['엉덩이와 허리를 붙이고 발을 판 가운데에 대요.','들이마시며 무릎을 굽혀 판을 천천히 내려요.','내쉬며 발로 밀어요. 무릎을 끝까지 세게 펴지는 않아요.'],k:'엉덩이가 들리면 너무 내린 거예요.'},
+'leg-ext':{p:1,o:[1,2],s:['무릎을 의자 끝에 맞추고 발목 앞에 롤러를 대요.','내쉬며 무릎을 펴 발을 올리고 1초 버텨요.','들이마시며 3초 동안 천천히 내려요.'],k:'손잡이를 잡아 엉덩이가 뜨지 않게 해요.'},
+'lying-curl':{p:1,o:[1,2],s:['엎드려 발목 뒤에 롤러를 대고 다리를 펴요.','내쉬며 발뒤꿈치를 엉덩이 쪽으로 당겨요.','들이마시며 3~4초 동안 천천히 펴요.'],k:'골반을 패드에 꾹 눌러 엉덩이가 들리지 않게 해요.'},
+'seated-curl':{p:1,o:[2,1],s:['앉아서 다리를 펴고 발목 뒤에 롤러를 대요. 허벅지를 패드로 고정해요.','내쉬며 발뒤꿈치를 의자 밑으로 당겨요.','들이마시며 천천히 다리를 펴요.'],k:'허벅지가 의자에서 뜨지 않게 해요.'},
+'standing-curl':{p:1,o:[2,1],s:['기구를 잡고 서서 한쪽 발목 뒤에 롤러를 대요.','내쉬며 발뒤꿈치를 엉덩이 쪽으로 올려요.','들이마시며 천천히 내려요.'],k:'허벅지는 가만히, 무릎 아래만 움직여요.'},
+rdl:{p:1,o:[1,2],s:['바를 허벅지 앞에 들고 서서 무릎을 살짝 굽혀요.','들이마시며 엉덩이를 뒤로 쭉 빼 바를 정강이까지 내려요.','내쉬며 엉덩이를 앞으로 밀어 일어서요.'],k:'앉는 게 아니라 엉덩이로 뒤쪽 문을 닫는 느낌이에요.',n:'그림보다 덜 내려가도 돼요. 허리가 굽기 전까지만 내려요.'},
+lunge:{p:1,o:[1,2],s:['덤벨을 들고 똑바로 서요.','한 발을 크게 내딛고, 들이마시며 뒷무릎이 바닥에 거의 닿게 내려가요.','내쉬며 앞발로 밀어 일어나요.'],k:'앞무릎이 안쪽으로 무너지지 않게 해요.'},
+'hip-thrust':{p:1,o:[2,1],s:['윗등을 벤치에 대고 무릎을 굽혀 엉덩이를 낮춰요. 바는 골반 위에 올려요.','내쉬며 엉덩이를 조여 몸이 평평해질 때까지 들어 올려요.','들이마시며 천천히 내려요.'],k:'허리가 아니라 엉덩이 힘으로 들어요.'},
+adductor:{p:1,o:[1,2],s:['등을 붙이고 앉아 다리를 편한 만큼 벌려요.','내쉬며 두 무릎을 가운데로 모아요.','들이마시며 3초 동안 천천히 벌려요.'],k:'처음부터 너무 넓게 벌리지 않아요.'},
+calf:{p:1,o:[1,2],s:['발 앞쪽만 발판에 올리고 무릎을 펴요. 뒤꿈치를 아래로 내려 늘려요.','내쉬며 까치발을 끝까지 들고 1초 버텨요.','들이마시며 뒤꿈치를 천천히 발판 아래로 내려요.'],k:'튕기지 말고 맨 아래에서 잠깐 멈춰요.'},
+'seated-calf':{p:1,o:[1,2],s:['앉아서 발 앞쪽을 발판에 두고 뒤꿈치를 내려요.','내쉬며 뒤꿈치를 끝까지 들어요.','들이마시며 천천히 내려요.'],k:'빨리 튕기지 말고 끝에서 끝까지 움직여요.'}
+};
+/* 용어. fig=그림 두 장 [운동, 시작0/끝1, 설명] */
+const TERMS=[
+['외회전','팔이나 다리를 바깥쪽으로 돌리는 것','팔꿈치를 옆구리에 붙이고 90도로 굽혀요. 문을 열듯 손을 바깥으로 돌리면 어깨 외회전이에요. 다리는 무릎과 발끝이 바깥을 향하면 외회전이에요.',[['cuff',1,'손이 바깥으로'],['squat',1,'무릎이 바깥으로']]],
+['내회전','팔이나 다리를 안쪽으로 돌리는 것','같은 자세에서 손을 배 쪽으로 돌리면 어깨 내회전이에요. 어깨를 앞으로 둥글게 마는 자세도 내회전이에요. 이 상태로 무겁게 밀면 어깨 앞이 불편해지기 쉬워요.',[['cuff',0,'손이 배 앞으로']]],
+['가동 범위','얼마나 깊이 내리고 얼마나 높이 올리는지','근육이 충분히 늘어난 곳부터 꽉 조여진 곳까지 움직인 거리예요.',[['squat',0,'한쪽 끝'],['squat',1,'다른 쪽 끝']]],
+['날개뼈','등 위쪽에 있는 세모난 뼈 두 개','"날개뼈를 모은다"는 가슴을 펴고 두 뼈 사이에 연필을 끼우듯 조이는 거예요. 밀기 운동에서 어깨를 안정시켜 줘요.',[['cable-row',1,'가슴을 펴고 모은 자세']]],
+['중립','안으로도 밖으로도 돌리지 않은 가운데 상태','손이라면 두 손바닥이 서로 마주 보는 모양이에요. 망치를 쥔 손을 떠올리면 돼요.',[['hammer',1,'손바닥이 마주 봐요']]],
+['언더 그립','손바닥이 내 쪽이나 위를 보게 잡기','턱걸이에서 손등이 앞을 보는 모양이에요. 이두가 더 도와줘요.',[['cable-curl',1,'손바닥이 나를 봐요']]],
+['오버 그립','손등이 내 쪽이나 위를 보게 잡기','벤치프레스나 넓게 잡는 턱걸이에서 가장 흔한 모양이에요.',[['pullup',0,'넓게 잡은 모습']]],
+['세트','쉬지 않고 이어서 한 묶음','"10회 3세트"는 10번 하고 쉬기를 세 번 하는 거예요.'],
+['실패 지점','자세를 지키면서는 한 번도 더 못 하는 순간','초보자는 여기까지 가지 말고 1~3번 더 할 수 있을 때 멈추는 게 좋아요.'],
+['슈퍼세트','두 운동을 쉬지 않고 이어서 하기','시간을 아끼거나, 한 근육을 더 지치게 하려고 해요.'],
+['드롭세트','지치면 무게를 줄여 바로 이어 하기','쉬지 않고 가벼운 무게로 몇 번 더 해서 짧은 시간에 많이 써요.'],
+['반동','몸을 흔들어 무게를 던지듯 올리는 것','목표 근육이 덜 일하고 다치기 쉬워요.'],
+['넓은등근','겨드랑이 아래부터 허리까지 덮는 큰 등 근육','광배근이라고도 해요. 등을 넓어 보이게 해요.'],
+['승모근','목 옆부터 윗등까지 이어진 근육','어깨를 으쓱하면 쓰여요.'],
+['이두','팔을 굽힐 때 쓰는 위팔 앞쪽 근육','알통이 나오는 곳이에요.'],
+['삼두','팔을 펼 때 쓰는 위팔 뒤쪽 근육','위팔 굵기의 많은 부분을 차지해요.']
+];
+
+const TAG={own:'본인 말',see:'영상에서 봄',talk:'영상 속 대화',coach:'코치 설명',art:'기사',gen:'일반 원칙'};
+/* ---------- 그림 ---------- */
+const add=(p,a,l)=>[p[0]+Math.cos(a*R)*l,p[1]+Math.sin(a*R)*l];
+const L=(a,b,w,c,o=1)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const C=(p,r,c,x='')=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" fill="${c}" ${x}/>`;
+const SK="#d0946e",ST="#46484e",HOT="#e6b08a",PAD="#a8241d";
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const plate=(p,r)=>C(p,r,ST)+C(p,r*.62,'none','stroke="#fff" stroke-opacity=".35"')+C(p,2.4,HOT);
+function side(f,t){
+ const q=mix(f.a[0],f.a[1],t);let[x,y,to,ua,fa,th,sh,ft=0]=q,hip=[x,y],ball,S='';
+ if(f.k)hip=add(add([x,y],sh,-40),th,-40);
+ if(f.b){ball=[x,y];hip=add(add(add(ball,ft,-15),sh,-40),th,-40)}
+ if(f.h){const s=add(add([x,y],fa,-26),ua,-26);hip=add(s,to,-46)}
+ const sho=add(hip,to,46),el=add(sho,ua,26),ha=add(el,fa,26),kn=add(hip,th,40),an=add(kn,sh,40),toe=add(an,ft,14),hd=add(sho,to,17);
+ const e=f.eq,off=(p,d)=>[p[0]+Math.sin(to*R)*d,p[1]-Math.cos(to*R)*d];
+ S+=L([6,164],[194,164],2,PAD);
+ if(f.pad){const d=11*f.pad;S+=L(off(hip,d),off(add(hip,to,58),d),7,PAD);const c=off(hip,d);S+=L(c,[c[0],162],4,PAD)}
+ if(f.seat)S+=L([hip[0]-4,hip[1]+10],[hip[0]+28,hip[1]+10],7,PAD);
+ if(e.includes('bench'))S+=L([22,130],[52,130],9,PAD)+L([37,130],[37,162],5,PAD);
+ if(e.includes('block'))S+=L([ball[0]-3,158],[ball[0]+18,158],12,PAD);
+ if(e[0]=='cable')S+=L(ha,[e[1],e[2]],1.6,"#222",.75)+C([e[1],e[2]],5,ST);
+ const O=f.o||(f.o2&&mix(f.o2[0],f.o2[1],t));
+ if(O){const oe=add(sho,O[0],26),ok=add(hip,O[2],40);S+=L(sho,oe,8,'#9c6546')+L(oe,add(oe,O[1],26),7,'#9c6546')+L(hip,ok,11,'#9c6546')+L(ok,add(ok,O[3],40),9,'#9c6546')}
+ if(e.includes('sled')){S+=L(add(an,48,-26),add(an,48,26),7,ST)}
+ S+=L(hip,kn,13,SK)+L(kn,an,10,SK)+L(an,toe,6,SK)+L(hip,sho,18,SK)+C(hd,10,SK);
+ if(e.includes('arm'))S+=L(add(add(sho,ua,4),ua+90,9),add(add(sho,ua,28),ua+90,9),7,PAD);
+ if(e.includes('back')){const b=off(add(sho,to,-1),10);S+=plate(b,15)}
+ S+=L(sho,el,9.5,HOT)+L(el,ha,8,HOT);
+ if(e.includes('hipbar'))S+=plate([hip[0]+2,hip[1]-15],14);
+ if(e.includes('hip'))S+=C([hip[0]+3,hip[1]+13],8,PAD);
+ if(e.includes('knee'))S+=L([kn[0]-12,kn[1]-11],[kn[0]+8,kn[1]-11],8,ST);
+ if(e.includes('roll'))S+=C(add(an,sh+(f.a[1][6]>f.a[0][6]?90:-90)*(f.a[1][6]<0?-1:1)*(1),8),6,ST);
+ if(e.includes('bar'))S+=plate(ha,14);
+ if(e.includes('db')||e.includes('dbn'))S+=L(add(ha,e.includes('dbn')?fa:fa+90,-7),add(ha,e.includes('dbn')?fa:fa+90,7),4,ST)+plate(ha,7);
+ if(e.includes('grip'))S+=C(ha,5,ST);
+ return S}
+function front(f,t){
+ const q=mix(f.a[0],f.a[1],t),[ua,fa,lg]=q,G=[-1,1];
+ let sy=f.hang?f.hang-(Math.sin(ua*R)+Math.sin(fa*R))*27:f.seat?62:40;const cx=100;let S=L([6,164],[194,164],2,PAD);
+ const at=(p,a,l,s)=>[p[0]+Math.cos(a*R)*l*s,p[1]+Math.sin(a*R)*l];
+ if(f.pad)S+=`<rect x="74" y="50" width="52" height="66" rx="8" fill="${PAD}"/>`;
+ const hy=sy+44,sit=f.seat;
+ if(sit)S+=`<rect x="76" y="${hy+4}" width="48" height="12" rx="5" fill="${PAD}"/>`+L([100,hy+14],[100,162],6,PAD);
+ let hands=[],arms='';
+ for(const s of G){const h=[cx+s*10,hy],k=sit?(lg!=null?[cx+s*(10+30*Math.cos(lg*R)),hy+12]:[cx+s*24,hy+14]):f.hang?[cx+s*12,hy+30]:[cx+s*13,hy+38],a=sit?[k[0],162]:f.hang?[cx+s*9,hy+50]:[cx+s*15,162];
+  S+=L(h,k,13,SK)+L(k,a,10,SK);
+  if(lg!=null)S+=L([k[0]-s*8,k[1]-7],[k[0]-s*8,k[1]+9],6,ST);
+  const sh=[cx+s*19,sy],e=at(sh,ua,27,s),w=at(e,fa,27,s);hands.push(w);arms+=L(sh,e,9.5,HOT)+L(e,w,8,HOT)}
+ S+=`<path d="M${cx-20} ${sy-3}H${cx+20}L${cx+12} ${hy+4}H${cx-12}Z" fill="#d0946e" stroke="#d0946e" stroke-width="7" stroke-linejoin="round"/>`+C([cx,sy-20],10.5,SK);
+ const e=f.eq;
+ if(e.includes('cabUp'))S+=L([cx,0],[cx,hands[0][1]],1.6,"#222",.8);
+ if(e.includes('cabT'))hands.forEach((h,i)=>S+=L(h,[i?192:8,8],1.6,"#222",.75)+C([i?192:8,8],5,ST));
+ if(e.includes('bar'))S+=L([hands[0][0]-14,hands[0][1]],[hands[1][0]+14,hands[1][1]],4.5,ST);
+ S+=arms;
+ if(e.includes('band'))hands.forEach((h,i)=>S+=C(h,5,ST));
+ if(e.includes('db'))hands.forEach(h=>S+=L([h[0]-10,h[1]],[h[0]+10,h[1]],3.5,ST)+L([h[0]-9,h[1]-5],[h[0]-9,h[1]+5],6,ST)+L([h[0]+9,h[1]-5],[h[0]+9,h[1]+5],6,ST));
+ return S}
+function topv(f,t){
+ const[ua,fa]=mix(f.a[0],f.a[1],t),cy=70;let S=f.id=='x'?'':`<rect x="${f.back?78:80}" y="${f.fr?90:44}" width="40" height="9" rx="4" fill="${PAD}"/>`,h=[];
+ let arms='';for(const s of[-1,1]){const a=[100+s*22,cy],b=[a[0]+Math.cos(ua*R)*32*s,a[1]+Math.sin(ua*R)*32],c=[b[0]+Math.cos(fa*R)*32*s,b[1]+Math.sin(fa*R)*32];arms+=L(a,b,11,HOT)+L(b,c,9,HOT);h.push(c)}
+ S+=`<ellipse cx="100" cy="${cy}" rx="31" ry="13" fill="#d0946e"/>`;
+ if(f.eq[0]=='rope')h.forEach(p=>S+=L(p,[100,166],1.8,"#222",.8));
+ S+=arms+C([100,cy+2],13,SK)+C([100,cy+14],3.5,SK);
+ h.forEach(p=>S+=C(p,5.5,ST));
+ return S+`<text x="100" y="22" text-anchor="middle" fill="#1d1514" font-size="11" font-weight="600">위에서 본 모습 (아래쪽이 앞)</text>`}
+const draw=(e,t)=>({side,front,top:topv})[e.f.r](e.f,t);
+by['rear-delt'].f.fr=1;
+const VB=e=>/^(overhead-ext|calf|pullup|one-pulldown|bird-dog|shoulder-press)$/.test(e.id)?'-18 -30 236 203':'0 0 200 172';
+/* ---------- 3D 동작 ---------- */
+/* 어디까지: [시작 기준, 끝 기준] */
+const CK={bench:['팔꿈치가 펴짐','바가 가슴 아래쪽에 닿음'],'incline-press':['덤벨이 어깨 위','덤벨이 가슴 옆'],'machine-press':['손이 가슴 옆','팔이 거의 펴짐'],'pec-deck':['팔이 몸통과 일직선','두 손이 가슴 앞에서 만남'],'cable-fly':['팔이 어깨 높이','손이 배꼽~골반 앞'],dips:['팔꿈치가 펴짐','위팔이 바닥과 나란함'],pushup:['팔이 펴짐','가슴이 바닥에 거의 닿음'],pullup:['팔이 완전히 펴짐','턱이 봉 위로'],pulldown:['팔이 다 펴짐','바가 턱~윗가슴'],pullover:['팔을 앞 위로 길게','손이 허벅지 앞'],'cable-row':['팔이 다 펴짐','손잡이가 배에 닿음'],tbar:['팔이 다 펴짐','팔꿈치가 몸통을 지남'],'db-row':['팔이 다 펴짐','덤벨이 옆구리'],'barbell-row':['팔이 다 펴짐','바가 아랫배에 닿음'],hyper:['몸이 일직선','허리가 둥글어지기 직전'],'shoulder-press':['덤벨이 귀~어깨 높이','팔이 거의 펴짐'],lateral:['팔이 몸 옆','손이 어깨 높이'],'rear-delt':['손이 앞에서 모임','팔이 몸통과 일직선'],cuff:['손이 배 앞','손이 바깥으로 열림'],'leg-press':['무릎이 거의 펴짐','엉덩이가 뜨기 직전'],'leg-ext':['무릎이 90도쯤 굽음','무릎이 다 펴짐'],'lying-curl':['다리가 거의 펴짐','발뒤꿈치가 엉덩이 가까이'],'seated-curl':['무릎이 거의 펴짐','무릎이 90도보다 더 굽음'],'standing-curl':['다리가 펴짐','정강이가 수평을 넘음'],lunge:['다리가 펴짐','뒷무릎이 바닥에 거의 닿음'],'hip-thrust':['엉덩이가 바닥에 닿기 직전','몸통이 평평함'],rdl:['엉덩이가 펴짐','바가 정강이 가운데'],squat:['엉덩이와 무릎이 펴짐','허벅지가 바닥과 나란함'],concentration:['팔이 펴짐','덤벨이 어깨 가까이'],hammer:['팔이 펴짐','덤벨이 어깨 앞'],'db-curl':['팔이 펴짐','덤벨이 어깨 앞'],'cable-curl':['팔이 펴짐','손이 어깨 앞'],preacher:['팔이 거의 펴짐','아래팔이 수직이 되기 직전'],pushdown:['아래팔이 수평보다 조금 위','팔꿈치가 완전히 펴짐'],'overhead-ext':['손이 머리 뒤','팔이 펴짐'],skull:['손이 머리 뒤','팔이 펴짐'],jm:['팔이 펴짐','아래팔이 위팔에 거의 닿음'],adductor:['당기지만 아프지 않음','두 무릎이 거의 만남'],calf:['뒤꿈치가 발판 아래','까치발 끝까지'],'seated-calf':['뒤꿈치가 완전히 내려감','까치발 끝까지'],'incline-curl':['팔이 다 펴져 몸 뒤','팔꿈치는 두고 끝까지'],deadlift:['바가 정강이 앞','엉덩이와 무릎이 다 펴짐'],'one-pulldown':['팔이 다 펴짐','팔꿈치가 옆구리에'],'one-row':['팔이 앞으로 다 펴짐','손이 옆구리에'],'face-pull':['팔이 다 펴짐','손이 귀 옆'],'machine-dip':['팔꿈치가 뒤로 굽음','팔꿈치가 펴짐'],'bird-dog':['손과 무릎이 바닥','팔과 다리가 몸통 높이']};
+let ready=false;const has3=B3.ok,SEE=new Set();
+/* 작은 3D 그림: 화면에 보일 때 그린다. i: 0 = 시작, 1 = 끝, mk: 기준점 표시 */
+function pic(id,i,alt='',mk){const e=by[id];
+ return has3?`<canvas class="pic" width="10" height="10" data-s="${id}" data-i="${i}" ${mk?'data-m':''} ${alt?`role="img" aria-label="${esc(String(alt).replace(/<[^>]*>/g,''))}"`:'aria-hidden="true"'}></canvas>`:`<svg class="pic" viewBox="${VB(e)}" aria-hidden="true">${draw(e,i)}</svg>`}
+const thumb=e=>`<span class="th">${pic(e.id,1)}</span>`;
+let cap=2,slow=0;const dpr=()=>Math.min(cap,devicePixelRatio||1);
+function paint(c){const r=c.getBoundingClientRect();if(!r.width)return;const w=Math.round(r.width*dpr()),h=Math.round(r.height*dpr()),m='m' in c.dataset;if(c.width!=w||c.height!=h){c.width=w;c.height=h}B3.snap(c,c.dataset.s,+c.dataset.i,{yaw:m&&F?F.yaw:EXP[c.dataset.s].y,pit:m&&F?F.pit:8,fit:1,mark:m,path:m})}
+const io=has3&&new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting?SEE.add(x.target):SEE.delete(x.target)),{rootMargin:'200px'});
+const watch=()=>{if(has3){io.disconnect();SEE.clear();document.querySelectorAll('canvas.pic').forEach(c=>io.observe(c))}};
+/* 실제 속도에 맞춰 움직이는 큰 그림. 힘쓰는 구간과 돌아가는 구간의 초를 운동마다 다르게 둔다 */
+const S=s=>new Set(s.split(' '));
+const DOWN=S('bench incline-press dips pushup jm hyper squat leg-press rdl lunge'); // 내려가는 것부터 시작하는 운동
+const R3=S('incline-press pullover one-row tbar incline-curl preacher concentration overhead-ext skull squat leg-press leg-ext seated-curl rdl adductor calf'),HE=S('pulldown pec-deck cable-fly cable-row barbell-row one-pulldown one-row face-pull leg-ext hip-thrust calf seated-calf cable-curl concentration pushdown machine-dip standing-curl bird-dog');
+const RET={pulldown:3.5,'lying-curl':3.5,pushup:2,'hip-thrust':2,cuff:2},LOW={'incline-press':1,'overhead-ext':1,'incline-curl':.7};
+/* [첫 구간, 끝에서 멈춤, 둘째 구간, 시작에서 멈춤] 초 */
+const tempo=id=>{const f=id=='cuff'?2:1,r=RET[id]||(R3.has(id)?3:2.5),top=HE.has(id)?1:.4,low=LOW[id]||.4;return DOWN.has(id)?[r,low,f,top]:[f,top,r,low]};
+let on=!matchMedia('(prefers-reduced-motion: reduce)').matches,F=null;
+const VW=[['앞',0],['옆',90],['뒤',180]];
+function flip(id,a,b){const T=tempo(id),cf=id=='cuff',d=DOWN.has(id),w=cf?['바깥으로: 외회전','안으로: 내회전']:d?['내려가는 구간','힘쓰는 구간']:['힘쓰는 구간','돌아가는 구간'],br=x=>cf?'':x=='힘쓰는 구간'?'내쉬기':'들이마시기',k=x=>x=='힘쓰는 구간'||x=='바깥으로: 외회전'?'frc':'ret',n=x=>x==2.5?'2~3초':x==3.5?'3~4초':x+'초',mu=EXP[id].m.map(x=>[...new Set(x.split(' ').filter(Boolean).map(z=>MNAME[z]))].join(', '));
+ F={id,T,t:0,last:0,pos:0,d,yaw:EXP[id].y,pit:8,to:null,spin:false,zm:0,zt:0,dirty:1,force:x=>k(w[x])=='frc'};
+ return`<div class="flip">${has3?`<div class="stg" tabindex="0" role="img" aria-label="${esc(by[id].n)} 3D 동작. 왼쪽, 오른쪽 화살표 키로 돌려요."><canvas id="cv"></canvas><p id="ld">${ready?'':'3D 몸을 만드는 중이에요'}</p><p class="hint">옆으로 밀면 360도 돌아가요</p></div>
+ <div class="vw" role="group" aria-label="보는 방향">${VW.map(v=>`<button data-v="${v[1]}" aria-pressed="false">${v[0]}</button>`).join('')}<button data-spin aria-pressed="false">한 바퀴</button><button data-zoom aria-pressed="false">근육 확대</button></div>`:`<div class="stg">${pic(id,0)}</div>`}
+ <div class="ph">${[0,1].map(i=>`<div class="${k(w[i])}"><i></i><b>${w[i]}</b><span>${n(T[i*2])}${br(w[i])?', '+br(w[i]):''}</span></div>`).join('')}</div>
+ <label class="scr"><span>${a}</span><input type="range" id="sc" min="0" max="1000" value="0" aria-label="동작을 직접 움직여 보기"><span>${b}</span></label>
+ <div class="fb"><button data-f="0" aria-pressed="false">${a}</button><button data-f="1" aria-pressed="false">${b}</button><button data-p>${on?'멈춤':'재생'}</button></div>
+ <p class="mus"><span class="m1">주로 쓰는 근육: <b>${mu[0]}</b></span>${mu[1]?`<span class="m2">돕는 근육: <b>${mu[1]}</b></span>`:''}</p></div>`}
+/* 지금 위치 그리기. x: 구간 번호 0~3 (멈춰서 보는 중이면 -1), p: 구간 안의 위치 0~1, pos: 자세 0(시작)~1(끝) */
+function scene(x,p,pos){const f=document.querySelector('.flip');if(!f)return;const mv=x>=0&&x%2==0;F.pos=pos;
+ if(!has3)f.querySelector('.stg svg').innerHTML=draw(by[F.id],pos);
+ else if(ready){const c=$('cv'),r=c.getBoundingClientRect(),w=Math.round(r.width*dpr()),h=Math.round(r.height*dpr());if(w&&h){if(c.width!=w||c.height!=h){c.width=w;c.height=h}B3.snap(c,F.id,pos,{yaw:F.yaw,pit:F.pit,zm:F.zm,pump:mv&&F.force(x/2)?Math.sin(Math.PI*p):0})}}
+ f.querySelectorAll('.ph>div').forEach((e,j)=>{const a=mv&&x/2==j;e.classList.toggle('on',a);e.firstChild.style.transform=`scaleX(${a?p:0})`});
+ document.querySelectorAll('.hero .st li').forEach((e,j)=>e.classList.toggle('on',F.id!='cuff'&&mv&&j==x/2+1));
+ if(document.activeElement!=$('sc')||on)$('sc').value=pos*1000;
+ f.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.dataset.f-pos)<.03));
+ const y=((F.yaw%360)+360)%360;f.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(b.dataset.v-y)<4))}
+const redo=()=>document.querySelectorAll('canvas[data-m]').forEach(c=>SEE.has(c)&&paint(c));
+let up=true;
+function tick(n){requestAnimationFrame(tick);if(!F||!document.querySelector('.flip'))return drain();const dt=Math.min(100,n-(F.last||n))/1000;F.last=n;
+ if(F.to!=null){const g=F.to-F.yaw;if(Math.abs(g)<.4){F.yaw=F.to;F.to=null;F.spin=false;document.querySelector('[data-spin]')?.setAttribute('aria-pressed',false);redo()}else F.yaw+=F.spin?Math.min(g,dt*50):g*Math.min(1,dt*8);F.dirty=1}
+ if(F.zm!=F.zt){const g=F.zt-F.zm;F.zm=Math.abs(g)<.005?F.zt:F.zm+g*Math.min(1,dt*7);F.dirty=1}
+ if(ready&&on&&up){slow=slow*.95+dt*.05;if(slow>.026&&cap>1){cap=Math.max(1,cap-.4);slow=0}}if(on)F.t+=dt;if((on||F.dirty)&&up){F.dirty=0;if(on){let s=F.t%F.T.reduce((a,b)=>a+b),x=0;while(s>=F.T[x]&&x<3)s-=F.T[x++];const p=Math.min(1,s/F.T[x]),q=p*p*(3-2*p);scene(x,p,x==0?q:x==1?1:x==2?1-q:0)}else scene(-1,0,F.pos)}
+ drain()}
+/* 보이는 작은 그림을 한 번에 몇 개씩 그린다 */
+function drain(){if(!ready)return;let k=0;for(const c of SEE){if(c.dataset.ok)continue;paint(c);c.dataset.ok=1;if(++k>2)break}}
+const setOn=v=>{on=v;document.querySelectorAll('[data-p]').forEach(b=>b.textContent=v?'멈춤':'재생')};
+/* 재생을 다시 누르면 멈춘 자리에서 이어서 움직인다 */
+const from=p=>{let q=p;for(let i=0;i<20;i++)q-=(q*q*(3-2*q)-p)/Math.max(.05,6*q*(1-q));return Math.max(0,Math.min(1,q))*F.T[0]};
+const hold=p=>{setOn(false);F.pos=p;F.t=p>=1?F.T[0]+F.T[1]:from(p);F.dirty=1};
+/* 손가락이나 마우스로 돌리기 */
+let dg=null;addEventListener('pointerdown',e=>{const s=e.target.closest?.('.stg');if(s&&has3){dg=[e.clientX,e.clientY,F.yaw,F.pit];F.to=null;F.spin=false;s.setPointerCapture(e.pointerId);s.classList.add('used')}});
+addEventListener('pointermove',e=>{if(!dg)return;F.yaw=dg[2]-(e.clientX-dg[0])*.55;F.pit=Math.max(-10,Math.min(55,dg[3]+(e.clientY-dg[1])*.25));F.dirty=1});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{if(dg){dg=null;redo()}});
+addEventListener('keydown',e=>{if(!e.target.classList?.contains('stg')||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();F.to=null;F.yaw+=e.key=='ArrowLeft'?-15:15;F.dirty=1;redo()});
+addEventListener('input',e=>{if(e.target.id=='sc')hold(e.target.value/1000)});
+addEventListener('resize',()=>{document.querySelectorAll('canvas.pic').forEach(c=>delete c.dataset.ok);if(F)F.dirty=1});
+const face=v=>{const c=F.yaw%360;let g=((v-c)%360+540)%360-180;F.spin=false;F.to=F.yaw+g};
+const make=()=>{try{B3.init();ready=true;if($('ld'))$('ld').textContent='';if(F)F.dirty=1}catch(x){if($('ld'))$('ld').textContent='이 기기에서는 3D를 열지 못했어요. 아래 순서를 보고 따라 해요.';console.error(x)}};
+if(has3){B3.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false});B3.cv.addEventListener('webglcontextrestored',()=>{make();document.querySelectorAll('canvas.pic').forEach(c=>delete c.dataset.ok)})}
+/* ---------- 용어 ---------- */
+const TI=TERMS.map((x,i)=>[x[0],i]).sort((a,b)=>b[0].length-a[0].length);
+const TX=new RegExp(TI.map(x=>x[0]).join('|'),'g'),TN=Object.fromEntries(TI);
+/* 글 속의 용어를 누를 수 있게 바꾼다 (한 글에서 처음 한 번만) */
+const tm=s=>{const seen={};return esc(s).replace(TX,w=>seen[w]?w:(seen[w]=1,`<button class="tm" data-t="${TN[w]}">${w}</button>`))};
+const termBody=(x,big)=>`<h2 ${big?'id="dh"':''}>${x[0]}</h2><p class="lead">${x[1]}</p>${x[3]?`<div class="tp">${x[3].map(g=>`<figure>${pic(g[0],g[1],g[2])}<figcaption>${g[2]}</figcaption></figure>`).join('')}</div>`:''}<p>${x[2]}</p>`;
+addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.t){$('db').innerHTML=termBody(TERMS[b.dataset.t],1);$('dlg').showModal();watch()}
+ else if(b.dataset.f)hold(+b.dataset.f);
+ else if(b.dataset.d){const s=$('day'+b.dataset.d);s.focus({preventScroll:true});s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(b.dataset.v)face(+b.dataset.v);
+ else if('zoom' in b.dataset){F.zt=F.zt?0:1;b.setAttribute('aria-pressed',!!F.zt)}
+ else if('spin' in b.dataset){F.spin=true;F.to=F.yaw+360;b.setAttribute('aria-pressed',true)}
+ else if('p' in b.dataset)setOn(!on);
+ else if(b.id=='dx')$('dlg').close()});
+$('dlg').onclick=ev=>{if(ev.target==$('dlg'))$('dlg').close()};
+/* ---------- 화면 ---------- */
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const url=(k,s)=>{const x=SRC[k];return x.y?'https://www.youtube.com/watch?v='+x.y+(s?'&amp;t='+s+'s':''):x.u};
+const src=(k,s)=>`<a class="src" target="_blank" rel="noopener" href="${url(k,s)}">${esc(SRC[k].n)}${s?' '+mmss(s):''}</a>`;
+const note=a=>`<li><span class="tag ${a[0]}">${TAG[a[0]]}</span>${tm(a[1])}<br>${src(a[2],a[3])}</li>`;
+const item=e=>`<a class="it" href="#${e.id}">${thumb(e)}<span><b>${esc(e.n)}</b><span class="sm dim">${esc(e.m)}</span></span></a>`;
+const nav=v=>`<nav class="seg" aria-label="보기 선택">${[['cbum','선수별','a'],['chest','운동별','p'],['basics','용어','b']].map(x=>`<a href="#${x[0]}" ${v==x[2]?'aria-current="page"':''}>${x[1]}</a>`).join('')}</nav>`;
+const top0=v=>`<h1>세 선수 운동 분석</h1><p>씨범, 샘 슐렉, 데이비드 레이드</p>${nav(v)}`;
+const fold=(t,b)=>`<details><summary>${t}</summary><div class="fd">${b}</div></details>`;
+const setBox=s=>`<div class="why"><h3>왜 묶나: ${esc(s.n)}</h3><p class="dim sm">${[...s.w].map(k=>ATH[k].s).join(', ')} · ${esc(s.how)}</p><p><span class="tag ${s.k}">${TAG[s.k]}</span>${tm(s.why)}</p><p>${src(s.s,s.t)}</p></div>`;
+const play='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l12 8-12 8z" fill="currentColor"/></svg>';
+const split=k=>{const S=SPLIT[k];return`<section><h2>분할</h2><p class="lead">${S.h}</p><ol class="sp">${S.t.map((x,i)=>`<li>${x?`<button data-d="${x[3]}"><span class="sm">${i+1}일</span><span class="th">${pic(x[2],1)}</span><b>${x[0]}</b>${x[1]?`<span class="sm dim">${x[1]}</span>`:''}</button>`:`<div class="off"><span class="sm">${i+1}일</span><b>쉬는 날</b></div>`}</li>`).join('')}</ol>
+ <p class="sm dim">누르면 그날 하는 운동으로 내려가요.</p><p><span class="tag ${S.tag}">${TAG[S.tag]}</span>${S.c}</p>
+ <div class="why"><h3>왜 이렇게 나누나</h3><p>${tm(S.w)}</p></div><p class="key"><b>따라 할 때</b>${S.me}</p><p>${S.s.map(x=>src(x)).join(' · ')}</p></section>`};
+/* 그날 운동을 볼 수 있는 유튜브 영상 */
+const dayVid=d=>(l=>l.length?`<div class="yt" hidden></div><div class="two vs">${l.map(x=>card(SRC[x].y,0,url(x),esc(SRC[x].n),play1?'누르면 여기서 나와요':'유튜브에서 보기')).join('')}</div>`:'')(d.s.filter(x=>SRC[x].y));
+function athlete(k){const A=ATH[k],done=new Set,why=q=>SETS.filter(s=>s.w.includes(k)&&!done.has(s)&&q(s)).map(s=>(done.add(s),setBox(s))).join('');
+ return`<div class="row">${Object.entries(ATH).map(([i,x])=>`<a href="#${x.k}" ${i==k?'aria-current="page"':''}>${x.s}</a>`).join('')}</div>
+ <section>${k=='c'?`<div class="who"><img src="cbum.jpg" width="760" height="996" alt="체육관에 앉아 있는 크리스 범스테드"><div><h2>${A.n}</h2><p class="lead">${A.one}</p><p class="sm dim">사진: Gymshark, <a href="https://commons.wikimedia.org/wiki/File:Chris_Bumstead_on_Gymshark.jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a></p></div></div>`:`<h2>${A.n}</h2><p class="lead">${A.one}</p>`}${fold('어떤 방식으로 하나',`<p>${A.tx}</p><p>${A.why}</p>${A.ws?`<p>${A.ws.map(x=>src(...x)).join(' · ')}</p>`:k=='s'?`<p>${src('sback',279)} · ${src('nip')}</p>`:''}`)}</section>
+ ${split(k)}
+ ${A.days.map((d,i)=>`<section id="day${i}" tabindex="-1"><h2>${d.n}</h2>${dayVid(d)}<div class="list">${d.l.map(i=>Array.isArray(i)?`<div class="tie"><p class="sm"><b>쉬지 않고 이어서</b></p>${i.map(z=>item(by[z])).join('')}${why(s=>i.every(z=>s.l.includes(z)))}</div>`:item(by[i])+(x=>x?`<div class="sub">${x}</div>`:'')(why(s=>s.l.length==1&&s.l[0]==i))).join('')}</div>${why(s=>s.l.every(z=>d.l.flat().includes(z)))}${fold('왜 이렇게 짜나',`<p>${d.w}</p><p class="sm dim">자료: ${d.s.map(x=>src(x)).join(' · ')}</p>`)}</section>`).join('')}
+ ${(x=>x?`<section><h2>그 밖에 묶는 방법</h2>${x}</section>`:'')(why(()=>1))}
+ ${k=='d'?'<p class="dim">레이드가 혼자 정해 놓고 하는 슈퍼세트는 확인하지 못했어요. 무거운 세트 사이에 충분히 쉬는 힘 훈련 방식과 맞아요.</p>':''}<p class="dim sm">여러 해의 영상과 기사를 모은 것이라 지금 루틴과 다를 수 있어요. 부위별 목록은 하루에 다 하는 양이 아니라, 그 부위에서 하는 운동을 모은 것이에요.</p>`}
+let query='';
+function part(p){
+ return`<label class="sm" for="q">운동 찾기</label><input id="q" type="search" placeholder="예: 풀다운, 이두, 외회전" value="${esc(query)}" autocomplete="off">
+ <div class="row" id="ps">${PARTS.map(x=>`<a href="#${x[0]}" ${x[0]==p?'aria-current="page"':''}>${x[1]}</a>`).join('')}</div><section id="res"></section>`}
+function res(p){const s=query.trim().toLowerCase(),l=s?EX.filter(e=>(e.n+e.m+e.r+e.id).toLowerCase().replace(/\s/g,'').includes(s.replace(/\s/g,''))):EX.filter(e=>e.p==p);
+ $('res').innerHTML=`<h2>${s?'찾은 운동 '+l.length+'개':PARTS.find(x=>x[0]==p)[1]+' 운동 '+l.length+'개'}</h2><div class="list">${l.map(item).join('')||'<p>맞는 운동이 없어요. 더 짧은 말로 찾아보세요.</p>'}</div>`}
+/* 영상을 한 장면씩 멈춰 보고 적은 순간들. '영상@장면 초':[틀기 시작하는 초,[멈추는 초,제목,볼 것],…] */
+const STOPS={
+'347NLFcNFXY@198':[196,[201,'시작: 팔을 다 편 자세','바가 어깨 위에 있고 팔이 곧게 펴져 있어요. 발은 바닥에 붙어 있어요.'],[202.5,'여기까지: 바가 가슴에 닿아요','중간에서 멈추지 않고 가슴까지 내려요. 여기서 바로 밀어 올려요.']],
+'xZTkjWoFsok@95':[95,[101,'이건 틀린 예시예요','몸에 힘을 빼고 그냥 누워서 바를 드는 모습이에요. 레이드가 큰 실수라고 짚어요.'],[105,'누울 때부터 자세를 잡아요','앉아서 팔을 앞으로 뻗어 보이며, 눕기 전에 몸을 어떻게 준비하는지 설명해요.']],
+'mtX-B5gbgmM@954':[981,[988.4,'여기까지: 덤벨이 가슴 옆','누운 사람은 진행자이고 씨범이 옆에서 봐 줘요. 덤벨이 가슴 높이까지 내려와요.'],[989.8,'끝: 팔을 펴서 위로','덤벨이 어깨 위에서 만나요. 등은 벤치에 붙어 있어요.']],
+'347NLFcNFXY@440':[440,[447.4,'여기까지: 덤벨이 어깨 옆','덤벨이 귀와 어깨 사이 높이까지 내려와요. 손바닥은 앞을 봐요.'],[449,'끝: 팔을 곧게 펴요','팔꿈치가 거의 다 펴질 때까지 밀어요.']],
+'ynbS3UZT2O8@185':[209,[215.4,'여기까지: 손잡이가 가슴 앞','팔꿈치가 몸 뒤로 가고 가슴이 넓게 펴져요. 여기가 가장 늘어난 곳이에요.'],[219,'끝: 팔을 앞으로 뻗어요','등은 등받이에 붙인 채 손만 멀리 보내요.']],
+'_M3hFAFMdHc@946':[943,[949.3,'팔을 활짝 벌린 자세','기구 없이 손동작으로 보여 줘요. 팔이 몸 옆으로 넓게 벌어져요.'],[950.8,'두 손을 앞에서 모아요','가슴 앞에서 두 팔이 만나는 곳이 끝이에요.']],
+'_M3hFAFMdHc@1038':[1036,[1043,'여기까지: 팔이 몸통과 일직선','손이 어깨 옆까지 벌어졌어요. 팔꿈치는 살짝만 굽었어요.'],[1054,'끝: 손잡이가 얼굴 앞에서 만나요','두 손잡이가 닿을 때까지 모아요.'],[1056,'다시 천천히 벌려요','처음 멈춘 자리만큼 다시 벌어졌는지 봐요.']],
+'347NLFcNFXY@478':[475,[482.8,'시작: 팔을 어깨 높이로 벌려요','한 발을 앞에 두고 상체를 숙였어요. 팔꿈치는 살짝 굽었어요.'],[484,'끝: 두 손이 아래에서 만나요','골반 앞 낮은 곳까지 모아요. 상체 각도는 그대로예요.']],
+'mtX-B5gbgmM@895':[917,[925,'시작: 팔을 다 펴고 매달려요','팔꿈치가 펴지고 등이 길게 늘어나요.'],[926,'끝: 몸이 바 가까이 올라와요','턱이 바 높이 가까이 올 때까지 당겨요.']],
+'9551ymfFXdA@282':[280,[286.8,'시작: 팔을 위로 뻗어요','바가 머리 위에 있고 등이 늘어나요. 허벅지는 패드 아래에 고정돼요.'],[288.9,'여기까지: 바를 얼굴 아래로','상체를 살짝 뒤로 기울이고 팔꿈치를 아래로 당겨요.']],
+'9551ymfFXdA@390':[386,[392,'여기까지: 손이 얼굴 앞','좁게 잡고 윗가슴 쪽으로 당겨요. 상체가 살짝 뒤로 기울어요.'],[394.5,'시작: 팔을 끝까지 펴요','바를 따라 팔이 위로 쭉 늘어나요. 매번 여기까지 돌아가요.']],
+'ya79WDwwu-c@350':[346,[352.6,'시작: 팔을 위로 다 펴요','등이 가장 길게 늘어난 자리예요.'],[355.2,'당기는 중: 바가 머리 앞','상체를 뒤로 살짝 기울이고 팔꿈치를 아래로 보내요.']],
+'9551ymfFXdA@486':[484,[490.5,'시작: 팔을 끝까지 펴요','위에서 멈추지 않고 등이 다 늘어날 때까지 올려요.'],[496,'당긴 자세: 가슴을 세워요','상체를 뒤로 살짝 기울이고 바를 가슴 쪽으로 당겨요.']],
+'347NLFcNFXY@538':[534,[541.9,'내려오는 중: 팔꿈치가 바깥 아래로','손보다 팔꿈치를 먼저 내린다고 생각해요.'],[545.1,'여기까지: 바가 어깨 앞','팔꿈치가 옆구리 쪽으로 내려오고 등이 모여요.']],
+'ya79WDwwu-c@712':[711,[717.7,'한 손으로 기구를 잡아 고정해요','똑바로 서서 몸이 돌아가지 않게 버텨요. 다른 팔로만 당겨요.']],
+'9551ymfFXdA@1050':[1044,[1050.2,'시작: 엉덩이를 뒤로, 팔은 머리 위로','상체를 깊이 숙여 등을 길게 늘려요.'],[1052.7,'끝: 손이 허벅지 앞','일어서면서 팔을 편 채 아래로 쓸어내려요.']],
+'9551ymfFXdA@1100':[1095,[1101,'시작: 팔을 끝까지 뻗어요','등을 세우고 팔을 멀리 보내 등을 늘려요. 바로 뒤에는 레이드가 이어서 해요.']],
+'9551ymfFXdA@1103':[1102,[1106,'끝: 손이 배 앞','상체를 뒤로 살짝 기울인 채 팔꿈치를 뒤로 당겨요.'],[1108,'시작: 팔을 다시 뻗어요','등이 늘어날 때까지 팔을 앞으로 보내요.']],
+'ya79WDwwu-c@600':[600,[606.6,'시작: 상체까지 앞으로 숙여요','팔만 뻗지 않고 등 전체를 늘려요.'],[618,'끝: 손이 배 앞','상체를 세우고 팔꿈치를 몸 뒤로 당겨요.']],
+'347NLFcNFXY@566':[565,[572.6,'시작: 팔을 길게 뻗어요','등과 어깨가 앞으로 늘어나는 것이 보여요.'],[575.2,'끝: 팔꿈치를 옆구리 뒤로','두 날개뼈가 가운데로 모여요.']],
+'ya79WDwwu-c@555':[554,[561.1,'시작: 한쪽 등을 길게 늘려요','상체를 숙이고 다른 손으로 기구를 잡아요.'],[565,'끝: 손이 옆구리 쪽으로','몸을 돌리지 않고 팔꿈치만 뒤로 보내요.']],
+'mtX-B5gbgmM@320':[321,[328.4,'끝: 가슴을 받침에 대고 당겨요','검은 옷이 씨범이에요. 팔꿈치가 옆으로 벌어지며 올라와요.']],
+'9551ymfFXdA@905':[904,[911,'시작: 팔을 펴고 잡아요','가슴을 받침에 대고 팔을 앞으로 뻗어요.'],[912.4,'끝: 손을 몸 쪽으로 당겨요','상체를 세운 채 팔꿈치를 뒤로 보내요.']],
+'9551ymfFXdA@945':[945,[952,'시작: 팔을 앞으로 뻗어요','가슴은 받침에 붙어 있어요.'],[953.3,'끝: 손이 가슴 옆','팔꿈치가 옆으로 벌어지며 뒤로 가요.']],
+'9551ymfFXdA@1125':[1124,[1131,'시작: 팔을 아래로 다 펴요','벤치에 가슴을 대고 어깨가 아래로 늘어나요.'],[1132.2,'끝: 덤벨을 벤치 옆까지','손바닥이 마주 보게 잡고 팔꿈치를 뒤로 당겨요.']],
+'9551ymfFXdA@1180':[1180,[1187,'벤치 각도부터 맞춰요','슐렉이 등받이를 세워 가슴 받칠 자리를 만들어요. 이어서 하는 사람은 레이드예요.']],
+'9551ymfFXdA@1200':[1191,[1198,'시작: 덤벨을 바닥 가까이','가슴을 벤치에 대고 팔을 끝까지 내려요.'],[1199,'끝: 덤벨이 벤치 옆','팔꿈치를 뒤로 보내며 당겨요. 가슴은 벤치에서 떼지 않아요.']],
+'mtX-B5gbgmM@1095':[1095,[1102.5,'시작 자세: 발을 넓게 벌려요','바를 잡은 사람은 진행자이고 씨범이 뒤에서 봐 줘요. 손은 두 다리 안쪽에 있어요.']],
+'JI9V8ZftzFA@965':[963,[970,'상체를 앞으로 숙인 자세','화면이 어두워요. 가운데에서 몸이 앞으로 기운 사람을 봐요.'],[973.6,'상체를 세운 자세','허리를 뒤로 꺾지 않고 몸이 펴지는 곳까지만 올라와요.']],
+'mtX-B5gbgmM@133':[133,[139.8,'여기까지: 덤벨이 귀와 어깨 사이','팔꿈치가 어깨보다 살짝 앞에 있어요.'],[147,'끝: 팔을 머리 위로 뻗어요','뒤에서 팔꿈치를 받쳐 주는 사람은 진행자예요.']],
+'_seFilL9FtA@717':[716,[723.2,'시작: 팔을 아래로','덤벨이 허벅지 옆에 있어요.'],[725.6,'여기까지: 손이 어깨 높이','팔을 옆으로 멀리 보내요. 어깨보다 높이 올리지 않아요.']],
+'347NLFcNFXY@505':[505,[513,'여기까지: 손이 어깨 높이','팔꿈치를 살짝 굽힌 채 옆으로 벌려요.'],[515.1,'천천히 허벅지 옆으로','힘을 풀고 떨어뜨리지 않아요.']],
+'Bomade-hqkk@264':[262,[268,'시작: 팔을 앞으로 뻗어 잡아요','기구를 마주 보고 앉아 손이 어깨 높이에 있어요. 여기서 팔을 옆으로 벌려요.']],
+'ynbS3UZT2O8@784':[779,[786,'시작: 팔을 앞으로 뻗어요','로프가 위쪽 앞에서 당겨요.'],[787.2,'끝: 손이 머리 옆','로프를 얼굴 쪽으로 당기며 벌려요. 손이 팔꿈치보다 위에 있으니 어깨가 외회전된 자세예요.']],
+'cn1otw5KJb0@0':[0,[9.3,'팔꿈치를 굽힌 채 줄을 잡아요','무거운 운동 전에 어깨를 푸는 모습이에요. 팔꿈치 자리는 두고 손만 움직이는지 봐요.']],
+'A6TNHdixuyo@0':[0,[8,'팔을 머리 위로 뻗어요','크게 과장하듯 멀리 늘리라고 말해요.'],[14,'돌려서 뒤로 보내요','위로 올린 뒤 돌려서 갈 수 있는 만큼 뒤로 보내요.']],
+'ya79WDwwu-c@930':[929,[936,'끝: 덤벨이 어깨 앞','팔꿈치는 옆구리 근처에 남아 있어요.'],[939.2,'시작: 팔을 아래로 펴요','덤벨이 허벅지 옆까지 완전히 내려와요.']],
+'mtX-B5gbgmM@442':[443,[451,'여기까지: 팔이 몸통 뒤에서 늘어져요','기울어진 벤치에 등을 대고 팔을 아래로 내려요. 앉은 사람은 진행자예요.']],
+'ya79WDwwu-c@1070':[1070,[1077.1,'여기까지: 팔을 패드 위에서 펴요','위팔은 패드에 붙인 채 덤벨만 내려가요.'],[1079.4,'끝: 덤벨을 얼굴 쪽으로','팔꿈치가 패드에서 뜨지 않는지 봐요.']],
+'wAls1LQfqqg@0':[0,[10.8,'시작: 덤벨이 아래','엄지가 위로 가게 망치처럼 잡아요.'],[12.3,'끝: 덤벨을 어깨 쪽으로','손목을 돌리지 않고 그대로 올려요.']],
+'oFkW0PkroHo@0':[0,[7.6,'시작: 팔을 아래로 펴요','줄이 계속 당기고 있어요. 팔꿈치는 옆구리 앞이에요.'],[9.4,'끝: 손을 어깨 쪽으로','팔꿈치 자리는 거의 그대로예요.']],
+'GdB7D1GL8YM@0':[0,[12.1,'손을 앞으로 내린 자세','등받이에 기대 몸을 고정했어요.'],[14.1,'끝: 손이 얼굴 앞','상체를 흔들지 않고 팔만 굽혀요.']],
+'8TH338eSTmg@0':[0,[9.3,'스트랩을 써서 손의 힘을 덜어요','팔꿈치를 허벅지 안쪽에 대고 해요. 아래팔보다 이두에 힘이 가게 하려는 거예요.']],
+'MLt1X_k95dA@844':[843,[850.4,'시작: 손이 가슴 앞','상체를 살짝 숙이고 팔꿈치를 옆구리에 붙여요.'],[851.5,'끝: 팔을 아래로 다 펴요','팔꿈치 아래만 움직여요.']],
+'ynbS3UZT2O8@560':[461,[467,'시작: 손이 머리 뒤','팔꿈치를 굽혀 삼두를 길게 늘려요.'],[469,'끝: 팔을 위로 펴요','위팔은 세운 채 팔꿈치만 펴요.']],
+'mtX-B5gbgmM@522':[524,[531.8,'여기까지: 덤벨이 머리 옆과 뒤로','누운 사람은 진행자예요. 팔꿈치만 굽혀서 내려요.'],[533.2,'씨범이 팔 위치를 잡아 줘요','위팔이 머리 쪽으로 살짝 기운 각도를 봐요.']],
+'ynbS3UZT2O8@520':[559,[565.8,'끝: 팔을 아래로 펴요','등을 기대고 손잡이를 끝까지 눌러요.'],[570.4,'여기까지: 팔꿈치가 몸 뒤로','손잡이가 올라오며 삼두와 가슴이 늘어나요.']],
+'mtX-B5gbgmM@707':[714,[722,'여기까지: 가장 깊이 앉은 곳','바를 멘 사람은 진행자예요. 화면 글에는 허벅지 뒤가 종아리에 닿는 깊이라고 나와요.']],
+'lxSgvXL7W6M@103':[99,[106,'시작: 똑바로 서요','바를 등 위쪽에 얹었어요.'],[107.3,'여기까지: 깊이 앉아요','엉덩이가 무릎 아래로 내려가요. 발은 바닥에 붙어 있어요.']],
+'JI9V8ZftzFA@790':[788,[795,'시작: 다리를 뻗은 자세','무릎을 딱 잠그지 않고 버텨요.'],[801.2,'여기까지: 무릎이 가슴 가까이','엉덩이가 의자에서 뜨지 않는 데까지 내려요.']],
+'JI9V8ZftzFA@752':[757,[763.8,'시작: 무릎을 굽힌 자세','정강이가 아래로 내려가 허벅지 앞이 늘어나요. 옆에 선 사람이 함께 봐 줘요.'],[765.3,'올리는 중: 발이 앞으로 나와요','허벅지 앞 힘으로 무릎을 펴요.']],
+'_WgMuxOeDEQ@690':[686,[692,'손잡이를 잡고 등을 붙여요','엉덩이가 들리지 않게 손으로 몸을 눌러 고정해요.']],
+'mtX-B5gbgmM@835':[834,[840.9,'무릎을 패드에서 살짝 떼요','화면 자막이 그렇게 말해요. 엎드리기 전에 자리를 맞추는 모습이에요.'],[843.3,'끝: 발꿈치를 엉덩이 쪽으로','골반은 패드에 눌러 붙여요. 엎드린 사람은 진행자예요.'],[848.4,'여기까지: 다리를 길게 펴요','툭 떨어뜨리지 않고 천천히 돌아가요.']],
+'_WgMuxOeDEQ@660':[657,[664,'머리를 숙이고 엎드려요','팔로 손잡이를 잡고 골반을 패드에 붙여요.']],
+'_WgMuxOeDEQ@580':[580,[588,'상체를 앞으로 숙여요','엉덩이가 접히면 허벅지 뒤가 더 늘어나요. 두 손으로 패드를 잡아 몸을 고정해요.']],
+'_WgMuxOeDEQ@430':[430,[437,'상체를 깊이 숙여 버텨요','두 손으로 기구를 잡고 한 다리씩 해요.']],
+'NhO4Et6qzj0@0':[0,[10,'발을 바 바로 아래에 둬요','발꿈치와 발끝의 위치부터 맞춘다고 말해요.'],[12.5,'숙이면서 허벅지 뒤로 버텨요','엉덩이를 뒤로 보내고 바는 다리에 가까이 붙여요.'],[18.2,'무릎 뒤쪽을 당기는 느낌','팔로 들지 않고 다리 뒤로 끌어온다고 설명해요.']],
+'mtX-B5gbgmM@20':[49,[56.5,'무릎을 편 채 발목만 움직여요','종아리 모양이 변하는 것을 봐요.'],[60,'무릎을 펴고 엉덩이에 힘을 줘요','화면 글에 나온 요령이에요. 몸이 흔들리지 않아 종아리에 힘이 모여요.']],
+'69AeQ9cxheo@0':[0,[6,'허벅지 안쪽으로 모으는 기구예요','등을 기대고 앉아 다리를 벌렸다가 모아요.']],
+'-klXe4SzIiA@0':[0,[6,'무릎을 굽힌 채 발꿈치를 움직여요','무릎이 굽어 있으면 종아리 깊은 쪽 근육을 더 써요.']]};
+/* 같은 장면이지만 이 운동의 멈춤 설명이 아닌 것 */
+const NOSTOP=new Set(['pushdown:ynbS3UZT2O8@784']);
+/* 유튜브에 올라온 달. 예전 영상을 다시 올린 것은 뺐다 */
+const WHEN={jesse:202510,cchest:202608,cleg:202403,csh:202407,shreve:202207,three:202507,sback:202308,sleg:202607,schest:202606,sarm:202612,lbench:201501,lpr:201801,lpull:201412,ldup:201801};
+const ym=k=>WHEN[k]?`${WHEN[k]/100|0}년 ${WHEN[k]%100}월 영상`:'영상';
+/* 선수 영상으로 바로 가는 버튼: 시간이 있는 유튜브 자료만 */
+const card=(y,s,h,t,d,v,p)=>`<a class="vid" data-y="${y}" data-s="${s}"${v?' data-v1':''}${p?` data-p="${p}"`:''} target="_blank" rel="noopener" href="${h}">${play}<span><b>${t}</b><span class="sm">${d}</span></span></a>`;
+const stopOf=(e,a)=>{const x=SRC[a[2]].y+'@'+a[3];return NOSTOP.has(e.id+':'+x)?null:STOPS[x]};
+const vid1=(k,a,e)=>{const p=stopOf(e,a),s=p?p[0]:a[3];return card(SRC[a[2]].y,s,url(a[2],s),`${ATH[k].s}, ${ym(a[2])}`,`${mmss(s)}부터. ${esc(a[1])}`,0,p&&SRC[a[2]].y+'@'+a[3])};
+/* 긴 영상에서 장면을 못 찾은 운동: 틀어 보고 운동이 맞는 것을 확인한 짧은 영상 */
+const SHORT={rdl:[['s','NhO4Et6qzj0']],hammer:[['c','wAls1LQfqqg']],'cable-curl':[['c','oFkW0PkroHo'],['s','GdB7D1GL8YM']],concentration:[['s','8TH338eSTmg']],'hip-thrust':[['c','IGXDCuEOzpk']],adductor:[['c','69AeQ9cxheo']],'seated-calf':[['c','-klXe4SzIiA']],cuff:[['s','cn1otw5KJb0'],['c','A6TNHdixuyo']]};
+/* 선수마다 첫 장면은 크게, 나머지는 접어 둔다 */
+/* 멈춰서 볼 동작이 있는 장면을 먼저, 그중 최신 영상을 먼저 */
+const rank=(e,l)=>[...l].sort((a,b)=>{const p=stopOf(e,a),q=stopOf(e,b);return !!q-!!p||(WHEN[b[2]]||0)-(WHEN[a[2]]||0)||(q?q.length:0)-(p?p.length:0)});
+const vids=e=>{const all=Object.keys(ATH).map(k=>[k,rank(e,(e.a[k]||[]).filter(a=>SRC[a[2]].y&&a[3]))]).filter(x=>x[1].length),more=all.flatMap(([k,l])=>l.slice(1).map(a=>vid1(k,a,e)));
+ const first=all.length?all.map(([k,l])=>vid1(k,l[0],e)):(SHORT[e.id]||[]).map(([k,y])=>card(y,0,'https://www.youtube.com/shorts/'+y,`${ATH[k].s} 짧은 영상`,'다른 채널이 짧게 잘라 올린 영상이에요.',1,STOPS[y+'@0']&&y+'@0'));
+ return`<section><h2>선수 실제 영상</h2>${first.length?`<div class="yt" hidden></div><div class="two vs">${first.join('')}</div>${play1?'':'<p class="sm dim">누르면 유튜브에서 그 장면부터 열려요.</p>'}${more.length?fold(`다른 장면 ${more.length}개`,more.join('')):''}`:'<p>세 선수가 이 운동을 하는 영상은 찾지 못했어요. 아래 3D 동작을 보고 따라 하세요.</p>'}</section>`};
+/* claude.ai 안에서는 유튜브 창을 넣을 수 없어 링크로 연다. 다른 곳에서 열면 페이지 안에서 저절로 재생하고 그 장면을 반복한다. */
+const play1=/^http/.test(location.protocol)&&!window.claude&&!/claude/.test(location.hostname),LOOP=25,YT='https://www.youtube-nocookie.com';
+let now=null;
+const say=(f,o)=>f.contentWindow?.postMessage(JSON.stringify(o),YT),cmd=(func,...args)=>say(now.f,{event:'command',func,args});
+/* 영상 아래 설명 칸. at: 지금 멈춰 있는 순간, 없으면 재생 중 */
+function guide(at){const n=now,p=n.st,g=n.g;if(!g)return;
+ if(!p.length){g.insertAdjacentHTML('afterbegin',`<p><b>이 장면에서 볼 것</b></p><p>${n.tx}</p><p class="sm dim">멈춰서 볼 동작을 따로 표시하지 않은 장면이에요.</p>`);return}
+ const nx=p[n.n],last=at===p.length-1;
+ g.querySelector('.gt').innerHTML=at!=null?`<p class="sm"><b>멈춤 ${at+1} / ${p.length}</b></p><h3>${p[at][1]}</h3><p>${p[at][2]}</p>`:n.free?`<p class="sm dim">멈추지 않고 이 장면을 반복해요.</p>`:`<p class="sm"><b>재생 중</b></p><p>${nx?`다음에 멈출 곳: <b>${nx[1]}</b>`:'처음으로 돌아가요.'}</p>`;
+ g.querySelector('.go').hidden=at==null;g.querySelector('.go').textContent=last?'처음부터 다시 보기':'이어서 보기';
+ g.querySelectorAll('[data-j]').forEach((b,i)=>b.setAttribute('aria-pressed',i===at))}
+const back=()=>{now.n=0;now.t=Date.now();cmd('seekTo',now.s,true);cmd('playVideo');guide()};
+function halt(i){now.n=i+1;now.t=Date.now();cmd('pauseVideo');cmd('seekTo',now.st[i][0],true);guide(i)}
+function playIn(a){const y=a.closest('section').querySelector('.yt'),s=+a.dataset.s,v='v1' in a.dataset,id=a.dataset.y;if(!y)return;
+ const st=(STOPS[a.dataset.p]||[]).slice(1);
+ document.querySelectorAll('.yt').forEach(x=>{if(x!=y){x.innerHTML='';x.hidden=true}});document.querySelectorAll('.vid.on').forEach(x=>x.classList.remove('on'));a.classList.add('on');
+ y.hidden=false;y.classList.toggle('tall',v);
+ y.innerHTML=`<iframe title="${esc(a.querySelector('b').textContent)}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="${YT}/embed/${id}?start=${s}&autoplay=1&mute=1&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}${v?'&loop=1&playlist='+id:''}"></iframe>${a.closest('section').id?'':`<div class="gd">${st.length?`<div class="gt" aria-live="polite"></div><button class="go" hidden></button><div class="gj">${st.map((x,i)=>`<button data-j="${i}"><b>${i+1}</b>${x[1].split(':')[0]}</button>`).join('')}</div><button class="rep" aria-pressed="false">멈추지 않고 반복해서 보기</button>`:''}<button class="snd" aria-pressed="false">소리 켜기</button></div>`}`;
+ const f=y.firstChild;now={f,s,st,n:0,t:0,free:!st.length,loop:!!s,g:y.querySelector('.gd'),tx:a.querySelector('.sm').innerHTML};f.onload=()=>say(f,{event:'listening',id:1,channel:'widget'});guide();
+ const m=y.querySelector('.snd');if(m)m.onclick=()=>{const on=m.getAttribute('aria-pressed')!='true';m.setAttribute('aria-pressed',on);m.textContent=on?'소리 끄기':'소리 켜기';cmd(on?'unMute':'mute')};
+ if(!st.length)return;
+ y.querySelector('.go').onclick=()=>{if(now.n>=st.length)back();else{now.t=Date.now();/* 유튜브 제목이 사라질 시간을 두려고 다음 멈춤 5초 앞에서 다시 튼다 */cmd('seekTo',Math.min(st[now.n-1][0],Math.max(now.s,st[now.n][0]-5)),true);cmd('playVideo');guide()}};
+ y.querySelector('.rep').onclick=e=>{now.free=!now.free;e.currentTarget.setAttribute('aria-pressed',now.free);back()};
+ /* 아직 재생되지 않았으면 바로 앞에서 틀어 그 자리에 멈추게 한다 */
+ y.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const i=+b.dataset.j;if(now.on)halt(i);else{now.n=i;cmd('seekTo',Math.max(0,st[i][0]-5),true);cmd('playVideo');guide()}})}
+addEventListener('message',ev=>{if(ev.origin!=YT||!now||ev.source!=now.f.contentWindow)return;let d;try{d=JSON.parse(ev.data)}catch{return}
+ const c=d.info?.currentTime,n=now;if(c==null)return;if(c>n.s+.3)n.on=true;if(Date.now()-n.t<900)return;
+ const p=n.free?null:n.st[n.n],end=n.st.length?n.st[n.st.length-1][0]+4:n.s+LOOP;
+ if(p&&c>=p[0]-.12&&c<p[0]+3)halt(n.n);
+ else if(n.loop||n.st.length){if(c>=end&&c<end+4)back()}});
+addEventListener('click',ev=>{const a=ev.target.closest('a[data-y]');if(!a||!play1)return;ev.preventDefault();playIn(a);a.closest('section').querySelector('.yt').scrollIntoView({block:'nearest'})});
+function detail(e){const S=SETS.filter(s=>s.l.includes(e.id)),pn=PARTS.find(x=>x[0]==e.p),h=HOW[e.id],v=vids(e);
+ const lb=e.id=='cuff'?['내회전 자세','외회전 자세']:['시작','끝'];
+ $('top').innerHTML=`<a class="back" href="#${pn[0]}" id="bk">‹ 뒤로</a><h1>${esc(e.n)}</h1><p>${esc(e.m)}</p>`;
+ return`${v}<div class="hero">${flip(e.id,...lb)}
+ <section><h2>따라 하기</h2><ol class="st">${h.s.map((x,i)=>`<li>${tm(x)}</li>`).join('')}</ol><p class="key"><b>꼭 기억</b>${tm(h.k)}</p>${h.n?`<p class="sm dim">${h.n}</p>`:''}</section></div>
+ ${range(e)}
+ ${S.length?`<section><h2>이 운동을 묶어서 할 때</h2><div class="two">${S.map(s=>`<div>${s.l.filter(z=>z!=e.id).map(z=>item(by[z])).join('')}${setBox(s)}</div>`).join('')}</div></section>`:''}
+ <section><h2>숨, 속도, 어깨 방향</h2><dl class="two" style="gap:0 32px">${[['내회전·외회전',e.ro],['숨',e.br],['속도',e.te],['흔한 실수',e.mi],['시작 자세 자세히',e.st]].map(x=>`<div><dt>${x[0]}</dt><dd>${tm(x[1]).replace('\n','<br>')}</dd></div>`).join('')}</dl></section>
+ <section><h2>왜 하나</h2><p>${tm(e.why)}</p></section>
+ <section>${fold('세 선수 분석과 출처',`${Object.entries(ATH).map(([k,A])=>`<h3>${A.n}</h3>${(e.a[k]||[]).length?`<ul class="n">${e.a[k].map(note).join('')}</ul>`:'<p class="dim">이 운동을 하는 자료는 확인하지 못했어요.</p>'}`).join('')}<p class="sm dim">자세 설명은 일반 원칙이에요. ${[...(e.wr||[]),...(e.rs||[])].map(x=>src(x)).join(' · ')}</p>`)}
+ </section>
+ <p class="dim sm">찌르는 듯한 통증이 있으면 멈추고, 무게와 깊이를 줄여요. 계속 아프면 진료를 받아요.</p>${credit}`}
+/* 시작과 끝을 나란히 놓고 멈추는 지점을 표시한다 */
+const range=e=>{const c=CK[e.id],d=DOWN.has(e.id),L=d?[e.hi,e.lo]:[e.lo,e.hi];
+ return`<section><h2>정확히 어디까지</h2><div class="tp rg">${[0,1].map(i=>`<figure><b class="wh">${i?'여기까지':'여기서 시작'}</b>${pic(e.id,i,L[i],1)}<figcaption><b class="ck">${c[i]}</b>${esc(L[i])}</figcaption></figure>`).join('')}</div><p class="sm dim">초록 점이 멈추는 자리예요. 위에서 몸을 돌리면 여기도 같은 방향으로 바뀌어요.</p></section>`};
+const credit=`<p class="dim sm">3D 몸과 동작은 이 참고서를 위해 직접 만들었어요. 일반적인 자세이고, 선수 본인을 본뜬 것은 아니에요. 체형과 기구에 따라 각도는 조금씩 달라요.</p>`;
+function basics(){const g=(id,i,c,ar)=>`<figure>${pic(id,i,c)}<figcaption>${c}</figcaption></figure>`;
+ return`<div class="hero">${flip('cuff','내회전','외회전')}
+ <section><h2>외회전과 내회전</h2><p class="lead">팔을 바깥으로 돌리면 외회전, 배 쪽으로 돌리면 내회전이에요.</p>
+ <ol class="st"><li>팔꿈치를 옆구리에 붙여요.</li><li>팔꿈치를 90도로 굽혀 손을 배 앞에 둬요. 이쪽이 내회전이에요.</li><li>팔꿈치는 그대로 두고, 문을 열듯 손만 바깥으로 돌려요. 이쪽이 외회전이에요.</li></ol>
+ <p class="key"><b>꼭 기억</b>팔꿈치가 옆구리에서 떨어지면 어깨 회전이 아니라 팔을 벌리는 동작이 돼요.</p>
+ <p class="sm dim">위 동작처럼 줄이 배 쪽에서 당기면 바깥으로 돌리는 외회전 운동이에요. 돌아서서 줄이 바깥쪽에서 당기게 하면 내회전 운동이 돼요. 가장 가벼운 무게로 해요.</p></section></div>
+ <section><h2>운동할 때는 이렇게 보여요</h2><div class="tp four">${g('shoulder-press',0,'<b>어깨 외회전</b> 손이 팔꿈치 위에 있어요.')}${g('squat',1,'<b>엉덩이 외회전</b> 무릎이 발끝 방향으로 벌어져요.',[[78,262,30,262],[205,275,255,275]])}${g('pushdown',0,'<b>어깨 내회전</b> 손이 몸 가운데로 모여요.')}${g('hammer',1,'<b>중립</b> 손바닥이 서로 마주 봐요.')}</div>
+ <p>${tm('밀기와 당기기 모두 어깨가 앞으로 말린 채 힘주는 것만 피하면 돼요. 손바닥만 돌리는 것은 아래팔 움직임이라 어깨 회전과 달라요.')}</p></section>
+ <section><h2>다른 용어</h2><div class="terms">${TERMS.slice(2).map((x,i)=>`<button class="tb" data-t="${i+2}">${x[3]?`<span class="th">${pic(x[3][0][0],x[3][0][1])}</span>`:''}<span><b>${x[0]}</b><span class="sm dim">${x[1]}</span></span></button>`).join('')}</div></section>
+ <section><h2>숨은 언제 쉬나</h2><p class="lead">힘을 쓸 때 내쉬고, 돌아갈 때 들이마셔요.</p>${fold('무거운 무게를 들 때',`<p>아주 무거운 스쿼트와 데드리프트는 내려가기 전에 숨을 채워 배를 단단히 하고, 힘든 구간을 지나며 내쉬어요. 숨을 오래 참으면 혈압이 크게 올라요. 고혈압이나 심장 질환이 있으면 참지 말고 먼저 의사와 상의해요.</p><p>${src('rBreath')}</p><p class="dim">선수들의 호흡은 영상 화면만으로 알 수 없어서 모두 일반 원칙으로 적었어요.</p>`)}</section>
+ <section><h2>얼마나 깊이 내리나</h2><p class="lead">아프지 않고 자세가 무너지지 않는 가장 깊은 곳까지예요.</p>${fold('연구에서는',`<p>연구를 모아 보면 근육이 늘어난 구간을 포함하는 것이 중요했고, 조여진 끝에서만 하는 짧은 반복은 불리했어요.</p><p>${src('rRom')}</p>`)}</section>
+ <section><h2>왜 슈퍼세트를 하나</h2><p class="lead">시간을 아끼거나, 한 근육을 짧게 몰아서 지치게 하려고 해요.</p>
+ ${fold('묶는 방법마다 이유가 달라요',`<h3>서로 반대 근육을 묶기</h3><p>이두와 삼두, 가슴과 등처럼요. 한쪽이 쉬는 동안 다른 쪽을 해서 시간이 줄어요. 메타분석에서는 반대 근육 묶음의 총횟수가 보통 세트보다 많았어요.</p><h3>같은 근육을 묶기</h3><p>한 근육을 짧은 시간에 몰아서 지치게 해요. 대신 들 수 있는 총무게는 줄어요.</p><h3>드롭세트</h3><p>실패한 뒤 무게를 줄여 바로 이어 해요. 근육이 느는 정도는 보통 세트와 비슷했고, 시간은 절반에서 3분의 1만 든 경우도 있었어요.</p><h3>쓰지 않아도 되는 때</h3><p>더 빨리 끝나는 대신 더 힘들고 회복이 더 필요해요. 무거운 스쿼트나 데드리프트는 묶지 않는 편이 안전해요.</p><p>${src('rSuper')} · ${src('rDrop')}</p>`)}
+ ${fold('선수들이 묶는 방법',SETS.map(setBox).join(''))}</section>
+ <section>${fold('자료 표시 읽는 법',`<ul class="n"><li><span class="tag own">본인 말</span>선수가 영상에서 직접 설명한 내용이에요.</li><li><span class="tag see">영상에서 봄</span>영상을 정지 화면으로 나눠 보고 확인한 자세예요. 속도와 각도는 눈으로 본 어림이에요.</li><li><span class="tag talk">영상 속 대화</span>대화에 나오지만 누가 말했는지 확실하지 않거나 가볍게 지나간 말이에요.</li><li><span class="tag coach">코치 설명</span>함께 운동한 코치나 해설 코치의 말이에요.</li><li><span class="tag art">기사</span>운동 매체가 정리한 내용이에요.</li><li><span class="tag gen">일반 원칙</span>선수의 이유를 찾지 못해 일반적인 이유를 적었어요.</li></ul><p class="dim">연구 정보는 PubMed에서 찾았어요.</p>`)}</section>${credit}`}
+let prev='cbum',home='cbum',pos={};
+function route(){let h=location.hash.slice(1)||'cbum';
+ const ak=Object.keys(ATH).find(k=>ATH[k].k==h),pk=PARTS.find(x=>x[0]==h),e=by[h];
+ pos[prev]=scrollY;if($('dlg').open)$('dlg').close();
+ if(e){$('m').innerHTML=detail(e);$('bk').href='#'+home}
+ else{const v=pk?'p':h=='basics'?'b':'a';$('top').innerHTML=top0(v);
+  $('m').innerHTML=v=='p'?part(h):v=='b'?basics():athlete(ak||'c');home=v=='a'?ATH[ak||'c'].k:h;
+  if(v=='p'){res(h);$('q').oninput=x=>{query=x.target.value;res(h)}}}
+ if(document.querySelector('.flip')&&!on)hold(0);
+ if(e&&play1){const a=document.querySelector('.vid[data-y]');if(a)playIn(a)}
+ watch();up=true;const st=document.querySelector('.stg');if(st)new IntersectionObserver(l=>up=l[0].isIntersecting).observe(st);
+ scrollTo(0,e?0:prev!==h&&by[prev]?pos[h]||0:0);prev=h}
+addEventListener('hashchange',route);
+const boot=d=>{query=d?.q||'';route();requestAnimationFrame(tick);if(has3)setTimeout(make,60)};
+window.claude?.hot?.snapshot?.(()=>({q:query}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script></body></html>

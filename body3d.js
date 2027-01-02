@@ -10,7 +10,7 @@ const J={P:[0,.96,0],L:[0,1.06,-.01],C:[0,1.2,-.015],N:[0,1.49,-.025],K:[.03,1.4
 const PIV=[J.P,J.L,J.C,J.N,J.K,J.S,J.E,J.W,J.H,J.N2,J.A];for(let i=4;i<11;i++)PIV.push(mir(PIV[i]));
 const X=[1,0,0],Y=[0,1,0],Z=[0,0,1];
 /* ---------- 몸: 실제 해부 자료(human-muscle-rig, CC BY 4.0)를 tools/bake.html 로 맞춰 구운 것 ---------- */
-const GN=['skin','brief','neck','tib','chest','fdelt','sdelt','rdelt','bi','bra','tri','fore','lat','trap','mid','cuff','ero','abs','obl','glu','quad','ham','add','calf','sol'],NB=34;
+const GN=['skin','brief','neck','tib','chest','fdelt','sdelt','rdelt','bi','bra','tri','fore','lat','trap','mid','cuff','ero','abs','obl','glu','quad','ham','add','calf','sol'],NB=36;
 const mid0={};
 function mesh(){const{n,t,d}=BODY,r=Uint8Array.from(atob(d),c=>c.charCodeAt(0));let q=0;const u8=(w)=>{const o=new Uint8Array(n*w);for(let c=0;c<w;c++)for(let i=0;i<n;i++)o[i*w+c]=r[q++];return o},s16=(k,w)=>{const o=new Float32Array(n*w);for(let c=0;c<w;c++){let p=0;for(let i=0;i<n;i++){p=(p+(r[q+i]|r[q+n+i]<<8))&65535;o[i*w+c]=(p>32767?p-65536:p)/k}q+=2*n}return o};
  const P=s16(16000,3),nor=new Int8Array(u8(3).buffer),bi=u8(4),bw=u8(4),g=u8(1),kd=u8(1),sh=u8(1),fx=s16(30000,1),fy=u8(1),I=new Uint32Array(t);let p=0;for(let i=0;i<t;i++){const z=r[q+i]|r[q+t+i]<<8|r[q+2*t+i]<<16;p+=(z>>>1)^-(z&1);I[i]=p}
@@ -32,6 +32,10 @@ function ends(a,b,s){const g=(p,k)=>s<0?p[k+'R']||mir(p[k]):p[k],m=s<0?mir:v=>v,
   const L=P.map(p=>V.l(p.k)),i=L[1]>L[0]?1:0,o=P[1-i];let fr=[];if(L[i]>.3){fr[i]=V.n(P[i].k);const c=turn(P[i].U,o.U,fr[i]);fr[1-i]=V.n(L[1-i]>.3?o.k:V.a(V.m(c,.6),V.m(o.k,1)))}else fr=P.map(p=>V.n(perp(Math.abs(V.d(p.z,p.U))>.9?V.m(Y,-Math.sign(V.d(p.z,p.U))):p.z,p.U)));
   out[u]=P.map((p,j)=>qR(p.U,fr[j],rd,Z));out[f]=P.map((p,j)=>qR(p.W,V.x(V.x(p.U,fr[j]),p.W),rf,Z))}
  out.th=[a,b].map(p=>g(p,'th'));out.ft=[a,b].map(p=>V.n(g(p,'ft')));return out}
+/* 손 모양: 1 쥔 손, 2 편 손 [왼쪽, 오른쪽]. 적지 않은 운동은 모두 쥔 손 */
+const HV={pushup:[2,2],'bird-dog':[2,2],hyper:[2,2],'one-pulldown':[1,2],cuff:[1,2],concentration:[1,2]},hands=id=>HV[id]||[1,1];
+/* 몸에 얹은 바: 손이 바를 정확히 잡게 한다 [뼈, 자리, 팔꿈치 방향] */
+const HOLD={back:[2,[.43,1.485,-.125],[.45,-1,-.35]],hip:[0,[.42,.99,.135],[1,.2,-.3]]};
 const cache={};
 function full(id){if(cache[id])return cache[id];const e=EXP[id],a={...DEF,...e.b,...e.s},b={...DEF,...e.b,...e.e};return cache[id]={a,b,l:ends(a,b,1),r:ends(a,b,-1),e}}
 const ik=(o,t,l1,l2,pole)=>{let v=V.s(t,o),L=V.l(v);const m=(l1+l2)*.9985;if(L>m){v=V.m(v,m/L);L=m}const d=V.m(v,1/L),c=(l1*l1+L*L-l2*l2)/(2*l1*L),p=V.n(perp(pole,d)),A=V.a(V.m(d,c),V.m(p,Math.sqrt(Math.max(0,1-c*c))));return[A,V.n(V.s(v,V.m(A,l1))),p]};
@@ -46,9 +50,12 @@ function pose(id,t){const f=full(id),{a,b}=f,lp=(p,q)=>p+(q-p)*t,tp=lp(a.tp,b.tp
  const pt={P:()=>O[0],A:()=>O[10],AR:()=>O[17],T:()=>from(10,J.T),W:()=>O[7]},an=a.an||['A',.085,0],bn=b.an||an,g=pt[an[0]](),mv=[0,lp(an[1],bn[1])-g[1],lp(an[2],bn[2])-g[2]];for(let i=0;i<18;i++)O[i]=V.a(O[i],mv);
  for(const s of[1,-1]){const o=s<0?7:0,m=s<0?mir:v=>v,F=s<0?f.r:f.l,k=s<0?'R':'';const ha=a['hh'+k]||(s<0&&a.hh&&mir(a.hh)),hb=b['hh'+k]||(s<0&&b.hh&&mir(b.hh));
   if(ha){const T=V.i(ha,hb,t),pl=m(V.i(a.po||[.6,0,-1],b.po||[.6,0,-1],t));let U,W,p;for(let n=0;n<3;n++){[U,W,p]=ik(O[5+o],T,LA,LF,pl);arm(s,U)}const fr=V.m(p,-1);Q[5+o]=qR(U,fr,m(dA),Z);Q[6+o]=qR(W,V.x(V.x(U,fr),W),m(dA),Z);O[6+o]=from(5+o,PIV[6+o]);hand(s,W,V.i(...F.th,t));O[7+o]=V.a(O[6+o],V.m(W,LF))}
+  const ho=HOLD[(f.e.g||[]).find(g=>HOLD[g])];if(ho){const B0=from(ho[0],m(ho[1])),pl=qv(Q[ho[0]],m(ho[2]));let W=qv(Q[6+o],m(dA)),T=V.s(B0,V.m(W,.082));for(let n=0;n<8;n++){const[U,w,p]=ik(O[5+o],T,LA,LF,pl);arm(s,U);W=w;const fr=V.m(p,-1);Q[5+o]=qR(U,fr,m(dA),Z);Q[6+o]=qR(W,V.x(V.x(U,fr),W),m(dA),Z);hand(s,W,V.i(...F.th,t));O[6+o]=from(5+o,PIV[6+o]);O[7+o]=V.a(O[6+o],V.m(W,LF));T=V.s(B0,qv(Q[7+o],V.s(m(at(.632,-.004,.029)),PIV[7+o])))}}
   const fa=a['ff'+k]||(s<0&&a.ff&&mir(a.ff)),fb=b['ff'+k]||(s<0&&b.ff&&mir(b.ff));if(fa){const T=V.i(fa,fb,t),[U,W,p]=ik(O[8+o],T,LT,LS,m(a.kp||[.25,.3,1]));Q[8+o]=qR(U,p,m(RT),Z);Q[9+o]=qR(W,V.x(V.x(U,p),W),m(RS),Z);foot(s)}}
  /* 관절이 꺾일 때 살이 접히지 않게 중간 뼈를 둔다 */
  const PV=PIV.slice();for(const s of[0,1]){const o=s*7,e=18+s*8,g=(k,a,b,t,p)=>{Q[e+k]=sl(Q[a],Q[b],t);O[e+k]=O[p];PV[e+k]=PIV[p]};{const m=s?mir:v=>v,u=qv(Q[4+o],m(dA)),w=qv(Q[5+o],m(dA)),x=V.x(u,w),l=V.l(x),sw=l<1e-4?Q[4+o]:qm(qa(V.m(x,1/l),Math.atan2(l,V.d(u,w))),Q[4+o]);[1/3,2/3].forEach((t,k)=>{const a=sl(Q[4+o],sw,t),b=sl(Q[4+o],Q[5+o],t);Q[e+k]=sl(a,b,k?.35:.1);O[e+k]=O[5+o];PV[e+k]=PIV[5+o]})}g(2,5+o,6+o,.5,6+o);g(3,6+o,7+o,1/3,6+o);g(4,6+o,7+o,2/3,6+o);g(5,0,8+o,1/3,8+o);g(6,0,8+o,2/3,8+o);g(7,8+o,9+o,.5,9+o)}
+ /* 손 모양만 따로 도는 뼈: 바닥을 짚을 때 손목을 젖힌다 */
+ for(const s of[1,-1]){const k=s<0?'R':'',w=lp(a['wb'+k]??a.wb??0,b['wb'+k]??b.wb??0),h=s<0?14:7,e=s<0?35:34;Q[e]=qm(Q[h],qa(s<0?mir(nA):nA,s*w*D));O[e]=O[h];PV[e]=PIV[h]}
  const M=new Float32Array(NB*12);for(let i=0;i<NB;i++){const c=[X,Y,Z].map(v=>qv(Q[i],v)),p=V.s(O[i],qv(Q[i],PV[i]));for(let r=0;r<3;r++)M.set([c[0][r],c[1][r],c[2][r],p[r]],i*12+r*4)}
  for(const s of[1,-1]){const o=s<0?7:0,m=s<0?mir:v=>v,k=s<0?'R':'',h=7+o;j['G'+k]=from(h,m(at(.632,-.004,.029)));j['X'+k]=qv(Q[h],m(nA));j['W'+k]=O[h];j['E'+k]=O[6+o];j['S'+k]=O[5+o];j['H'+k]=O[8+o];j['N'+k]=O[9+o];j['A'+k]=O[10+o];j['T'+k]=from(10+o,m(J.T));j['q'+k]=Q[9+o];j['f'+k]=Q[10+o]}
  j.P=O[0];j.C=O[2];j.D=O[3];j.Q=Q;j.on=(b0,p)=>from(b0,p);return{M,j}}
@@ -59,8 +66,8 @@ const prog=(v,f)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHA
 const LIT=`vec3 lit(vec3 c,vec3 n,vec3 v,float sp,float gl){vec3 l=normalize(rt*.55+up*.75+v*.65),l2=normalize(-rt*.9+up*.1+v*.25);float d=max(dot(n,l),0.),w=max(dot(n,l2),0.),h=.5+.5*n.y;vec3 r=c*(mix(vec3(.30,.27,.27),vec3(.50,.50,.52),h)+d*vec3(.72,.69,.65)+w*vec3(.13,.14,.17));r+=sp*pow(max(dot(n,normalize(l+v)),0.),gl);r*=1.-.32*pow(1.-max(dot(n,v),0.),2.6);return r;}`;
 let body,prop,MB,cnt,GB,cub,cyl,sph,dsk;
 let kept;function init(){const m=kept||(kept=mesh());
- body=prog(`layout(location=0)in vec3 a;layout(location=1)in vec3 n;layout(location=2)in vec4 bi;layout(location=3)in vec4 bw;layout(location=4)in vec4 mg;layout(location=5)in float fx;uniform vec4 M[102];uniform mat4 vp;uniform float hot[25];uniform float pump;out vec3 N;out vec3 W;out vec3 R;out vec4 H;flat out int kd;
- void main(){vec4 r0=vec4(0),r1=vec4(0),r2=vec4(0);for(int k=0;k<4;k++){int b=int(bi[k])*3;r0+=M[b]*bw[k];r1+=M[b+1]*bw[k];r2+=M[b+2]*bw[k];}kd=int(mg.y);float h=kd==0||int(mg.x)==16?hot[int(mg.x)]:0.,y=mg.w/255.;vec4 p=vec4(a+n*h*pump*.005*sin(3.14159*y),1.);W=vec3(dot(r0,p),dot(r1,p),dot(r2,p));N=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));H=vec4(h,mg.z/255.,fx,y);R=a;gl_Position=vp*vec4(W,1.);}`,
+ body=prog(`layout(location=0)in vec3 a;layout(location=1)in vec3 n;layout(location=2)in vec4 bi;layout(location=3)in vec4 bw;layout(location=4)in vec4 mg;layout(location=5)in float fx;uniform vec4 M[108];uniform mat4 vp;uniform float hot[25];uniform float pump;uniform vec2 hv;out vec3 N;out vec3 W;out vec3 R;out vec4 H;flat out int kd;
+ void main(){vec4 r0=vec4(0),r1=vec4(0),r2=vec4(0);for(int k=0;k<4;k++){int b=int(bi[k])*3;r0+=M[b]*bw[k];r1+=M[b+1]*bw[k];r2+=M[b+2]*bw[k];}kd=int(mg.y);float h=kd==0||int(mg.x)==16?hot[int(mg.x)]:0.,y=mg.w/255.;vec4 p=vec4(a+n*h*pump*.005*sin(3.14159*y),1.);W=vec3(dot(r0,p),dot(r1,p),dot(r2,p));N=vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n));H=vec4(h,mg.z/255.,fx,y);R=a;gl_Position=vp*vec4(W,1.);if(kd==3&&mg.x>.5&&abs(mg.x-(a.x>0.?hv.x:hv.y))>.5)gl_Position=vec4(2,2,2,1);}`,
  `in vec3 N;in vec3 W;in vec3 R;in vec4 H;flat in int kd;uniform vec3 eye,rt,up;uniform float pump;out vec4 o;
  float hs(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
  float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -73,7 +80,7 @@ let kept;function init(){const m=kept||(kept=mesh());
   if(kd==0){vec3 rest=vec3(.34,.105,.075),on=mix(vec3(.60,.13,.055),vec3(.62,.012,.010),smoothstep(.55,1.,h));c=mix(rest,on,smoothstep(.1,.45,h));c*=1.+m1*.22+m2*.22+f1*.55+f2*.32+.12*pump*h;c=mix(c,mix(vec3(.66,.50,.40),vec3(.72,.34,.24),step(.2,h)),tn*.72);}
   else if(kd==1)c=vec3(.66,.55,.40)*(1.+m1*.2+m2*.2);
   else if(kd==2){c=vec3(.60,.47,.385)*(1.+m1*.15+m2*.15+(ns(vec3(q.x*260.,q.y*40.,q.z*260.))-.5)*.25);c=mix(c,vec3(.62,.05,.035),smoothstep(.1,1.,h)*.62);}
-  else c=vec3(.50,.385,.31)*(1.+m1*.08);
+  else{float nl=abs(R.x)>.3?clamp(H.z,0.,1.):0.;c=mix(vec3(.50,.385,.31)*(1.+m1*.08),vec3(.60,.47,.40),nl*.8);}
   vec3 oc=pow(vec3(ao),vec3(.9,1.1,1.15)),l=normalize(rt*.62+up*.85+v*.5),l2=normalize(-rt*.95+up*.25-v*.2),l3=normalize(-rt*.5+v*.8);
   vec3 wr=vec3(.26,.10,.07),d1=clamp((dot(n,l)+wr)/(1.+wr),0.,1.);float d2=max(dot(n,l2),0.),d3=max(dot(n,l3),0.),hm=.5+.5*n.y,nv=max(dot(n,v),0.);
   vec3 L=d1*vec3(1.45,1.36,1.27)*mix(vec3(1.),oc,.75)+(mix(vec3(.16,.12,.11),vec3(.34,.35,.39),hm)+d3*vec3(.24,.23,.22))*oc+d2*vec3(.50,.58,.72)*ao,k=c*L,hv=normalize(l+v),h2=normalize(l2+v);
@@ -118,10 +125,10 @@ function render(id,t,o){const w=o.w,h=o.h;if(cv.width!=w||cv.height!=h){cv.width
  gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);if(p>-.02){gl.depthMask(false);put(dsk,[fr.r*.95,0,0,0,0,1,0,0,0,0,fr.r*.95,0,fr.c[0],.001,fr.c[2],1],IR,2);gl.depthMask(true)}
  late=[];ghost=1-.85*Math.min(1,Math.max(0,(Math.abs(Math.sin(a))-.45)/.3));
  for(const g of e.g||[])typeof g=='string'?GEAR[g](P.j,e):GEAR[g[0]](P.j,e,...g.slice(1));
- gl.useProgram(body.p);U(body);gl.uniform4fv(body.u.M,P.M);const H=new Float32Array(25);(e.m[1]||'').split(' ').forEach(k=>k&&(H[GN.indexOf(k)]=.5));e.m[0].split(' ').forEach(k=>H[GN.indexOf(k)]=1);gl.uniform1fv(body.u.hot,H);gl.uniform1f(body.u.pump,o.pump||0);gl.bindVertexArray(MB);gl.drawElements(gl.TRIANGLES,cnt,gl.UNSIGNED_INT,0);
+ gl.useProgram(body.p);U(body);gl.uniform4fv(body.u.M,P.M);const H=new Float32Array(25);(e.m[1]||'').split(' ').forEach(k=>k&&(H[GN.indexOf(k)]=.5));e.m[0].split(' ').forEach(k=>H[GN.indexOf(k)]=1);gl.uniform1fv(body.u.hot,H);gl.uniform1f(body.u.pump,o.pump||0);gl.uniform2fv(body.u.hv,hands(id));gl.bindVertexArray(MB);gl.drawElements(gl.TRIANGLES,cnt,gl.UNSIGNED_INT,0);
  if(late.length){gl.useProgram(prop.p);gl.depthMask(false);const G=[.2,.2,.22,ghost];late.forEach(q=>rod(q[0],q[1],q[2],G));gl.depthMask(true)}
  if(o.path!==false){gl.useProgram(prop.p);gl.disable(gl.DEPTH_TEST);const k=e.k||'G',f0=full(id),way=f0.way||(f0.way=Array.from({length:19},(_,i)=>pose(id,i/18).j[k])),dot=(q,r,c)=>put(sph,[r,0,0,0,0,r,0,0,0,0,r,0,...q,1],c,1),s=fr.r/.95*(1-.55*zz);if(!o.mark)for(let i=0;i<=18;i++)dot(way[i],.0085*s,[.06,.38,.84,.85]);
   const mk=(q,on)=>{dot(q,.034*s,[1,1,1,.95]);dot(q,.026*s,on?[0,.54,.29,1]:[.06,.38,.84,1])};if(o.mark)mk(P.j[k],1);else{mk(way[0],0);mk(way[18],1)}gl.enable(gl.DEPTH_TEST)}
  gl.disable(gl.BLEND)}
-const api={ok:true,k:{V,J,dA,nA,qR,qv,qa,qm,sl,qc,RT,RS,RF},GN,init,render,cv,pose,snap(c,id,t,o){const w=c.width,h=c.height,x=c.getContext('2d');render(id,t,{w,h,...o});x.clearRect(0,0,w,h);x.drawImage(cv,0,0)}};
+const api={ok:true,k:{V,J,dA,nA,qR,qv,qa,qm,sl,qc,RT,RS,RF},GN,hands,init,render,cv,pose,snap(c,id,t,o){const w=c.width,h=c.height,x=c.getContext('2d');render(id,t,{w,h,...o});x.clearRect(0,0,w,h);x.drawImage(cv,0,0)}};
 return api})();

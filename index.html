@@ -69,7 +69,7 @@ svg.pic{position:static;width:100%;height:100%}
 #ld{position:absolute;inset:45% 0 auto;text-align:center;font-weight:600}.hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:14px;color:#3d312f;font-weight:600;text-shadow:0 0 3px #fff,0 0 6px #fff,0 0 9px #fff;pointer-events:none}.used .hint{visibility:hidden}
 .vw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 8px 8px}.vw button{grid-column:span 2;min-height:46px;border:1.5px solid #cfc8c5;border-radius:10px;background:#fff;color:#1d1514;font-weight:700}.vw button:nth-child(n+4){grid-column:span 3}.vw button[aria-pressed=true]{background:#1d1514;border-color:#1d1514;color:#fff}
 .scr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:4px 14px 0;background:#e6e3e0;font-size:14px;font-weight:600}.scr input{width:100%;height:44px;margin:0;accent-color:#a81c15}
-.mus{display:flex;flex-wrap:wrap;gap:2px 18px;padding:4px 14px 12px;background:#e6e3e0;font-size:15px}.mus span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;background:#cc1a12}.mus .m2::before{background:#ec7a62}
+.mus{display:flex;flex-wrap:wrap;gap:2px 18px;padding:4px 14px 12px;background:#e6e3e0;font-size:15px}.mus span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;background:#cc1a12}.mus .m2::before{background:#e8823a}
 .fb{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;padding:8px;background:#e6e3e0}
 .fb button{min-height:48px;border:0;border-radius:10px;background:transparent;color:#1d1514;font-weight:700;font-size:17px;padding:0 14px}
 .fb button[aria-pressed=true]{background:#a81c15;color:#fff}
@@ -859,7 +859,7 @@ let on=!matchMedia('(prefers-reduced-motion: reduce)').matches,F=null;
 const VW=[['앞',0],['옆',90],['뒤',180]];
 function flip(id,a,b){const T=tempo(id),cf=id=='cuff',d=DOWN.has(id),w=cf?['바깥으로: 외회전','안으로: 내회전']:d?['내려가는 구간','힘쓰는 구간']:['힘쓰는 구간','돌아가는 구간'],br=x=>cf?'':x=='힘쓰는 구간'?'내쉬기':'들이마시기',k=x=>x=='힘쓰는 구간'||x=='바깥으로: 외회전'?'frc':'ret',n=x=>x==2.5?'2~3초':x==3.5?'3~4초':x+'초',mu=EXP[id].m.map(x=>[...new Set(x.split(' ').filter(Boolean).map(z=>MNAME[z]))].join(', '));
  F={id,T,t:0,last:0,pos:0,d,yaw:EXP[id].y,pit:8,to:null,spin:false,zm:0,zt:0,dirty:1,force:x=>k(w[x])=='frc'};
- return`<div class="flip">${has3?`<div class="stg" tabindex="0" role="img" aria-label="${esc(by[id].n)} 3D 동작. 왼쪽, 오른쪽 화살표 키로 돌려요."><canvas id="cv"></canvas><p id="ld">${ready?'':'3D 몸을 만드는 중이에요'}</p><p class="hint">옆으로 밀면 360도 돌아가요</p></div>
+ return`<div class="flip">${has3?`<div class="stg" tabindex="0" role="img" aria-label="${esc(by[id].n)} 3D 동작. 왼쪽, 오른쪽 화살표 키로 돌려요."><canvas id="cv"></canvas><p id="ld">${ready?'':'3D 몸을 불러오는 중이에요'}</p><p class="hint">옆으로 밀면 360도 돌아가요</p></div>
  <div class="vw" role="group" aria-label="보는 방향">${VW.map(v=>`<button data-v="${v[1]}" aria-pressed="false">${v[0]}</button>`).join('')}<button data-spin aria-pressed="false">한 바퀴</button><button data-zoom aria-pressed="false">근육 확대</button></div>`:`<div class="stg">${pic(id,0)}</div>`}
  <div class="ph">${[0,1].map(i=>`<div class="${k(w[i])}"><i></i><b>${w[i]}</b><span>${n(T[i*2])}${br(w[i])?', '+br(w[i]):''}</span></div>`).join('')}</div>
  <label class="scr"><span>${a}</span><input type="range" id="sc" min="0" max="1000" value="0" aria-label="동작을 직접 움직여 보기"><span>${b}</span></label>
@@ -896,6 +896,8 @@ addEventListener('input',e=>{if(e.target.id=='sc')hold(e.target.value/1000)});
 addEventListener('resize',()=>{document.querySelectorAll('canvas.pic').forEach(c=>delete c.dataset.ok);if(F)F.dirty=1});
 const face=v=>{const c=F.yaw%360;let g=((v-c)%360+540)%360-180;F.spin=false;F.to=F.yaw+g};
 const make=()=>{try{B3.init();ready=true;if($('ld'))$('ld').textContent='';if(F)F.dirty=1}catch(x){if($('ld'))$('ld').textContent='이 기기에서는 3D를 열지 못했어요. 아래 순서를 보고 따라 해요.';console.error(x)}};
+/* 몸 자료는 커서 글과 영상이 먼저 뜬 뒤에 받는다 */
+const load=()=>setTimeout(()=>{const s=document.createElement('script');s.src='bodydata.js';s.onload=make;s.onerror=()=>{if($('ld'))$('ld').textContent='3D 몸을 받지 못했어요. 인터넷을 확인하고 새로고침해 주세요.'};document.head.append(s)},60);
 if(has3){B3.cv.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false});B3.cv.addEventListener('webglcontextrestored',()=>{make();document.querySelectorAll('canvas.pic').forEach(c=>delete c.dataset.ok)})}
 /* ---------- 용어 ---------- */
 const TI=TERMS.map((x,i)=>[x[0],i]).sort((a,b)=>b[0].length-a[0].length);
@@ -1225,7 +1227,7 @@ function detail(e){const S=SETS.filter(s=>s.l.includes(e.id)),pn=PARTS.find(x=>x
 /* 시작과 끝을 나란히 놓고 멈추는 지점을 표시한다 */
 const range=e=>{const c=CK[e.id],d=DOWN.has(e.id),L=d?[e.hi,e.lo]:[e.lo,e.hi];
  return`<section><h2>정확히 어디까지</h2><div class="tp rg">${[0,1].map(i=>`<figure><b class="wh">${i?'여기까지':'여기서 시작'}</b>${pic(e.id,i,L[i],1)}<figcaption><b class="ck">${c[i]}</b>${esc(L[i])}</figcaption></figure>`).join('')}</div><p class="sm dim">초록 점이 멈추는 자리예요. 위에서 몸을 돌리면 여기도 같은 방향으로 바뀌어요.</p></section>`};
-const credit=`<p class="dim sm">3D 몸과 동작은 이 참고서를 위해 직접 만들었어요. 일반적인 자세이고, 선수 본인을 본뜬 것은 아니에요. 체형과 기구에 따라 각도는 조금씩 달라요.</p>`;
+const credit=`<p class="dim sm">3D 몸은 사람을 MRI로 찍어 만든 해부 자료예요. 근육을 보디빌더처럼 키우고 손발 모양과 동작을 새로 만들었어요. 선수 본인을 본뜬 것은 아니고, 체형과 기구에 따라 각도는 조금씩 달라요.</p><p class="dim sm">3D 몸 출처: <a href="https://github.com/robin38n/human-muscle-rig">human-muscle-rig</a> © 2026 Robin Neubauer, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, 수정함. <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/">BodyParts3D</a>, © The Database Center for Life Science licensed under CC Attribution 4.0 International 자료로 만듦.</p>`;
 function basics(){const g=(id,i,c,ar)=>`<figure>${pic(id,i,c)}<figcaption>${c}</figcaption></figure>`;
  return`<div class="hero">${flip('cuff','내회전','외회전')}
  <section><h2>외회전과 내회전</h2><p class="lead">팔을 바깥으로 돌리면 외회전, 배 쪽으로 돌리면 내회전이에요.</p>
@@ -1254,7 +1256,7 @@ function route(){hush();let h=location.hash.slice(1)||'cbum';
  watch();up=true;const st=document.querySelector('.stg');if(st)new IntersectionObserver(l=>up=l[0].isIntersecting).observe(st);
  scrollTo(0,e?0:prev!==h&&by[prev]?pos[h]||0:0);prev=h}
 addEventListener('hashchange',route);
-const boot=d=>{query=d?.q||'';route();requestAnimationFrame(tick);if(has3)setTimeout(make,60)};
+const boot=d=>{query=d?.q||'';route();requestAnimationFrame(tick);if(has3)load()};
 window.claude?.hot?.snapshot?.(()=>({q:query}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
